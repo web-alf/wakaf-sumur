@@ -14,13 +14,30 @@ const { site } = Astro.props;
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <img class="footer-logo" src={site.logoUrl} alt={site.name} width="256" height="76" />
+          <img class="footer-logo" src={site.logoUrl} alt={site.name} width="568" height="225" />
         </div>
         <p class="footer-desc">Program wakaf air bersih yang amanah, transparan, dan tersalurkan langsung ke desa yang membutuhkan di seluruh Indonesia.</p>
         <div class="footer-socials">
           {site.socials.map((link) => <SiteLinkAnchor link={link} />)}
         </div>
       </div>
+      {
+        site.legalities.length > 0 && (
+          <div class="footer-legal">
+            <div class="footer-col-ttl">Legalitas</div>
+            <dl class="footer-legal-list">
+              {
+                site.legalities.map((item) => (
+                  <div>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        )
+      }
       {
         site.footerColumns.map((column) => (
           <div>
@@ -48,7 +65,7 @@ footer {
   padding: 56px 0 28px;
 }
 .footer-grid {
-  display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+  display: grid; grid-template-columns: 1.4fr 1.5fr .8fr 1fr;
   gap: 36px; margin-bottom: 48px;
 }
 .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -59,7 +76,7 @@ footer {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 /* Footer berlatar biru → logo dijadikan putih */
-.footer-logo { display: block; height: 44px; width: auto; filter: brightness(0) invert(1); }
+.footer-logo { display: block; height: 60px; width: auto; filter: brightness(0) invert(1); }
 .footer-desc { font-size: 13.5px; color: rgba(255,255,255,.75); line-height: 1.65; margin-bottom: 18px; }
 .footer-socials { display: flex; gap: 14px; }
 .footer-socials :global(a) { font-size: 13px; color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
@@ -71,6 +88,9 @@ footer {
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .footer-links :global(a) { font-size: 14px; color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
 .footer-links :global(a):hover { color: #fff; }
+.footer-legal-list { margin: 0; display: grid; gap: 12px; }
+.footer-legal-list dt { font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.75); }
+.footer-legal-list dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.18);
   padding-top: 22px;
@@ -83,6 +103,7 @@ footer {
 .footer-leg :global(a):hover { color: #fff; }
 @media (max-width: 860px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer-grid > :first-child, .footer-legal { grid-column: 1 / -1; }
 }
 @media (max-width: 500px) {
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -91,7 +112,9 @@ footer {
 @media (max-width: 700px) {
   footer { padding: 44px 0 calc(28px + 72px + env(safe-area-inset-bottom, 0px)); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-bottom: 32px; }
-  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-grid > :first-child, .footer-legal { grid-column: 1 / -1; }
+  .footer-legal-list dt { font-size: 13px; }
+  .footer-legal-list dd { font-size: 15px; }
   .footer-socials { gap: 2px; margin-inline: -10px; }
   .footer-socials :global(a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; color: rgba(255,255,255,.8); }
   .footer-links { gap: 0; }

@@ -3,7 +3,7 @@ import type { SiteProfile } from '../../domain/entities/SiteProfile';
 export const siteProfile: SiteProfile = {
   name: 'Gerakan Wakaf Sumur',
   domain: 'gerakan.wakafsumur.com',
-  logoUrl: '/logo/logo-wordmark.png',
+  logoUrl: '/logo/logo-gws.png',
   legalName: 'Yayasan Gerakan Wakaf Sumur',
   copyrightYear: 2025,
   // Halaman daftar campaign: tujuan "Lihat Program", "Semua Program", dan
@@ -36,12 +36,18 @@ export const siteProfile: SiteProfile = {
     { label: 'Facebook', target: { kind: 'external', href: 'https://www.facebook.com/gerakanwakafsumur/' } },
     { label: 'YouTube', target: { kind: 'external', href: 'https://www.youtube.com/@Gerakanwakafsumur' } },
   ],
+  // Legalitas yayasan, tampil di footer di sebelah kiri kolom Lembaga.
+  legalities: [
+    { label: 'Keputusan Kemenkumham RI No. Administrasi Hukum Umum', value: '0020848.AH.01.04.Tahun 2023' },
+    { label: 'Izin Nazhir BWI', value: 'No. 3.3.00494' },
+    { label: 'Nomor Pokok Wajib Pajak', value: '99.651.632.4-518.000' },
+    { label: 'Rekomendasi PUB', value: 'B/1181/400.10.4.4/XI/2026' },
+  ],
   footerColumns: [
     {
       title: 'Lembaga',
       links: [
         { label: 'Tentang Kami', target: { kind: 'anchor', href: '/tentang-kami' } },
-        { label: 'Legalisasi Yayasan', target: { kind: 'none' } },
         { label: 'Hubungi Kami', target: { kind: 'anchor', href: '/#kontak' } },
       ],
     },

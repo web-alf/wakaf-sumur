@@ -18,6 +18,12 @@ export interface FooterColumn {
   readonly links: readonly SiteLink[];
 }
 
+/** Satu butir legalitas yayasan, mis. izin atau nomor registrasi. */
+export interface LegalityItem {
+  readonly label: string;
+  readonly value: string;
+}
+
 export interface SiteProfile {
   readonly name: string;
   readonly domain: string;
@@ -39,6 +45,7 @@ export interface SiteProfile {
   readonly navLinks: readonly SiteLink[];
   readonly highlights: readonly string[];
   readonly socials: readonly SiteLink[];
+  readonly legalities: readonly LegalityItem[];
   readonly footerColumns: readonly FooterColumn[];
   readonly legalLinks: readonly SiteLink[];
 }

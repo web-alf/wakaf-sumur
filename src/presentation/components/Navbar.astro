@@ -15,7 +15,7 @@ const contactUrl = buildWhatsAppUrl(site.whatsappNumber, site.whatsappGreetings.
   <div class="wrap">
     <div class="nav-inner">
       <a class="nav-logo" href="/" aria-label={site.name}>
-        <img class="logo-img" src={site.logoUrl} alt={site.name} width="256" height="76" />
+        <img class="logo-img" src={site.logoUrl} alt={site.name} width="568" height="225" />
       </a>
       <ul class="nav-links" id="nav-menu">
         {site.navLinks.map((link) => <li><SiteLinkAnchor link={link} /></li>)}
@@ -53,7 +53,7 @@ nav.scrolled {
   display: flex; align-items: center; gap: 10px;
   text-decoration: none; color: var(--fg); flex-shrink: 0;
 }
-.logo-img { display: block; height: 40px; width: auto; }
+.logo-img { display: block; height: 46px; width: auto; }
 /* Logo biru → putih agar terbaca di mode gelap */
 @media (prefers-color-scheme: dark) {
   :global(:root:not([data-theme="light"])) .logo-img { filter: brightness(0) invert(1); }
@@ -63,6 +63,7 @@ nav.scrolled {
 .nav-links {
   display: flex; align-items: center; gap: 24px;
   list-style: none; margin: 0; padding: 0; flex: 1;
+  justify-content: flex-end; /* menu merapat ke kanan, di samping tombol */
 }
 .nav-links :global(a) {
   text-decoration: none; color: var(--fg); font-size: 14px; font-weight: 500;
@@ -87,7 +88,7 @@ nav.scrolled {
 .nav-toggle { display: none; }
 @media (max-width: 680px) {
   .nav-inner { gap: 8px; }
-  .logo-img { height: 34px; }
+  .logo-img { height: 40px; }
   .btn-nav { min-height: 44px; padding: 0 16px; font-size: 13px; }
   .nav-toggle {
     display: inline-flex; align-items: center; justify-content: center;
