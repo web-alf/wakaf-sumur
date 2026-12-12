@@ -1,200 +1,468 @@
+
 ---
-import type { BankAccount } from '../../domain/entities/BankAccount';
 import type { SiteProfile } from '../../domain/entities/SiteProfile';
 import { buildWhatsAppUrl } from '../../domain/services/whatsapp';
 
 interface Props {
   site: SiteProfile;
-  bankAccounts: readonly BankAccount[];
 }
 
-const { site, bankAccounts } = Astro.props;
+const { site } = Astro.props;
 
-// Jika semua rekening atas nama yang sama, tampilkan satu kali saja.
-const holders = new Set(bankAccounts.map((b) => b.accountHolder));
-const sharedHolder = holders.size === 1 ? [...holders][0] : null;
-
-const confirmUrl = buildWhatsAppUrl(site.whatsappNumber);
-const contactUrl = buildWhatsAppUrl(site.whatsappNumber, site.whatsappGreetings.contact);
+const confirmUrl = buildWhatsAppUrl(
+  site.whatsappNumber
+);
 ---
 
-<section class="cta-sec" id="donasi">
-  <div class="cta-dots" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="cta-label">Mulai Berwakaf Hari Ini</div>
-    <h2 class="cta-h2">Satu transfer. Jariyah <em>seumur hidup</em>.</h2>
-    <p class="cta-sub">Transfer ke rekening di bawah, lalu konfirmasi via WhatsApp kami. Laporan lengkap dikirimkan saat sumur selesai dibangun.</p>
-    <div class="cta-btns">
-      <a class="btn-gold" href={confirmUrl} target="_blank" rel="noopener">Konfirmasi WhatsApp</a>
-    </div>
-    <div class="cta-box">
-      {sharedHolder && <div class="cta-holder">Semua rekening atas nama <strong>{sharedHolder}</strong></div>}
-      <div class="cta-accounts">
-        {
-          bankAccounts.map((bank) => (
-            <div class="cta-account">
-              <div class="cta-bank-nm">{bank.bankName}</div>
-              <div class="cta-no-row">
-                <div class="cta-bank-no">{bank.accountNumber}</div>
-                <button
-                  type="button"
-                  class="cta-copy"
-                  data-copy={bank.accountNumber.replace(/\s+/g, '')}
-                  data-copy-bank={bank.bankName}
-                  aria-label={`Salin nomor rekening ${bank.bankName}`}
-                  title="Salin nomor rekening"
-                >
-                  <svg class="ico-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                  <svg class="ico-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </button>
-              </div>
-              {!sharedHolder && <div class="cta-bank-own">a.n. {bank.accountHolder}</div>}
-            </div>
-          ))
-        }
-      </div>
-      <div class="sr-only" role="status" aria-live="polite" data-copy-status></div>
-    </div>
+<section
+  class="cta-sec"
+  id="donasi"
+  aria-labelledby="donation-title"
+>
+  <div class="cta-container">
 
-    <div class="cta-contact" id="kontak">
-      <h3 class="cta-contact-ttl">Kontak</h3>
-      <p class="cta-contact-txt">Ada pertanyaan seputar wakaf sumur? Hubungi kami melalui WhatsApp.</p>
-      <a class="btn-glass cta-contact-btn" href={contactUrl} target="_blank" rel="noopener">
-        WhatsApp {site.whatsappDisplay}
-      </a>
-    </div>
+    <header class="cta-heading" data-reveal>
+
+      <span class="cta-label">
+        Mulai Berwakaf Hari Ini
+      </span>
+
+      <h2 class="cta-h2" id="donation-title">
+        Jadilah <span>#SahabatSurga</span>
+        <br />
+        Hari Ini.
+      </h2>
+
+      <p class="cta-sub">
+        Transfer ke rekening resmi di bawah, lalu
+        konfirmasi melalui WhatsApp kami. Laporan
+        lengkap dikirimkan saat sumur selesai dibangun.
+      </p>
+
+      <div class="cta-btns">
+
+        <a
+          class="donation-primary"
+          href={confirmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8
+              8.5 8.5 0 0 1-7.6 4.7
+              8.38 8.38 0 0 1-3.8-.9
+              L3 21l1.9-5.7
+              a8.38 8.38 0 0 1-.9-3.8
+              8.5 8.5 0 0 1 4.7-7.6
+              8.38 8.38 0 0 1 3.8-.9h.5
+              a8.48 8.48 0 0 1 8 8z"
+            />
+          </svg>
+
+          Konfirmasi WhatsApp
+
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+
+              </div>
+
+    </header>
+
   </div>
 </section>
 
 <style>
-/* ── CTA DONASI ── */
-.cta-sec {
-  margin: 0 10px 52px;
-  background: var(--grad-section);
-  border-radius: 20px; padding: 84px 0;
-  text-align: center; color: #fff; position: relative; overflow: hidden;
-}
-.cta-dots {
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(circle, rgba(255,255,255,.1) 1.5px, transparent 1.5px);
-  background-size: 32px 32px;
-}
-.cta-sec .wrap { position: relative; z-index: 1; }
-.cta-label {
-  font-size: 11px; font-weight: 700; letter-spacing: .15em;
-  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
-}
-.cta-h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.9rem, 5vw, 3.2rem);
-  font-weight: 800; line-height: 1.1;
-  color: #fff; margin: 0 auto 18px; max-width: 580px; text-wrap: balance;
-}
-.cta-h2 em { font-style: normal; color: var(--gold); }
-.cta-sub {
-  font-size: 15px; color: rgba(255,255,255,.72);
-  max-width: 460px; margin: 0 auto 38px; line-height: 1.72;
-}
-.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.cta-contact {
-  max-width: 880px; margin: 40px auto 0; padding-top: 36px;
-  border-top: 1px solid rgba(255,255,255,.22);
-  scroll-margin-top: 24px;
-}
-.cta-contact-ttl {
-  font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700;
-  color: #fff; margin: 0 0 8px;
-}
-.cta-contact-txt { font-size: 15px; color: rgba(255,255,255,.85); margin: 0 0 20px; }
-.cta-contact-btn { justify-content: center; min-height: 48px; }
-@media (max-width: 600px) {
-  .cta-contact { margin-top: 28px; padding-top: 28px; }
-  .cta-contact-txt { font-size: 16px; }
-  .cta-contact-btn { display: flex; }
-}
-.cta-box {
-  margin: 40px auto 0;
-  max-width: 880px;
-  background: rgba(255,255,255,.82);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(255,255,255,.6);
-  box-shadow: 0 8px 32px rgba(10,35,64,.18);
-  border-radius: 16px; padding: 28px 28px 30px;
-  text-align: center; color: #000;
-}
-.cta-holder {
-  font-size: 13px; color: #000;
-  padding-bottom: 20px; margin-bottom: 22px;
-  border-bottom: 1px solid rgba(0,0,0,.12);
-  text-transform: uppercase; letter-spacing: .04em;
-}
-.cta-holder strong { color: #000; }
-.cta-accounts {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 24px 20px;
-}
-.cta-account { flex: 0 1 252px; min-width: 0; text-align: center; }
-.cta-bank-nm {
-  font-size: 11px; font-weight: 700; letter-spacing: .1em;
-  text-transform: uppercase; color: #000; margin-bottom: 4px;
-}
-.cta-bank-no {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.3rem; font-weight: 700; color: #000;
-  letter-spacing: .04em; font-variant-numeric: tabular-nums;
-}
-.cta-bank-own { font-size: 12px; color: #000; margin-top: 2px; }
-.cta-no-row {
-  display: flex; align-items: center; justify-content: center;
-  flex-wrap: wrap; gap: 4px 8px;
-}
-/* Ikon saja; area ketuk 44px dengan tampilan visual 36px */
-.cta-copy {
-  position: relative; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; padding: 0;
-  color: var(--blue-dk); background: #fff;
-  border: 1.5px solid var(--blue); border-radius: var(--radius-btn);
-  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
-}
-.cta-copy::after { content: ''; position: absolute; inset: -4px; }
-.cta-copy:hover { background: var(--blue); color: #fff; }
-.cta-copy:focus-visible { outline: 3px solid var(--blue-dep); outline-offset: 2px; }
-.cta-copy .ico-done { display: none; }
-.cta-copy.is-copied { background: var(--green); border-color: var(--green); color: #fff; }
-.cta-copy.is-copied .ico-copy { display: none; }
-.cta-copy.is-copied .ico-done { display: block; }
-.cta-copy.is-failed { background: #fff; border-color: #B3261E; color: #B3261E; }
-@media (max-width: 600px) {
-  .cta-sec { margin: 0 8px 36px; border-radius: 16px; }
-  .cta-box { padding: 22px 20px 24px; }
-}
-@media (max-width: 600px) {
-  .cta-sec { padding: 52px 0; }
-  .cta-sub { font-size: 16px; margin-bottom: 28px; }
-  .cta-btns { flex-direction: column; align-items: stretch; }
-  .cta-btns > a { justify-content: center; min-height: 48px; }
-  .cta-box { margin-top: 28px; }
-  .cta-accounts { flex-direction: column; flex-wrap: nowrap; gap: 0; }
-  .cta-account {
-    flex: none; width: 100%;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "nm copy" "no copy" "own copy";
-    align-items: center; column-gap: 12px;
-    text-align: left; padding: 12px 0;
-    border-bottom: 1px solid rgba(0, 0, 0, .1);
+  /* ==============================
+     FULL WIDTH DONATION SECTION
+  ============================== */
+
+  .cta-sec {
+    --cta-navy: #123C55;
+    --cta-navy-dark: #0D3045;
+    --cta-tosca: #008577;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: clamp(72px, 9vw, 120px) 0;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: var(--cta-navy);
+
+    background-image: radial-gradient(
+      ellipse 75% 115% at 50% 50%,
+      #00796E 0%,
+      #00796E 30%,
+      #126A70 52%,
+      #16536A 76%,
+      #123C55 100%
+    );
+
+    color: #FFFFFF;
+    text-align: center;
+
+    scroll-margin-top: 100px;
   }
-  .cta-account:last-child { border-bottom: 0; padding-bottom: 0; }
-  .cta-no-row { display: contents; }
-  .cta-bank-nm { grid-area: nm; margin: 0; }
-  .cta-bank-no { grid-area: no; font-size: 1.2rem; }
-  .cta-bank-own { grid-area: own; }
-  .cta-copy { grid-area: copy; width: 44px; height: 44px; }
-}
+
+  /* ==============================
+     CONTENT CONTAINER
+  ============================== */
+
+  .cta-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    box-sizing: border-box;
+
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  /* ==============================
+     HEADING
+  ============================== */
+
+  .cta-heading {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .cta-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    margin-bottom: 18px;
+
+    color: #D5F5ED;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .cta-label::before,
+  .cta-label::after {
+    content: "";
+
+    width: 22px;
+    height: 1px;
+
+    background: currentColor;
+    opacity: .55;
+  }
+
+  .cta-h2 {
+    margin: 0 0 20px;
+
+    color: #FFFFFF;
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+
+    text-wrap: balance;
+  }
+
+  .cta-h2 span {
+    color: #BBF0E4;
+  }
+
+  .cta-sub {
+    max-width: 580px;
+    margin: 0 auto 30px;
+
+    color: #E1F0F1;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+
+    text-wrap: pretty;
+  }
+
+  /* ==============================
+     CTA BUTTONS
+  ============================== */
+
+  .cta-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+  }
+
+  .donation-primary,
+  .donation-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    min-height: 50px;
+    max-width: 100%;
+
+    gap: 10px;
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    color: #FFFFFF;
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+
+    transition:
+      background-color .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease,
+      transform .25s ease;
+  }
+
+  .donation-primary {
+    background: var(--cta-navy);
+
+    border: 1px solid
+      rgba(255, 255, 255, .22);
+
+    box-shadow:
+      0 6px 20px rgba(13, 48, 69, .18);
+  }
+
+  .donation-secondary {
+    background: rgba(255, 255, 255, .10);
+
+    border: 1px solid
+      rgba(255, 255, 255, .45);
+  }
+
+  .donation-primary svg,
+  .donation-secondary svg {
+    display: block;
+    flex-shrink: 0;
+
+    background: transparent;
+
+    transition: transform .25s ease;
+  }
+
+  .donation-primary:focus-visible,
+  .donation-secondary:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+
+  /* ==============================
+     HOVER INTERACTIONS
+  ============================== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .donation-primary:hover {
+      background: var(--cta-navy-dark);
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 10px 28px rgba(13, 48, 69, .24);
+    }
+
+    .donation-secondary:hover {
+      background: rgba(255, 255, 255, .20);
+
+      border-color: rgba(255, 255, 255, .65);
+
+      transform: translateY(-2px);
+    }
+
+    .donation-secondary:hover svg {
+      transform: translateY(3px);
+    }
+
+  }
+
+  .donation-primary:active,
+  .donation-secondary:active {
+    transform: translateY(0);
+  }
+
+  /* ==============================
+     TABLET
+  ============================== */
+
+  @media (max-width: 900px) {
+
+    .cta-sec {
+      padding-block: 76px;
+    }
+
+    .cta-container {
+      padding-inline: 28px;
+    }
+
+  }
+
+  /* ==============================
+     MOBILE FULL WIDTH
+  ============================== */
+
+  @media (max-width: 600px) {
+
+    .cta-sec {
+      width: 100%;
+      max-width: none;
+
+      margin: 0;
+      padding-block: 56px;
+
+      border-radius: 0;
+
+      background-image: radial-gradient(
+        ellipse 95% 95% at 50% 50%,
+        #00796E 0%,
+        #00796E 28%,
+        #126A70 52%,
+        #16536A 78%,
+        #123C55 100%
+      );
+    }
+
+    .cta-container {
+      padding-inline: 20px;
+    }
+
+    .cta-label {
+      font-size: 10px;
+      gap: 8px;
+    }
+
+    .cta-label::before,
+    .cta-label::after {
+      width: 14px;
+    }
+
+    .cta-h2 {
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+      line-height: 1.25;
+
+      overflow-wrap: anywhere;
+    }
+
+    .cta-sub {
+      font-size: 14px;
+      line-height: 1.8;
+
+      margin-bottom: 26px;
+    }
+
+    .cta-btns {
+      flex-direction: column;
+      align-items: stretch;
+
+      gap: 12px;
+    }
+
+    .donation-primary,
+    .donation-secondary {
+      width: 100%;
+      min-height: 50px;
+
+      padding: 12px 16px;
+
+      font-size: 13px;
+    }
+
+  }
+
+  /* ==============================
+     SMALL MOBILE
+  ============================== */
+
+  @media (max-width: 360px) {
+
+    .cta-container {
+      padding-inline: 16px;
+    }
+
+    .cta-label {
+      letter-spacing: .1em;
+    }
+
+    .cta-h2 {
+      font-size: 1.75rem;
+    }
+
+  }
+
+  /* ==============================
+     REDUCED MOTION
+  ============================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .donation-primary,
+    .donation-secondary,
+    .cta-btns svg {
+      transition: none;
+    }
+
+    .donation-primary:hover,
+    .donation-secondary:hover,
+    .donation-secondary:hover svg {
+      transform: none;
+    }
+
+  }
 </style>

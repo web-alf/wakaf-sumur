@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gerakan Wakaf Sumur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+/* â”€â”€ Layout: full-width sections, centered max-width content â”€â”€ */
+:root {
+  --primary:      #157CCF;
+  --primary-dark: #0e5a9a;
+  --primary-xd:   #0a3f70;
+  --primary-lt:   #ebf4fd;
+  --primary-pale: #f4f9fe;
+  --bg:           #ffffff;
+  --fg:           #060E1E;
+  --fg-muted:     #374b60;
+  --surface:      #ffffff;
+  --border:       #cde0f2;
+  --radius:       12px;
+  --ff-head:      'Plus Jakarta Sans', system-ui, sans-serif;
+  --ff-body:      'Inter', system-ui, sans-serif;
+}
+/* Dark mode disabled â€” halaman selalu tampil light theme */
+
+*,*::before,*::after{box-sizing:border-box}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-body);
+  margin: 0; padding: 0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content:""; position:fixed; inset:0 0 auto;
+  height:env(safe-area-inset-top,0px); z-index:201;
+  background: var(--bg);
+}
+
+.wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding-left:  max(24px, env(safe-area-inset-left,0px));
+  padding-right: max(24px, env(safe-area-inset-right,0px));
+}
+
+
+/* â”€â”€ Logo images â”€â”€ */
+.logo { gap: 0; }
+.logo-img {
+  width: 44px; height: 44px;
+  border-radius: 50%; object-fit: cover; display: block;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+.logo-img:hover { opacity: .88; transform: scale(1.04); transition: all .18s; }
+.f-logo { gap: 0; }
+.f-logo-img {
+  width: 48px; height: 48px;
+  border-radius: 50%; object-fit: cover; display: block;
+  box-shadow: 0 1px 6px rgba(0,0,0,.35);
+}
+/* All content sections â†’ pure white background */
+.section-alt { background: #ffffff !important; }
+.stats-bar   { background: #ffffff !important; border-top: 1px solid var(--border); }
+/* â•â•â• NAVBAR â•â•â• */
+.navbar {
+  position: sticky;
+  top: env(safe-area-inset-top,0px);
+  z-index: 200;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  height: 68px; gap: 24px;
+  padding-left:  max(24px, env(safe-area-inset-left,0px));
+  padding-right: max(24px, env(safe-area-inset-right,0px));
+  max-width: 1200px; margin: 0 auto;
+}
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+.logo-mark {
+  width:40px; height:40px; border-radius:10px;
+  background: var(--primary);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:var(--ff-head); font-weight:800; font-size:14px;
+}
+.logo-name { font-family:var(--ff-head); font-weight:700; font-size:14px; color:var(--fg); line-height:1.2; }
+.logo-name span { display:block; font-size:11px; font-weight:500; color:var(--fg-muted); }
+
+.nav-menu { display:flex; align-items:center; gap:2px; list-style:none; margin:0; padding:0; }
+.nav-menu > li { position:relative; }
+.nav-menu a {
+  display:flex; align-items:center; gap:4px;
+  padding:8px 12px; color:var(--fg);
+  text-decoration:none; font-size:14px; font-weight:500;
+  border-radius:8px; transition:background .15s, color .15s; white-space:nowrap;
+}
+.nav-menu a:hover { background:var(--primary-lt); color:var(--primary); }
+.nav-cta {
+  background: var(--primary) !important; color:#fff !important;
+  padding: 10px 20px !important; font-weight:700 !important;
+  border-radius:8px !important;
+}
+.nav-cta:hover { background:var(--primary-dark) !important; }
+
+.dropdown-menu {
+  display:none; position:absolute; top:calc(100% + 10px); left:0;
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:var(--radius); padding:8px; min-width:230px;
+  box-shadow:0 12px 32px rgba(21,124,207,.14); z-index:300;
+}
+.nav-menu > li:hover .dropdown-menu { display:block; }
+.dropdown-menu a {
+  gap:12px; padding:10px 12px; border-radius:8px;
+  font-size:14px; color:var(--fg);
+}
+.dropdown-menu a:hover { background:var(--primary-lt); color:var(--primary); }
+.d-icon {
+  width:32px; height:32px; border-radius:8px; background:var(--primary-lt);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.caret { width:14px; height:14px; transition:transform .2s; }
+.nav-menu > li:hover .caret { transform:rotate(180deg); }
+
+.hamburger {
+  display:none; background:none; border:none; cursor:pointer;
+  padding:8px; color:var(--fg);
+}
+
+/* â•â•â• MOBILE NAV â•â•â• */
+.mobile-overlay {
+  display:none; position:fixed; inset:0;
+  background:var(--bg); z-index:400;
+  flex-direction:column; overflow-y:auto;
+  padding-top: calc(env(safe-area-inset-top,0px) + 72px);
+  padding-bottom: max(20px, env(safe-area-inset-bottom,0px));
+  padding-left:  max(20px, env(safe-area-inset-left,0px));
+  padding-right: max(20px, env(safe-area-inset-right,0px));
+  gap:6px;
+}
+.mobile-overlay.open { display:flex; }
+.mobile-overlay a {
+  display:block; padding:14px 18px;
+  text-decoration:none; color:var(--fg);
+  font-size:16px; font-weight:500;
+  border:1px solid var(--border); border-radius:10px;
+}
+.mobile-overlay a:hover { background:var(--primary-lt); color:var(--primary); }
+.mobile-overlay .sub { padding-left:36px; font-size:14px; background:var(--surface); }
+.mobile-overlay .m-cta {
+  background:var(--primary) !important; color:#fff !important;
+  border-color:var(--primary) !important; text-align:center; font-weight:700;
+}
+.m-close {
+  display:none; position:fixed;
+  top: max(14px,calc(env(safe-area-inset-top,0px)+14px));
+  right: max(14px,env(safe-area-inset-right,0px));
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:10px; cursor:pointer; z-index:401; color:var(--fg);
+  align-items:center; justify-content:center;
+}
+.m-close.show { display:flex; }
+
+/* â•â•â• HERO SLIDESHOW â•â•â• */
+.hero {
+  position:relative; color:#fff;
+  padding:90px 0 110px; overflow:hidden;
+  min-height:580px;
+}
+
+/* Fallback gradient (shown while images load / if CSP blocks them) */
+.hero-slides-bg {
+  position:absolute; inset:0; z-index:0;
+  background: linear-gradient(140deg, var(--primary-xd) 0%, var(--primary) 55%, #2998d6 100%);
+}
+
+/* Individual slide */
+.hero-slide {
+  position:absolute; inset:0;
+  background-size:cover; background-position:center center;
+  opacity:0; transition:opacity 1.4s cubic-bezier(.4,0,.2,1);
+  will-change:opacity;
+}
+.hero-slide.active { opacity:1; }
+
+/* Dark gradient overlay for text legibility */
+.hero-overlay {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background: linear-gradient(
+    160deg,
+    rgba(5,16,32,.78) 0%,
+    rgba(10,28,55,.55) 55%,
+    rgba(5,16,32,.72) 100%
+  );
+}
+
+.hero .wrap { position:relative; z-index:2; }
+
+/* Slide dots navigation */
+.hero-dots {
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+  z-index:3; display:flex; gap:8px; align-items:center;
+}
+.hero-dot {
+  width:8px; height:8px; border-radius:4px;
+  background:rgba(255,255,255,.38); border:none; cursor:pointer;
+  padding:0; transition:all .35s ease; flex-shrink:0;
+}
+.hero-dot.active {
+  background:#fff; width:26px;
+}
+.hero-dot:hover { background:rgba(255,255,255,.75); }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+  border-radius:100px; padding:6px 16px;
+  font-size:12px; font-weight:700; letter-spacing:.3px;
+  margin-bottom:28px; backdrop-filter:blur(4px);
+}
+.hero h1 {
+  font-family:var(--ff-head); font-size:clamp(34px,5vw,58px);
+  font-weight:800; line-height:1.12; margin:0 0 22px;
+  text-wrap:balance; max-width:640px;
+}
+.hero h1 em { color:#93d7ff; font-style:normal; }
+.hero p {
+  font-size:17px; line-height:1.72; max-width:530px;
+  margin:0 0 38px; opacity:.9;
+}
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.btn-white {
+  background:#fff; color:var(--primary);
+  padding:14px 28px; border-radius:10px; font-size:15px; font-weight:700;
+  text-decoration:none; display:inline-block; transition:all .2s;
+  border:2px solid #fff;
+}
+.btn-white:hover { background:#e8f4fc; transform:translateY(-2px); }
+.btn-ghost {
+  background:transparent; color:#fff;
+  padding:12px 26px; border-radius:10px; font-size:15px; font-weight:600;
+  text-decoration:none; display:inline-block; transition:all .2s;
+  border:2px solid rgba(255,255,255,.45);
+}
+.btn-ghost:hover { background:rgba(255,255,255,.1); border-color:#fff; }
+
+/* â•â•â• STATS â•â•â• */
+.stats-bar { background:var(--surface); border-top:1px solid var(--border); padding:40px 0; }
+.stats-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:16px; text-align:center;
+}
+.stat-num {
+  font-family:var(--ff-head); font-size:34px; font-weight:800;
+  color:var(--primary); display:block; font-variant-numeric:tabular-nums;
+}
+.stat-lbl { font-size:13px; color:var(--fg-muted); margin-top:4px; }
+
+/* â•â•â• SHARED SECTION â•â•â• */
+.section { padding:80px 0; }
+.section-alt { background:var(--surface); }
+.sec-head { text-align:center; max-width:600px; margin:0 auto 56px; }
+.eyebrow {
+  display:inline-block; font-size:11px; font-weight:700;
+  letter-spacing:1.8px; text-transform:uppercase;
+  color:var(--primary); margin-bottom:12px;
+}
+.sec-head h2 {
+  font-family:var(--ff-head); font-size:clamp(26px,3.5vw,38px);
+  font-weight:800; line-height:1.2; margin:0 0 16px;
+  text-wrap:balance; color:var(--fg);
+}
+.sec-head p { color:var(--fg-muted); font-size:16px; line-height:1.7; margin:0; }
+
+/* â•â•â• PROGRAMS â•â•â• */
+.programs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.prog-card {
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:var(--radius); overflow:hidden;
+  transition:transform .2s, box-shadow .2s;
+}
+.prog-card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(21,124,207,.13); }
+.prog-top {
+  background:linear-gradient(135deg, var(--primary-xd) 0%, var(--primary) 60%, #2998d6 100%);
+  padding:36px; display:flex; align-items:center; justify-content:center;
+}
+.prog-icon {
+  width:68px; height:68px; border-radius:50%;
+  background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.25);
+  display:flex; align-items:center; justify-content:center;
+}
+.prog-body { padding:26px 28px; }
+.prog-body h3 {
+  font-family:var(--ff-head); font-size:18px; font-weight:700;
+  margin:0 0 10px; color:var(--fg);
+}
+.prog-body p { font-size:14px; color:var(--fg-muted); line-height:1.65; margin:0 0 20px; }
+.prog-link {
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--primary); font-size:14px; font-weight:600;
+  text-decoration:none; transition:gap .15s;
+}
+.prog-link:hover { gap:10px; }
+
+/* â•â•â• ABOUT â•â•â• */
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:64px; align-items:center;
+}
+.about-text h2 {
+  font-family:var(--ff-head); font-size:clamp(26px,3vw,36px);
+  font-weight:800; line-height:1.2; margin:12px 0 20px;
+  text-wrap:balance; color:var(--fg);
+}
+.about-text p { color:var(--fg-muted); font-size:15px; line-height:1.75; margin:0 0 20px; }
+.legal-chips { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+.legal-chip { background:var(--primary-lt); border-radius:10px; padding:12px 16px; }
+.legal-chip-label {
+  font-size:10px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.9px; color:var(--primary); margin-bottom:3px;
+}
+.legal-chip-value { font-size:13px; color:var(--fg); font-weight:600; }
+
+.about-card {
+  background:linear-gradient(140deg, var(--primary-xd) 0%, var(--primary) 100%);
+  border-radius:20px; padding:44px 36px; color:#fff; text-align:center;
+}
+.about-card h3 {
+  font-family:var(--ff-head); font-size:22px; font-weight:800;
+  margin:20px 0 12px;
+}
+.about-card p { font-size:14px; opacity:.85; line-height:1.7; margin:0 0 28px; }
+.about-card cite { display:block; font-size:12px; opacity:.6; font-style:normal; margin-top:8px; }
+
+/* â•â•â• CTA â•â•â• */
+.cta-sec {
+  background:linear-gradient(140deg, var(--primary-xd) 0%, var(--primary) 60%, #2998d6 100%);
+  color:#fff; padding:88px 0; text-align:center;
+}
+.cta-sec h2 {
+  font-family:var(--ff-head); font-size:clamp(28px,4vw,44px);
+  font-weight:800; margin:0 0 18px; text-wrap:balance;
+}
+.cta-sec p { font-size:17px; opacity:.9; max-width:520px; margin:0 auto 38px; line-height:1.65; }
+.cta-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+
+
+/* â”€â”€ 1. MASALAH / EMOTIONAL HOOK â”€â”€ */
+.masalah-sec { background: #fff; padding: 80px 0; }
+.masalah-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.masalah-visual {
+  background: linear-gradient(160deg, #0a3f70 0%, #157CCF 100%);
+  border-radius: 24px;
+  padding: 48px 32px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.masalah-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("B64 width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.masalah-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.masalah-bignum { font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 800; font-family: var(--ff-head); line-height: 1; }
+.masalah-desc { font-size: 1rem; opacity: .85; margin-top: 10px; line-height: 1.6; }
+.masalah-source { font-size: .78rem; opacity: .6; margin-top: 8px; }
+.masalah-text .sec-label { color: var(--primary); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.masalah-text h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: var(--fg); margin-bottom: 20px; line-height: 1.25; }
+.masalah-text p { color: var(--fg-muted); line-height: 1.8; margin-bottom: 16px; }
+.masalah-list { list-style: none; padding: 0; margin: 0 0 28px; }
+.masalah-list li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--fg-muted); line-height: 1.55; font-size: .95rem; }
+.masalah-list li:last-child { border-bottom: none; }
+.masalah-list .m-icon { width: 28px; height: 28px; background: var(--primary-lt); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .85rem; flex-shrink: 0; margin-top: 2px; }
+
+/* â”€â”€ 2. DAMPAK NYATA â”€â”€ */
+.dampak-sec { background: var(--primary-pale); padding: 80px 0; }
+.dampak-heading .sec-label { color: var(--primary); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+.dampak-heading h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--fg); }
+.dampak-card {
+  background: linear-gradient(135deg, #0d3d5e 0%, #0a3f70 50%, #157CCF 100%);
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(13,61,94,.35);
+}
+.dampak-item { text-align: center; padding: 40px 24px; position: relative; }
+.dampak-item:not(:last-child)::after {
+  content: '';
+  position: absolute; right: 0; top: 20%; height: 60%;
+  width: 1px; background: rgba(255,255,255,.18);
+}
+.dampak-num { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; color: #fff; font-family: var(--ff-head); line-height: 1; }
+.dampak-unit { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+.dampak-lbl { font-size: .88rem; color: rgba(255,255,255,.72); margin-top: 8px; line-height: 1.4; }
+
+/* â”€â”€ 3. MENGAPA WAKAF AIR â”€â”€ */
+.mengapa-sec { background: #fff; padding: 80px 0; }
+.mengapa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.mengapa-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 28px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.mengapa-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(21,124,207,.13); }
+.mengapa-num { font-size: 2.4rem; font-weight: 800; color: var(--primary); font-family: var(--ff-head); line-height: 1; margin-bottom: 20px; opacity: .25; }
+.mengapa-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--fg); margin-bottom: 12px; }
+.mengapa-card p { font-size: .92rem; color: var(--fg-muted); line-height: 1.7; }
+
+/* â”€â”€ 4. TESTIMONIAL â”€â”€ */
+.testi-sec { background: var(--primary-pale); padding: 80px 0; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.testi-card { background: #fff; border-radius: var(--radius); padding: 36px 28px; box-shadow: 0 8px 32px rgba(21,124,207,.10); border: 1px solid var(--border); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.testi-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(21,124,207,.18); }
+.testi-quote { color: var(--fg-muted); line-height: 1.8; font-size: .95rem; margin-bottom: 24px; font-style: italic; position: relative; padding-left: 20px; }
+.testi-quote::before { content: '"'; position: absolute; left: 0; top: -4px; font-size: 2.4rem; color: var(--primary); font-family: var(--ff-head); line-height: 1; opacity: .4; }
+.testi-author { display: flex; align-items: center; gap: 14px; }
+.testi-av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+.testi-name { font-weight: 700; font-size: .9rem; color: var(--fg); }
+.testi-role { font-size: .8rem; color: var(--fg-muted); }
+
+/* â”€â”€ 5. MULTI-CTA BLOCK â”€â”€ */
+.multicta-sec { background: linear-gradient(135deg, #071525 0%, #0a3f70 50%, #157CCF 100%); padding: 80px 0; }
+.multicta-sec .sec-head h2 { color: #fff; }
+.multicta-sec .sec-head p { color: rgba(255,255,255,.75); }
+.multicta-card:hover { background: rgba(255,255,255,.18); transform: translateY(-4px); }
+.multicta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+.multicta-card { 
+  background: rgba(255,255,255,.1); 
+  border: 1px solid rgba(255,255,255,.2); 
+  border-radius: 20px; padding: 36px 28px; text-align: center;
+  backdrop-filter: blur(10px);
+  transition: background .25s, transform .2s;
+}
+
+.mc-icon { font-size: 2.8rem; margin-bottom: 18px; }
+.mc-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.mc-desc { font-size: .9rem; color: rgba(255,255,255,.72); line-height: 1.65; margin-bottom: 24px; }
+.btn-mc { 
+  display: inline-block; background: #fff; color: var(--primary-dark); 
+  font-weight: 700; font-size: .9rem; padding: 12px 28px; 
+  border-radius: 50px; text-decoration: none; 
+  transition: opacity .2s, transform .15s;
+}
+.btn-mc:hover { opacity: .92; transform: translateY(-1px); }
+
+@media (max-width: 768px) {
+  .masalah-wrap, .mengapa-grid, .testi-grid, .multicta-grid { grid-template-columns: 1fr; }
+  .dampak-card { grid-template-columns: 1fr 1fr; }
+  .dampak-item:not(:last-child)::after { display: none; }
+  .dampak-item { padding: 28px 16px; }
+}
+
+
+
+/* â”€â”€ GALLERY SLIDESHOW â”€â”€ */
+.gallery-slider { position: relative; overflow: hidden; border-radius: 20px; background: var(--bg); box-shadow: 0 8px 32px rgba(21,124,207,.12); border: 1px solid var(--border); }
+.gallery-track { display: flex; transition: transform .45s cubic-bezier(.4,0,.2,1); will-change: transform; }
+.gallery-slide { min-width: 100%; display: flex; flex-direction: column; }
+.gallery-img { height: 420px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.gallery-ph { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.gallery-ph-icon { font-size: 3.5rem; }
+.gallery-ph-txt { color: rgba(255,255,255,.65); font-size: .9rem; letter-spacing: .08em; }
+.gallery-caption { padding: 20px 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg); }
+.gallery-caption p { margin: 0; color: var(--fg-muted); font-size: .92rem; flex: 1; min-width: 200px; }
+.gallery-loc { font-size: .82rem; color: var(--fg-muted); white-space: nowrap; }
+.gallery-badge { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 50px; letter-spacing: .04em; white-space: nowrap; }
+.badge-sumur  { background: #dbeafe; color: #1d4ed8; }
+.badge-bersih { background: #d1fae5; color: #065f46; }
+.badge-minum  { background: #fef3c7; color: #92400e; }
+.gallery-prev, .gallery-next { position: absolute; top: calc(420px / 2); transform: translateY(-50%); background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,.12); transition: background .2s, box-shadow .2s; z-index: 2; }
+.gallery-prev { left: 16px; }
+.gallery-next { right: 16px; }
+.gallery-prev:hover, .gallery-next:hover { background: var(--primary); color: #fff; box-shadow: 0 4px 16px rgba(21,124,207,.25); }
+.gallery-dots { position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
+.gallery-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.45); border: none; cursor: pointer; padding: 0; transition: background .2s, width .2s; }
+.gallery-dot.active { background: #fff; width: 24px; border-radius: 4px; }
+@media (max-width: 768px) {
+  .gallery-img { height: 240px; }
+  .gallery-prev, .gallery-next { width: 36px; height: 36px; font-size: 1.1rem; top: calc(240px / 2); }
+  .gallery-dots { bottom: 68px; }
+  .gallery-caption { padding: 14px 16px; }
+}
+
+/* â•â•â• FOOTER â€” dark style (ala alhidayah.com) â•â•â• */
+footer {
+  background: #ffffff;
+  color: var(--fg-muted);
+  padding: 64px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+}
+.f-logo { margin-bottom: 16px; }
+.f-logo-img {
+  width: 52px; height: 52px;
+  border-radius: 50%; object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+.f-desc {
+  color: var(--fg-muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+.f-desc strong { color: var(--fg); }
+.social-row {
+  display: flex; gap: 10px; margin-top: 4px;
+}
+.soc-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--primary-lt);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary);
+  transition: background .2s, color .2s;
+  text-decoration: none;
+}
+.soc-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.f-col h4 {
+  font-family: var(--ff-head);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fg);
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.legal-rows { display: flex; flex-direction: column; gap: 12px; }
+.legal-row-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--primary); margin-bottom: 2px;
+}
+.legal-row-val { font-size: 13px; color: var(--fg); }
+.contact-rows { display: flex; flex-direction: column; gap: 14px; }
+.contact-row { display: flex; gap: 12px; align-items: flex-start; }
+.c-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--primary-lt);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary); flex-shrink: 0; margin-top: 1px;
+}
+.c-text { color: var(--fg-muted); font-size: 13px; line-height: 1.6; }
+.c-text a { color: var(--fg); text-decoration: none; font-weight: 500; }
+.c-text a:hover { color: var(--primary); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 12.5px; color: var(--fg-muted);
+}
+.foot-links { display: flex; gap: 20px; }
+.foot-links a {
+  color: var(--fg-muted); text-decoration: none;
+  transition: color .15s;
+}
+.foot-links a:hover { color: var(--primary); }
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+
+/* HERO â€” right photo + seamless gradient */
+.hero {
+  --hero-base: #0a3f70;
+  --hero-image-width: 66%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 560px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  background: var(--hero-base);
+  color: #fff;
+}
+.hero-slides-bg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--hero-image-width);
+  z-index: 0;
+  background: var(--hero-base);
+}
+.hero-slide {
+  background-position: center center;
+  background-size: cover;
+  transition: opacity .9s ease-in-out;
+  will-change: auto;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--hero-image-width);
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    var(--hero-base) 0%,
+    rgba(10, 63, 112, .98) 12%,
+    rgba(10, 63, 112, .84) 27%,
+    rgba(10, 63, 112, .30) 51%,
+    rgba(10, 63, 112, 0) 78%
+  );
+  pointer-events: none;
+}
+.hero .wrap {
+  width: 100%;
+  padding-top: 88px;
+  padding-bottom: 88px;
+  position: relative;
+  z-index: 2;
+}
+.hero-copy {
+  width: 53%;
+  max-width: 590px;
+  min-width: 0;
+}
+.hero .hero-badge {
+  max-width: 100%;
+  padding: 7px 13px;
+  margin-bottom: 22px;
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.24);
+  backdrop-filter: none;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.hero-badge svg { flex-shrink: 0; }
+.hero h1 {
+  font-size: clamp(36px, 4.5vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.hero h1 em { color: #a3dcff; }
+.hero p {
+  max-width: 490px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.8;
+  color: #e5f2ff;
+  opacity: 1;
+  margin-bottom: 30px;
+}
+.hero .hero-actions { gap: 12px; }
+.hero .hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hero .hero-actions a:focus-visible,
+.hero-dot:focus-visible,
+.hero-pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.hero-dots {
+  bottom: 28px;
+  right: max(24px, calc((100% - 1152px) / 2));
+  left: auto;
+  transform: none;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: rgba(5, 30, 57, .72);
+  gap: 2px;
+}
+.hero-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border-radius: 20px;
+}
+.hero-dot.active { width: 36px; background: transparent; }
+.hero-dot:hover { background: rgba(255,255,255,.10); }
+.hero-dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.65);
+  transition: width .25s ease;
+}
+.hero-dot.active::after { width: 22px; background: #fff; }
+.hero-pause {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+.hero-pause:hover { background: rgba(255,255,255,.15); }
+
+@media (max-width: 900px) and (min-width: 769px) {
+  .hero-copy { width: 58%; }
+  .hero-overlay {
+    background: linear-gradient(90deg, var(--hero-base) 0%,
+      rgba(10,63,112,.96) 23%, rgba(10,63,112,.75) 38%,
+      rgba(10,63,112,.12) 72%, transparent 100%);
+  }
+}
+@media (max-width: 768px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    --hero-photo-height: clamp(220px, 56vw, 340px);
+  }
+  .hero-slides-bg, .hero-overlay {
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--hero-photo-height);
+  }
+  .hero-slide { background-position: center 42%; }
+  .hero-overlay {
+    background: linear-gradient(180deg,
+      rgba(10,63,112,0) 30%,
+      rgba(10,63,112,.20) 55%,
+      rgba(10,63,112,.84) 86%,
+      var(--hero-base) 100%);
+  }
+  .hero .wrap {
+    padding-top: calc(var(--hero-photo-height) - 14px);
+    padding-bottom: 78px;
+  }
+  .hero-copy { width: 100%; max-width: 560px; }
+  .hero .hero-badge { margin-bottom: 17px; font-size: 10px; }
+  .hero h1 { font-size: clamp(32px, 7.8vw, 48px); margin-bottom: 16px; }
+  .hero p { font-size: 15px; margin-bottom: 24px; }
+  .hero-dots { left: 50%; right: auto; transform: translateX(-50%); bottom: 20px; }
+}
+@media (max-width: 420px) {
+  .hero .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero .hero-actions a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-dot, .hero-dot::after, .hero .hero-actions a { transition: none; }
+  .hero .hero-actions a:hover { transform: none; }
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- â•â•â• NAVBAR â•â•â• -->
+<nav class="navbar" role="navigation" aria-label="Navigasi utama">
+  <div class="nav-inner">
+    <a class="logo" href="#beranda" aria-label="Gerakan Wakaf Sumur â€” beranda">
+      <img src="B64" alt="Gerakan Wakaf Sumur" class="logo-img" width="44" height="44">
+    </a>
+
+    <ul class="nav-menu" id="navMenu" role="menubar">
+      <li role="none"><a href="#tentang" role="menuitem">Tentang Kami</a></li>
+      <li role="none" id="progItem">
+        <a href="#program" role="menuitem" aria-haspopup="true">
+          Program
+          <svg class="caret" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown-menu" role="menu">
+          <a href="#wakaf-sumur" role="menuitem">
+            <div class="d-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#157CCF" stroke-width="2"/><path d="M12 7v4l3 3" stroke="#157CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Wakaf Sumur
+          </a>
+          <a href="#distribusi-bersih" role="menuitem">
+            <div class="d-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 7 5 10.5 5 13.5a7 7 0 0014 0C19 10.5 16 7 12 2z" stroke="#157CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Distribusi Air Bersih
+          </a>
+          <a href="#distribusi-minum" role="menuitem">
+            <div class="d-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 8h1a4 4 0 010 8h-1" stroke="#157CCF" stroke-width="2" stroke-linecap="round"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" stroke="#157CCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="6" y1="1" x2="6" y2="4" stroke="#157CCF" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="1" x2="10" y2="4" stroke="#157CCF" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="1" x2="14" y2="4" stroke="#157CCF" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            Distribusi Air Minum
+          </a>
+        </div>
+      </li>
+      <li role="none"><a href="#rekening" role="menuitem">Rekening</a></li>
+      <li role="none"><a href="#faq" role="menuitem">FAQ</a></li>
+      <li role="none"><a href="#artikel" role="menuitem">Artikel</a></li>
+      <li role="none"><a href="#donasi" class="nav-cta" role="menuitem">Donasi Sekarang</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamBtn" aria-label="Buka menu navigasi" onclick="openNav()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<button class="m-close" id="mClose" onclick="closeNav()" aria-label="Tutup menu">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</button>
+<nav class="mobile-overlay" id="mNav" aria-label="Menu mobile">
+  <a href="#tentang" onclick="closeNav()">Tentang Kami</a>
+  <a href="#program" onclick="closeNav()">Program</a>
+  <a href="#wakaf-sumur" class="sub" onclick="closeNav()">â†³ Wakaf Sumur</a>
+  <a href="#distribusi-bersih" class="sub" onclick="closeNav()">â†³ Distribusi Air Bersih</a>
+  <a href="#distribusi-minum" class="sub" onclick="closeNav()">â†³ Distribusi Air Minum</a>
+  <a href="#rekening" onclick="closeNav()">Rekening</a>
+  <a href="#faq" onclick="closeNav()">FAQ</a>
+  <a href="#artikel" onclick="closeNav()">Artikel</a>
+  <a href="#donasi" class="m-cta" onclick="closeNav()">ðŸ’§ Donasi Sekarang</a>
+</nav>
+
+<!-- â•â•â• HERO â•â•â• -->
+<section class="hero" id="beranda">
+
+  <!-- Background slideshow -->
+  <div class="hero-slides-bg" aria-hidden="true">
+    <div class="hero-slide active" id="slide-0"
+      style="background-image:url('B64')"></div>
+    <div class="hero-slide" id="slide-1"
+      style="background-image:url('B64')"></div>
+    <div class="hero-slide" id="slide-2"
+      style="background-image:url('B64')"></div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="wrap">
+    <div class="hero-copy">
+    <div class="hero-badge" aria-label="Lembaga resmi berbadan hukum">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Lembaga Wakaf Resmi &amp; Berbadan Hukum
+    </div>
+    <h1>Wakafkan Sumur,<br><em>Alirkan Kehidupan</em></h1>
+    <p>Gerakan Wakaf Sumur hadir untuk memastikan setiap tetes air bersih sampai ke mereka yang membutuhkan. Bersama <strong>#SahabatSurga</strong>, kita wujudkan kebaikan yang mengalir tiada henti.</p>
+    <div class="hero-actions">
+      <a href="#donasi" class="btn-white">ðŸ’§ Wakaf Sekarang</a>
+      <a href="#program" class="btn-ghost">Lihat Program</a>
+    </div>
+    </div>
+  </div>
+
+  <!-- Dot navigation -->
+  <div class="hero-dots" role="group" aria-label="Navigasi foto">
+    <button type="button" class="hero-dot active" onclick="heroSlide(0)" aria-label="Foto 1" aria-pressed="true"></button>
+    <button type="button" class="hero-dot" onclick="heroSlide(1)" aria-label="Foto 2" aria-pressed="false"></button>
+    <button type="button" class="hero-dot" onclick="heroSlide(2)" aria-label="Foto 3" aria-pressed="false"></button>
+    <button type="button" class="hero-pause" aria-label="Jeda slideshow" title="Jeda slideshow">â…¡</button>
+  </div>
+
+</section>
+
+<!-- â•â• FUNNELING: MASALAH AIR (Emotional Hook) â•â• -->
+<section class="section masalah-sec" id="masalah-air">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:48px;">
+      <span class="eyebrow">Realita yang Menyakitkan</span>
+      <h2>Bayangkan 1 Hari Hidup Tanpa Air Bersih</h2>
+      <p>Ribuan keluarga di pelosok Indonesia harus berjalan berkilo-kilometer setiap hari hanya untuk mendapatkan air yang belum tentu bersih.</p>
+    </div>
+    <div class="masalah-wrap">
+      <div class="masalah-visual">
+        <div class="masalah-icon">ðŸ’§</div>
+        <div class="masalah-bignum">771 Juta</div>
+        <div class="masalah-desc">orang di dunia masih hidup<br>tanpa akses air bersih layak</div>
+        <div class="masalah-source">Sumber: WHO/UNICEF Joint Monitoring Programme, 2023</div>
+      </div>
+      <div class="masalah-text">
+        <ul class="masalah-list">
+          <li><div class="m-icon">ðŸ“š</div>Anak-anak tidak bisa sekolah karena harus antre air berjam-jam setiap pagi</li>
+          <li><div class="m-icon">ðŸ¤’</div>Penyakit diare &amp; kolera menyerang karena sumber air tidak higienis</li>
+          <li><div class="m-icon">ðŸ¤°</div>Ibu hamil &amp; menyusui berisiko tinggi akibat kekurangan air bersih</li>
+          <li><div class="m-icon">ðŸ’¸</div>Produktivitas warga terpuruk, kemiskinan semakin dalam dan sulit keluar</li>
+        </ul>
+        <a href="#program" class="btn btn-primary" onclick="document.getElementById('program').scrollIntoView({behavior:'smooth'});return false;">Lihat Program Kami â†’</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â• PROGRAMS â•â•â• -->
+<section class="section" id="program">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Program Unggulan</span>
+      <h2>Pilih Cara Anda Berbagi Kebaikan</h2>
+      <p>Setiap program dirancang agar air bersih dan layak konsumsi dapat diakses oleh masyarakat yang paling membutuhkan.</p>
+    </div>
+    <div class="programs-grid">
+
+      <article class="prog-card" id="wakaf-sumur">
+        <div class="prog-top">
+          <div class="prog-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 22 9 12 15 12 15 22" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prog-body">
+          <h3>Wakaf Sumur</h3>
+          <p>Bangun sumur bor di wilayah kekeringan. Satu sumur mampu menghidupi ratusan keluarga dan menjadi amal jariyah yang pahalanya terus mengalir.</p>
+          <a class="prog-link" href="#donasi">
+            Wakafkan Sumur
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="prog-card" id="distribusi-bersih">
+        <div class="prog-top">
+          <div class="prog-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8 7 5 10.5 5 13.5a7 7 0 0014 0C19 10.5 16 7 12 2z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 13.5a3 3 0 006 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prog-body">
+          <h3>Distribusi Air Bersih</h3>
+          <p>Distribusi air bersih ke daerah terpencil dan korban bencana menggunakan armada tangki air yang siap bergerak kapanpun dibutuhkan.</p>
+          <a class="prog-link" href="#donasi">
+            Dukung Program
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="prog-card" id="distribusi-minum">
+        <div class="prog-top">
+          <div class="prog-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M18 8h1a4 4 0 010 8h-1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="6" y1="1" x2="6" y2="4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="10" y1="1" x2="10" y2="4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="14" y1="1" x2="14" y2="4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prog-body">
+          <h3>Distribusi Air Minum</h3>
+          <p>Menyediakan air minum bersih dan aman yang telah melalui proses filtrasi dan sterilisasi untuk masyarakat yang belum memiliki akses air layak konsumsi.</p>
+          <a class="prog-link" href="#donasi">
+            Dukung Program
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- â•â• FUNNELING: DAMPAK NYATA â•â• -->
+<section class="section section-alt dampak-sec" id="dampak">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:36px;">
+      <span class="eyebrow">Dampak Nyata</span>
+      <h2>Setiap Wakaf Mengalirkan Perubahan Nyata</h2>
+    </div>
+    <div class="dampak-card">
+      <div class="dampak-item">
+        <div class="dampak-num">120.000<span class="dampak-unit">+</span></div>
+        <div class="dampak-lbl">#SahabatSurga</div>
+      </div>
+      <div class="dampak-item">
+        <div class="dampak-num">18</div>
+        <div class="dampak-lbl">Pesantren, Panti<br>&amp; TPQ Penerima</div>
+      </div>
+      <div class="dampak-item">
+        <div class="dampak-num">1.958</div>
+        <div class="dampak-lbl">Penerima<br>Manfaat</div>
+      </div>
+      <div class="dampak-item">
+        <div class="dampak-num">3</div>
+        <div class="dampak-lbl">Provinsi<br>Terjangkau</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â• ABOUT â•â•â• -->
+<section class="section section-alt" id="tentang">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="eyebrow">Tentang Kami</span>
+        <h2>Bantu Alirkan Air Bersih Hingga ke Pelosok</h2>
+        <p>Gerakan Wakaf Sumur adalah yayasan sosial yang berlegalitas resmi dan berbadan hukum dalam pendayagunaan dana wakaf dari <strong>#SahabatSurga</strong> untuk pemenuhan akses air bersih bagi tempat-tempat yang membutuhkan.</p>
+        <p>Dengan transparansi penuh dan tata kelola yang amanah, setiap donasi yang diamanahkan disalurkan secara tepat sasaran dan dapat dipertanggungjawabkan sepenuhnya.</p>
+        <div class="legal-chips">
+
+
+
+        </div>
+      </div>
+      <div class="about-card">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true" style="opacity:.88">
+          <circle cx="36" cy="36" r="34" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M36 10C36 10 20 26 20 38.5C20 47.6 27.2 55 36 55C44.8 55 52 47.6 52 38.5C52 26 36 10 36 10Z" fill="rgba(255,255,255,.85)"/>
+          <path d="M36 55v9" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Wakaf Jariyah</h3>
+        <p>
+          "Jika seseorang meninggal dunia, maka terputuslah amalnya kecuali tiga perkara: sedekah jariyah, ilmu yang bermanfaat, dan doa anak yang shaleh."
+          <cite>â€” HR. Muslim</cite>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- â•â• FUNNELING: MENGAPA WAKAF AIR â•â• -->
+<section class="section mengapa-sec" id="mengapa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Alasan Berwakaf</span>
+      <h2>Mengapa Wakaf Air Sangat Mendesak?</h2>
+      <p>Wakaf sumur bukan sekadar membangun infrastruktur â€” ini adalah amal jariyah yang terus mengalir hingga hari kiamat.</p>
+    </div>
+    <div class="mengapa-grid">
+      <div class="mengapa-card">
+        <div class="mengapa-num">01</div>
+        <h3>Pahala Jariyah Tanpa Henti</h3>
+        <p>Nabi SAW bersabda: <em>"Sebaik-baik sedekah adalah air."</em> Setiap tetes air yang diminum dari sumur wakaf Anda adalah pahala yang terus mengalir â€” bahkan setelah Anda tiada.</p>
+      </div>
+      <div class="mengapa-card">
+        <div class="mengapa-num">02</div>
+        <h3>Dampak Nyata &amp; Transparan</h3>
+        <p>Satu sumur wakaf melayani ratusan keluarga selama puluhan tahun. Setiap program dilengkapi laporan lapangan, foto, dan dokumentasi nyata â€” bukan sekadar angka di atas kertas.</p>
+      </div>
+      <div class="mengapa-card">
+        <div class="mengapa-num">03</div>
+        <h3>Solusi Berkelanjutan</h3>
+        <p>Berbeda dengan bantuan tunai yang habis sekali pakai, sumur wakaf adalah solusi permanen. Masyarakat menjadi mandiri, tidak lagi bergantung pada pasokan air dari luar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â• DOKUMENTASI PROGRAM â•â•â• -->
+<section class="section section-alt" id="dokumentasi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Galeri Dokumentasi</span>
+      <h2>Bukti Nyata di Lapangan</h2>
+      <p>Setiap program kami didokumentasikan untuk memastikan amanah dan transparansi kepada seluruh donatur dan wakif.</p>
+    </div>
+
+    <!-- Slideshow -->
+    <div class="gallery-slider" id="gallerySlider" role="region" aria-label="Galeri foto lapangan">
+      <div class="gallery-track" id="galleryTrack">
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Tim GWS bersama santri penerima program Sedekah Air Minum" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Distribusi air minum gratis di lingkungan pesantren" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Proses pengisian air minum dari armada GWS" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Penyerahan dokumen program kepada pengasuh ponpes" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Santri mengambil air dari armada distribusi GWS" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Survei dan penjajakan mesin pengolahan air bersih" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Mesin filtrasi & sterilisasi UV untuk pengolahan air" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Tim teknis menginspeksi armada distribusi air" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Penyaluran bantuan air bersih ke rumah warga" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Santri mengambil air minum dari armada GWS malam hari" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Pemasangan instalasi distribusi air di pesantren" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Santri penerima manfaat program Bantuan Air Bersih" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Air Bersih Untuk Santri â€” kolaborasi GWS & mitra" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Seremoni peresmian Sumur ke-12 di pondok pesantren" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Penyerahan plakat Sumur Bor kepada pengasuh ponpes" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Doa bersama santri saat groundbreaking sumur bor" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Implementasi program sumur bor di Yayasan Al-Barakah" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Program air bersih menjangkau pesantren di pelosok" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Distribusi air bersih untuk komunitas terdampak" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img" style="padding:0;overflow:hidden;background:#0a3f70">
+            <img src="B64" alt="Tim lapangan GWS bersama penerima manfaat" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+
+      </div><!-- /gallery-track -->
+
+      <!-- Controls -->
+      <button class="gallery-prev" onclick="galleryMove(-1)" aria-label="Slide sebelumnya">&#8249;</button>
+      <button class="gallery-next" onclick="galleryMove(1)" aria-label="Slide berikutnya">&#8250;</button>
+
+      <!-- Dots -->
+      <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Navigasi slide"></div>
+    </div><!-- /gallery-slider -->
+
+  </div>
+</section>
+
+
+
+<!-- â•â•â• TESTIMONIAL â•â•â• -->
+<section class="section testi-sec" id="testimonial">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Doa #SahabatSurga</span>
+      <h2>Bergabunglah Bersama Ribuan Wakif di Seluruh Nusantara</h2>
+      <p>Setiap tetes kebaikan Anda menciptakan gelombang perubahan yang nyata.</p>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-quote">Ya Allah, jadikan sumur ini sebagai amal jariyah yang mengalir hingga hari kiamat. Semoga setiap tegukan air menjadi doa bagi keluarga kami. Aamiin Ya Rabbal Alamin.</div>
+        <div class="testi-author">
+          <div class="testi-av">A</div>
+          <div>
+            <div class="testi-name">Hamba Allah</div>
+            <div class="testi-role">Wakif dari Surabaya</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">Alhamdulillah, setelah sumur dibangun anak-anak kami tidak perlu lagi berjalan jauh. Terima kasih para dermawan â€” semoga Allah membalas kebaikan kalian berlipat ganda.</div>
+        <div class="testi-author">
+          <div class="testi-av">R</div>
+          <div>
+            <div class="testi-name">Pak Rahmat</div>
+            <div class="testi-role">Penerima Manfaat, NTT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">Program wakaf sumur ini luar biasa â€” transparan, ada laporan fotonya, dan benar-benar sampai ke daerah terpencil. Sudah wakaf 3 kali dan insya Allah akan terus berlanjut.</div>
+        <div class="testi-author">
+          <div class="testi-av">F</div>
+          <div>
+            <div class="testi-name">F. Rahmawati</div>
+            <div class="testi-role">Wakif Rutin, Jakarta</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- â•â•â• REKENING â•â•â• -->
+<style>
+.rek-card { background:rgba(255,255,255,0.12);border-radius:12px;padding:20px 16px;text-align:center;position:relative; }
+.rek-bank { font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.7);margin-bottom:8px; }
+.rek-num  { font-size:20px;font-weight:800;color:#fff;letter-spacing:.04em;line-height:1.2;margin-bottom:10px; }
+.rek-copy { display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.18);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:600;padding:6px 12px;cursor:pointer;transition:background .2s; }
+.rek-copy:hover { background:rgba(255,255,255,0.3); }
+.rek-copy svg { width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+</style>
+<section class="section" id="rekening" style="background:#EBF4FB;">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Nomor Rekening</span>
+      <h2>Transfer Wakaf Anda</h2>
+      <p>Semua rekening atas nama <strong>Yayasan Gerakan Wakaf Sumur</strong></p>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#0a3f70,#157CCF);border-radius:20px;padding:36px 32px;max-width:860px;margin:0 auto;">
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+
+        <div class="rek-card">
+          <div class="rek-bank">BANK MANDIRI</div>
+          <div class="rek-num">1360020240013</div>
+          <button class="rek-copy" onclick="copyRek(this,'1360020240013')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="rek-card">
+          <div class="rek-bank">BRI</div>
+          <div class="rek-num">008301003594563</div>
+          <button class="rek-copy" onclick="copyRek(this,'008301003594563')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="rek-card">
+          <div class="rek-bank">BSI</div>
+          <div class="rek-num">7263493618</div>
+          <button class="rek-copy" onclick="copyRek(this,'7263493618')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="rek-card">
+          <div class="rek-bank">BNI</div>
+          <div class="rek-num">1818711204</div>
+          <button class="rek-copy" onclick="copyRek(this,'1818711204')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="rek-card">
+          <div class="rek-bank">BCA</div>
+          <div class="rek-num">7831221333</div>
+          <button class="rek-copy" onclick="copyRek(this,'7831221333')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="rek-card">
+          <div class="rek-bank">BCA SYARIAH</div>
+          <div class="rek-num">0301112322</div>
+          <button class="rek-copy" onclick="copyRek(this,'0301112322')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:20px;max-width:300px;margin:20px auto 0;">
+        <div class="rek-card">
+          <div class="rek-bank">BANK MUAMALAT</div>
+          <div class="rek-num">5010122916</div>
+          <button class="rek-copy" onclick="copyRek(this,'5010122916')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:20px;font-size:14px;color:#374b60;">Setelah transfer, konfirmasi donasi via WhatsApp ke tim kami ðŸ¤</p>
+  </div>
+</section>
+<script>
+function copyRek(btn, num) {
+  navigator.clipboard.writeText(num).then(function() {
+    var orig = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg> Tersalin!';
+    btn.style.background = 'rgba(72,210,120,0.4)';
+    setTimeout(function(){ btn.innerHTML = orig; btn.style.background = ''; }, 2000);
+  });
+}
+</script>
+
+
+<!-- â•â•â• CTA PENUTUP â•â•â• -->
+<section class="cta-sec" id="donasi">
+  <div class="wrap">
+    <h2>Jadilah #SahabatSurga Hari Ini</h2>
+    <p style="max-width:540px;margin:0 auto 36px;">Satu wakaf sumur Anda bisa mengalirkan air bersih bagi ratusan jiwa â€” dan pahalanya terus mengalir bahkan setelah Anda tiada.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://alfatihah.com/wakaf-sumur" class="btn btn-white">Wakaf Sumur Sekarang â†’</a>
+    </div>
+  </div>
+</section>
+
+<!-- â•â•â• FOOTER â•â•â• -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <!-- Kolom 1: Deskripsi + Sosmed -->
+      <div>
+        <div class="f-logo">
+          <img src="B64" alt="Gerakan Wakaf Sumur" class="f-logo-img" width="48" height="48">
+        </div>
+        <p class="f-desc">Gerakan Wakaf Sumur adalah yayasan sosial yang berlegalitas resmi dan berbadan hukum dalam pendayagunaan dana wakaf dari <strong style="color:#060E1E;font-weight:700">#SahabatSurga</strong> untuk pemenuhan akses air bersih bagi tempat-tempat yang membutuhkan.</p>
+        <div class="social-row" aria-label="Media sosial">
+          <a class="soc-btn" href="#" target="_blank" rel="noopener" aria-label="Instagram Gerakan Wakaf Sumur">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="currentColor" stroke-width="2"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a class="soc-btn" href="#" target="_blank" rel="noopener" aria-label="Facebook Gerakan Wakaf Sumur">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="soc-btn" href="#" target="_blank" rel="noopener" aria-label="YouTube Gerakan Wakaf Sumur">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.41 19.1C5.12 19.56 12 19.56 12 19.56s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.97A29 29 0 0023 11.75a29 29 0 00-.46-5.33z" stroke="currentColor" stroke-width="2"/>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom 2: Legalitas -->
+      <div class="f-col">
+        <h4>Legalitas</h4>
+        <div class="legal-rows">
+          <div>
+            <div class="legal-row-label">SK Menkumham RI</div>
+            <div class="legal-row-val">AHU-0027114.AH.01.12 TAHUN 2026</div>
+          </div>
+          <div>
+            <div class="legal-row-label">Izin STD LKS</div>
+            <div class="legal-row-val">B/7789/400.9.6.1/X/2026</div>
+          </div>
+          <div>
+            <div class="legal-row-label">Rekomendasi PUB</div>
+            <div class="legal-row-val">B/1181/400.10.4.4/XI/2026</div>
+          </div>
+          <div>
+            <div class="legal-row-label">Izin Nazhir BWI</div>
+            <div class="legal-row-val">3.3.00494</div>
+          </div>
+          <div>
+            <div class="legal-row-label">NPWP</div>
+            <div class="legal-row-val">99.651.632.4-518.000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom 3: Kontak -->
+      <div class="f-col">
+        <h4>Kontak</h4>
+        <div class="contact-rows">
+          <div class="contact-row">
+            <div class="c-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="c-text">Karang Duwet I, Karangrejek, Kec. Wonosari, Kabupaten Gunung Kidul, Daerah Istimewa Yogyakarta</div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="c-text">
+              <a href="https://wa.me/6285185999971?text=Halo%20kak%20aira%2C%20saya%20tertarik%20dengan%20program%20di%20Yayasan%20Gerakan%20Wakaf%20Sumur" target="_blank" rel="noopener">
+                085185999971
+              </a>
+              <div style="font-size:12px; color:#8898aa; margin-top:2px;">Aira â€” Gerakan Wakaf Sumur (WhatsApp)</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="c-text">
+              <a href="mailto:info@wakafsumur.com">info@wakafsumur.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p>Â© 2026 Gerakan Wakaf Sumur. Semua hak dilindungi.</p>
+      <div class="foot-links">
+        <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+        <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Hero Slideshow */
+  (function() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const slides = hero.querySelectorAll('.hero-slide');
+    const dots = hero.querySelectorAll('.hero-dot');
+    const pause = hero.querySelector('.hero-pause');
+    if (!slides.length || slides.length !== dots.length) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let cur = 0, timer = null, paused = motion.matches, hovered = false;
+    let tx = 0, ty = 0;
+    function activate(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === cur));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === cur);
+        dot.setAttribute('aria-pressed', String(i === cur));
+      });
+    }
+    function stopAuto() {
+      clearInterval(timer);
+      timer = null;
+    }
+    function startAuto() {
+      stopAuto();
+      if (!paused && !hovered && !hero.contains(document.activeElement) && !document.hidden) {
+        timer = setInterval(() => activate(cur + 1), 5500);
+      }
+    }
+    function updatePause() {
+      if (!pause) return;
+      pause.textContent = paused ? 'â–¶' : 'â…¡';
+      pause.setAttribute('aria-label', paused ? 'Putar slideshow' : 'Jeda slideshow');
+      pause.title = paused ? 'Putar slideshow' : 'Jeda slideshow';
+    }
+    window.heroSlide = function(n) { activate(n); startAuto(); };
+    pause?.addEventListener('click', () => {
+      paused = !paused;
+      updatePause();
+      startAuto();
+    });
+    hero.addEventListener('mouseenter', () => { hovered = true; stopAuto(); });
+    hero.addEventListener('mouseleave', () => { hovered = false; startAuto(); });
+    hero.addEventListener('focusin', stopAuto);
+    hero.addEventListener('focusout', () => setTimeout(startAuto, 0));
+    document.addEventListener('visibilitychange', startAuto);
+    motion.addEventListener('change', () => {
+      paused = motion.matches;
+      updatePause();
+      startAuto();
+    });
+    hero.addEventListener('touchstart', e => {
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    }, {passive:true});
+    hero.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      const dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        activate(cur + (dx < 0 ? 1 : -1));
+        startAuto();
+      }
+    }, {passive:true});
+    activate(0);
+    updatePause();
+    startAuto();
+  })();
+
+  // â”€â”€ Gallery Dokumentasi â”€â”€
+  (function(){
+    var track = document.getElementById('galleryTrack');
+    var dotsEl = document.getElementById('galleryDots');
+    if (!track || !dotsEl) return;
+    var slides = track.querySelectorAll('.gallery-slide');
+    var total = slides.length;
+    var cur = 0;
+    for (var i = 0; i < total; i++) {
+      (function(idx){
+        var dot = document.createElement('button');
+        dot.className = 'gallery-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('role','tab');
+        dot.setAttribute('aria-label','Slide '+(idx+1));
+        dot.setAttribute('aria-selected', idx===0 ? 'true':'false');
+        dot.addEventListener('click', function(){ galleryGo(idx); });
+        dotsEl.appendChild(dot);
+      })(i);
+    }
+    function galleryGo(idx){
+      cur = ((idx % total) + total) % total;
+      track.style.transform = 'translateX(-'+(cur*100)+'%)';
+      dotsEl.querySelectorAll('.gallery-dot').forEach(function(d,i){
+        d.className = 'gallery-dot'+(i===cur?' active':'');
+        d.setAttribute('aria-selected', i===cur?'true':'false');
+      });
+    }
+    window.galleryMove = function(dir){ galleryGo(cur+dir); };
+    var sl = document.getElementById('gallerySlider');
+    var tx = 0;
+    sl.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+    sl.addEventListener('touchend',function(e){
+      var dx=e.changedTouches[0].clientX-tx;
+      if(Math.abs(dx)>40) galleryGo(cur+(dx<0?1:-1));
+    },{passive:true});
+  })();
+
+  function openNav() {
+    document.getElementById('mNav').classList.add('open');
+    document.getElementById('mClose').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNav() {
+    document.getElementById('mNav').classList.remove('open');
+    document.getElementById('mClose').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  // Close mobile nav when any link inside it is clicked
+  document.querySelectorAll('.mobile-overlay a').forEach(a => {
+    a.addEventListener('click', closeNav);
+  });
+  // Close dropdown on outside click
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#progItem')) {
+      document.getElementById('progItem')?.classList.remove('open');
+    }
+  });
+  // Keyboard accessibility for dropdown
+  document.querySelectorAll('.dropdown-toggle').forEach(btn => {
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.closest('li')?.classList.toggle('open');
+      }
+    });
+  });
+</script>
+
+
+</body></html>

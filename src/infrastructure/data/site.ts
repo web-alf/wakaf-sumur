@@ -43,24 +43,14 @@ export const siteProfile: SiteProfile = {
     { label: 'Nomor Pokok Wajib Pajak', value: '99.651.632.4-518.000' },
     { label: 'Rekomendasi PUB', value: 'B/1181/400.10.4.4/XI/2026' },
   ],
-  footerColumns: [
-    {
-      title: 'Lembaga',
-      links: [
-        { label: 'Tentang Kami', target: { kind: 'anchor', href: '/tentang-kami' } },
-        { label: 'Hubungi Kami', target: { kind: 'anchor', href: '/#kontak' } },
-      ],
-    },
-    {
-      title: 'Kebijakan',
-      links: [
-        { label: 'FAQ', target: { kind: 'policy', policy: 'faq' } },
-        { label: 'Syarat & Ketentuan', target: { kind: 'policy', policy: 'terms' } },
-        { label: 'Kebijakan Refund', target: { kind: 'policy', policy: 'refund' } },
-        { label: 'Kebijakan Privasi', target: { kind: 'policy', policy: 'privacy' } },
-      ],
-    },
-  ],
+  // Kolom "Kontak" di footer. Nomor telepon = whatsappNumber di atas.
+  contact: {
+    address:
+      'Karang Duwet I, Karangrejek, Kapanewon Wonosari, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta',
+    contactPerson: 'Aira dari Gerakan Wakaf Sumur',
+    email: 'info@wakafsumur.com',
+  },
+  // Link kebijakan cukup di baris paling bawah footer (tidak diduplikasi di kolom).
   legalLinks: [
     { label: 'Syarat & Ketentuan', target: { kind: 'policy', policy: 'terms' } },
     { label: 'FAQ', target: { kind: 'policy', policy: 'faq' } },

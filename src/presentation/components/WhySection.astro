@@ -1,3 +1,4 @@
+
 ---
 import type { Reason } from '../../domain/entities/Reason';
 import { reasonIconSvg } from '../lib/programPresentation';
@@ -9,84 +10,458 @@ interface Props {
 const { reasons } = Astro.props;
 ---
 
-<section class="why-sec r">
+<section
+  id="mengapa"
+  class="section mengapa-sec"
+  aria-labelledby="mengapa-title"
+>
   <div class="wrap">
-    <div class="why-eyebrow">02 / Mengapa Kami</div>
-    <h2 class="why-h2">Mengapa berwakaf melalui <em>Wakaf Sumur</em>?</h2>
-    <p class="why-sub">Karena amanah Anda bukan sekadar uang. Ini adalah aliran pahala yang tidak terputus, selama air itu terus mengalir.</p>
-    <div class="why-cards">
+
+    <!-- Section heading -->
+    <header class="sec-head">
+      <span class="eyebrow">
+        Alasan Berwakaf
+      </span>
+
+      <h2 id="mengapa-title">
+        Mengapa Wakaf Air
+        <span>Sangat Mendesak?</span>
+      </h2>
+
+      <p>
+        Wakaf sumur bukan sekadar membangun infrastruktur,
+        tetapi amal jariyah yang terus mengalir hingga
+        hari kiamat.
+      </p>
+    </header>
+
+    <!-- Reason cards -->
+    <div class="mengapa-grid">
       {
         reasons.map((reason, i) => (
-          <div class="why-card">
-            <div class="card-top">
-              {String(i + 1).padStart(2, '0')}
-              <div class="card-ico">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" set:html={reasonIconSvg[reason.icon]} />
+          <article class="mengapa-card">
+
+            <div class="reason-card-top">
+
+              <span class="mengapa-num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+
+              <div class="reason-icon" aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  set:html={reasonIconSvg[reason.icon]}
+                />
               </div>
+
             </div>
-            <h3>{reason.title}</h3>
-            <p>{reason.description}</p>
-          </div>
+
+            <div class="reason-card-content">
+              <h3>{reason.title}</h3>
+              <p>{reason.description}</p>
+            </div>
+
+          </article>
         ))
       }
     </div>
+
   </div>
 </section>
 
 <style>
-/* ── WHY SECTION (blue) ── */
-.why-sec {
-  background: var(--blue);
-  margin: 0 10px; border-radius: 20px;
-  padding: 80px 0; color: #fff;
-}
-.why-eyebrow {
-  font-size: 11px; font-weight: 600; letter-spacing: .15em;
-  text-transform: uppercase; color: rgba(255,255,255,.45);
-  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
-}
-.why-eyebrow::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
-.why-h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.75rem, 4vw, 2.9rem);
-  font-weight: 800; line-height: 1.1;
-  color: #fff; max-width: 520px; margin: 0 0 10px; text-wrap: balance;
-}
-.why-h2 em { font-style: normal; color: var(--gold); }
-.why-sub { color: rgba(255,255,255,.62); font-size: 15px; max-width: 460px; margin: 0 0 52px; }
-.why-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-.why-card {
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 16px; padding: 32px 26px;
-  transition: background .2s;
-}
-.why-card:hover { background: rgba(255,255,255,.13); }
-.card-top {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px; font-weight: 700; letter-spacing: .12em;
-  text-transform: uppercase; color: rgba(255,255,255,.32);
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 24px;
-}
-.card-ico {
-  width: 30px; height: 30px; border-radius: 8px;
-  background: rgba(255,255,255,.12);
-  display: flex; align-items: center; justify-content: center;
-}
-.why-card h3 {
-  font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem;
-  font-weight: 700; color: #fff; margin: 0 0 10px; line-height: 1.3;
-}
-.why-card p { font-size: 14px; color: rgba(255,255,255,.62); margin: 0; line-height: 1.65; }
-@media (max-width: 700px) {
-  .why-sec { margin: 0 8px; border-radius: 16px; }
-  .why-cards { grid-template-columns: 1fr; gap: 14px; }
-}
-@media (max-width: 700px) {
-  .why-sec { padding: 52px 0; }
-  .why-sub { font-size: 16px; margin-bottom: 32px; }
-  .why-card { padding: 24px 20px; }
-  .why-card p { font-size: 15px; }
-}
+  /* ========================================
+     SECTION DESIGN TOKENS
+  ======================================== */
+
+  .mengapa-sec {
+    --reason-navy: #123C55;
+    --reason-tosca: #008577;
+    --reason-text: #405963;
+    --reason-border: #D4E1E8;
+    --reason-surface: #EAF1F5;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    margin: 0;
+    padding: clamp(64px, 7vw, 96px) 0;
+
+    background: #FFFFFF;
+    color: var(--reason-navy);
+
+    scroll-margin-top: 100px;
+  }
+
+  .mengapa-sec > .wrap {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 24px);
+  }
+
+  /* ========================================
+     SECTION HEADING
+  ======================================== */
+
+  .sec-head {
+    max-width: 720px;
+    margin: 0 auto clamp(32px, 5vw, 56px);
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+    color: var(--reason-tosca);
+
+    font-family: var(--ff-body, 'Inter', sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+
+    display: block;
+    width: 20px;
+    height: 1px;
+
+    background: var(--reason-tosca);
+    opacity: .55;
+  }
+
+  .sec-head h2 {
+    margin: 0 0 16px;
+
+    color: var(--reason-navy);
+
+    font-family: var(
+      --ff-head,
+      'Plus Jakarta Sans',
+      sans-serif
+    );
+
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+
+    text-wrap: balance;
+  }
+
+  .sec-head h2 span {
+    color: var(--reason-tosca);
+  }
+
+  .sec-head p {
+    max-width: 600px;
+    margin: 0 auto;
+
+    color: var(--reason-text);
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-wrap: pretty;
+  }
+
+  /* ========================================
+     RESPONSIVE CARD GRID
+  ======================================== */
+
+  .mengapa-grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: clamp(16px, 2.5vw, 28px);
+  }
+
+  /* ========================================
+     CARD
+  ======================================== */
+
+  .mengapa-card {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 230px;
+    box-sizing: border-box;
+
+    padding: 30px 28px;
+
+    border: 1px solid var(--reason-border);
+    border-radius: 12px;
+
+    background: #FFFFFF;
+
+    box-shadow:
+      0 4px 16px rgba(18, 60, 85, .035);
+
+    transition:
+      transform .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease;
+  }
+
+  .reason-card-top,
+  .reason-card-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ========================================
+     CARD TOP
+  ======================================== */
+
+  .reason-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .mengapa-num {
+    color: #B8CEDB;
+
+    font-family: var(
+      --ff-head,
+      'Plus Jakarta Sans',
+      sans-serif
+    );
+
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.05em;
+
+    user-select: none;
+  }
+
+  /* ========================================
+     MINIMALIST ICON SYSTEM
+  ======================================== */
+
+  .reason-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    border: 1px solid var(--reason-border);
+    border-radius: 10px;
+
+    background: var(--reason-surface);
+    color: var(--reason-navy);
+
+    transition:
+      background-color .25s ease,
+      color .25s ease,
+      border-color .25s ease;
+  }
+
+  .reason-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+
+    background: transparent;
+    color: inherit;
+  }
+
+  /* ========================================
+     CARD CONTENT
+  ======================================== */
+
+  .reason-card-content {
+    flex: 1;
+  }
+
+  .mengapa-card h3 {
+    margin: 0 0 12px;
+
+    color: var(--reason-navy);
+
+    font-family: var(
+      --ff-head,
+      'Plus Jakarta Sans',
+      sans-serif
+    );
+
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -.015em;
+
+    overflow-wrap: anywhere;
+  }
+
+  .mengapa-card p {
+    margin: 0;
+
+    color: var(--reason-text);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================
+     HOVER INTERACTION
+  ======================================== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .mengapa-card:hover {
+      transform: translateY(-5px);
+
+      border-color: rgba(0, 133, 119, .45);
+
+      box-shadow:
+        0 16px 36px rgba(18, 60, 85, .10);
+    }
+
+    .mengapa-card:hover .reason-icon {
+      background: var(--reason-navy);
+      border-color: var(--reason-navy);
+      color: #FFFFFF;
+    }
+
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .mengapa-grid {
+      grid-template-columns: minmax(0, 1fr);
+
+      max-width: 600px;
+      margin-inline: auto;
+
+      gap: 18px;
+    }
+
+    .mengapa-card {
+      min-height: auto;
+      padding: 28px;
+    }
+
+    .reason-card-top {
+      margin-bottom: 20px;
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 480px) {
+
+    .mengapa-sec {
+      padding-block: 52px;
+    }
+
+    .mengapa-sec > .wrap {
+      padding-inline: 18px;
+    }
+
+    .sec-head {
+      margin-bottom: 30px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.8rem;
+      line-height: 1.3;
+    }
+
+    .sec-head p {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .mengapa-card {
+      padding: 24px 20px;
+    }
+
+    .mengapa-num {
+      font-size: 2rem;
+    }
+
+    .reason-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .reason-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .mengapa-card h3 {
+      font-size: 1.05rem;
+    }
+
+    .mengapa-card p {
+      font-size: 14px;
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .mengapa-card,
+    .reason-icon {
+      transition: none;
+    }
+
+    .mengapa-card:hover {
+      transform: none;
+    }
+
+  }
 </style>

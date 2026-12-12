@@ -1,0 +1,398 @@
+---
+import { buildWhatsAppUrl } from '../domain/services/whatsapp';
+import { getLandingPage, getPolicies } from '../infrastructure/container';
+import BaseLayout from '../presentation/layouts/BaseLayout.astro';
+import Navbar from '../presentation/components/Navbar.astro';
+import SiteFooter from '../presentation/components/SiteFooter.astro';
+import WhatsAppFloat from '../presentation/components/WhatsAppFloat.astro';
+
+const page = await getLandingPage.execute();
+const policies = await getPolicies.execute();
+const privacyDoc = policies.documents.find((d) => d.key === 'privacy') ?? policies.documents[0];
+---
+
+<BaseLayout
+  title="Kebijakan Privasi — Gerakan Wakaf Sumur"
+  description="Kebijakan privasi perlindungan data donatur dan pengguna layanan Gerakan Wakaf Sumur."
+>
+  <Navbar site={page.site} />
+
+  <div class="legal-page">
+  <header class="page-hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="legal-eyebrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Dokumen Legal
+        </div>
+        <h1>{privacyDoc.title}</h1>
+        <p class="hero-brand">{page.site.name}{privacyDoc.lastUpdated ? ` • Diperbarui ${privacyDoc.lastUpdated}` : ''}</p>
+      </div>
+      <div aria-hidden="true" class="hero-symbol">
+        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+          <path d="m8.5 12 2.5 2.5 4.5-5" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="commitment-strip">
+    <div class="commitment-inner">
+      <div class="commit-item">
+        <div class="commit-icon">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect height="10" rx="2" width="16" x="4" y="11" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2" />
+          </svg>
+        </div>
+        Data Anda aman &amp; terenkripsi
+      </div>
+      <div class="commit-item">
+        <div class="commit-icon">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </div>
+        Tidak dijual ke pihak ketiga
+      </div>
+      <div class="commit-item">
+        <div class="commit-icon">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 3 3 5-6" />
+          </svg>
+        </div>
+        Hanya untuk keperluan program
+      </div>
+      <div class="commit-item">
+        <div class="commit-icon">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect height="16" rx="2" width="14" x="5" y="5" />
+            <rect height="4" rx="1" width="6" x="9" y="3" />
+            <path d="M9 11h6m-6 4h6" />
+          </svg>
+        </div>
+        Sesuai regulasi Indonesia
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-layout pointer-shade">
+    <aside aria-label="Daftar isi" class="doc-toc">
+      <details open>
+        <summary>
+          <span class="toc-heading">
+            <svg class="toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            Daftar Isi
+          </span>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <ol>
+          {privacyDoc.sections.map((section, idx) => (
+            <li>
+              <a href={`#p${idx + 1}`}>
+                {section.heading ? section.heading.replace(/^\d+\.\s*/, '') : `Bagian ${idx + 1}`}
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="toc-note">{page.site.name}</div>
+      </details>
+    </aside>
+
+    <main class="doc-body" id="main-content" tabindex="-1">
+      {privacyDoc.sections.map((section, idx) => (
+        <section class="doc-section" id={`p${idx + 1}`} aria-labelledby={`privacy-heading-${idx + 1}`}>
+          <h2 id={`privacy-heading-${idx + 1}`}>
+            <span class="num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+            {section.heading ? section.heading.replace(/^\d+\.\s*/, '') : `Bagian ${idx + 1}`}
+          </h2>
+          {section.blocks.map((block) =>
+            block.type === 'paragraph' ? (
+              <p set:html={block.text} />
+            ) : (
+              <ul>
+                {block.items.map((item) => <li set:html={item} />)}
+              </ul>
+            ),
+          )}
+        </section>
+      ))}
+    </main>
+  </div>
+
+  </div>
+
+  <SiteFooter site={page.site} />
+  <WhatsAppFloat href={buildWhatsAppUrl(page.site.whatsappNumber, page.site.whatsappGreetings.floating)} />
+</BaseLayout>
+
+<style>
+  .legal-page {
+    --legal-navy: #123C55;
+    --legal-tosca: #008577;
+    --legal-tosca-hover: #006E63;
+    --legal-accent: #A7E9DD;
+    --legal-muted: #405963;
+    --legal-border: #D4E1E8;
+    --legal-surface: #F5F8FA;
+    --legal-soft: #EAF1F5;
+    --legal-soft-tosca: #E2F3EF;
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    color: var(--legal-navy);
+    font-family: Inter, sans-serif;
+  }
+  .legal-page *, .legal-page *::before, .legal-page *::after {
+    box-sizing: border-box;
+  }
+  /* Hero */
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 350px;
+    padding: 138px 0 72px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--legal-navy);
+    color: #fff;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 32px);
+  }
+  .hero-copy { flex: 1; min-width: 0; }
+  .legal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    background: rgba(255,255,255,.08);
+    color: var(--legal-accent);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+  }
+  .legal-eyebrow svg { display: block; flex-shrink: 0; background: transparent; }
+  .page-hero h1 {
+    margin: 20px 0 14px;
+    color: #fff;
+    font: 800 clamp(2.1rem, 4.7vw, 3.7rem)/1.15 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .hero-brand { margin: 0; color: #D9E7EF; font-size: 15px; line-height: 1.8; }
+  .hero-symbol {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 180px;
+    flex-shrink: 0;
+    color: var(--legal-accent);
+  }
+  .hero-symbol::before, .hero-symbol::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-symbol::before { width: 176px; height: 176px; }
+  .hero-symbol::after { width: 136px; height: 136px; background: rgba(255,255,255,.08); }
+  .hero-symbol svg { position: relative; z-index: 1; display: block; width: 64px; height: 64px; stroke-width: 1.4; background: transparent; }
+  /* Komitmen privasi */
+  .commitment-strip {
+    background: var(--legal-surface);
+    border-bottom: 1px solid var(--legal-border);
+  }
+  .commitment-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 20px clamp(20px, 4vw, 32px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .commit-item { display: flex; align-items: center; gap: 12px; color: var(--legal-navy); font-size: 13px; font-weight: 600; line-height: 1.6; min-width: 0; overflow-wrap: anywhere; }
+  .commit-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--legal-soft-tosca);
+    color: var(--legal-tosca-hover);
+    border: 1px solid #CCE8E1;
+    flex-shrink: 0;
+  }
+  .commit-icon svg { display: block; width: 22px; height: 22px; background: transparent; }
+  /* Layout dan daftar isi */
+  .doc-layout {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 56px clamp(20px, 4vw, 32px) 88px;
+    display: grid;
+    grid-template-columns: minmax(0,280px) minmax(0,1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .doc-toc {
+    position: sticky;
+    top: 108px;
+    min-width: 0;
+    max-height: calc(100vh - 128px);
+    max-height: calc(100dvh - 128px);
+    padding: 18px 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--legal-surface);
+    border: 1px solid var(--legal-border);
+    border-radius: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #9CB8C8 transparent;
+  }
+  .doc-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 10px;
+    color: var(--legal-navy);
+    font: 750 14px/1.5 'Plus Jakarta Sans', sans-serif;
+    list-style: none;
+    cursor: pointer;
+  }
+  .doc-toc summary::-webkit-details-marker { display: none; }
+  .doc-toc summary::marker { content: ''; }
+  .toc-heading { display: inline-flex; align-items: center; gap: 9px; }
+  .doc-toc summary .toc-icon { width: 19px; height: 19px; color: var(--legal-tosca); flex-shrink: 0; }
+  .doc-toc summary > svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--legal-muted); transition: transform .25s ease; }
+  .doc-toc details[open] summary > svg { transform: rotate(180deg); }
+  .doc-toc ol { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: toc; }
+  .doc-toc li { list-style: none; counter-increment: toc; margin: 3px 0; padding: 0; }
+  .doc-toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    min-height: 38px;
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--legal-muted);
+    background: transparent;
+    overflow-wrap: anywhere;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .doc-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--legal-tosca-hover); font-size: 11px; font-weight: 700; flex-shrink: 0; min-width: 19px; font-variant-numeric: tabular-nums; }
+  .doc-toc a:hover, .doc-toc a[aria-current="location"] { background: var(--legal-soft-tosca); color: var(--legal-tosca-hover); border-left-color: var(--legal-tosca); }
+  .toc-note { font-size: 12px; font-weight: 500; line-height: 1.7; color: var(--legal-muted); border-top: 1px solid var(--legal-border); padding: 16px 10px 4px; margin-top: 16px; }
+  /* Isi dokumen */
+  .doc-body { min-width: 0; max-width: 820px; overflow-wrap: anywhere; }
+  .doc-section { padding: 0 0 36px; margin: 0 0 36px; border-bottom: 1px solid var(--legal-border); scroll-margin-top: 108px; }
+  .doc-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .doc-section h2 { font: 750 clamp(1.15rem,2vw,1.45rem)/1.45 'Plus Jakarta Sans',sans-serif; color: var(--legal-navy); letter-spacing: -.025em; margin: 0 0 20px; display: flex; align-items: center; gap: 14px; }
+  .doc-section h2 .num {
+    font: 800 13px/1 'Plus Jakarta Sans',sans-serif;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    background: var(--legal-soft-tosca);
+    color: var(--legal-tosca-hover);
+    border: 1px solid #CCE8E1;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc-section:target h2 .num { background: var(--legal-tosca); color: #fff; border-color: var(--legal-tosca); }
+  .doc-section p, .doc-section ul { font-size: 15px; line-height: 1.9; color: var(--legal-muted); margin: 0 0 16px; }
+  .doc-section ul { padding-left: 23px; list-style: disc; }
+  .doc-section li { margin: 0 0 10px; padding-left: 3px; }
+  .doc-section li::marker { color: var(--legal-tosca); }
+  .doc-section :global(strong), .doc-section :global(b) { color: var(--legal-navy); font-weight: 700; }
+  .doc-section :global(a) { color: var(--legal-tosca-hover); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .doc-section :global(a:hover) { color: var(--legal-navy); }
+  .doc-section p:last-child, .doc-section ul:last-child, .doc-section li:last-child { margin-bottom: 0; }
+  .legal-page a:focus-visible, .doc-toc summary:focus-visible, .doc-section :global(a:focus-visible) { outline: 2px solid var(--legal-tosca); outline-offset: 3px; }
+  /* Tablet dan mobile */
+  @media (max-width: 960px) {
+    .doc-layout { grid-template-columns: minmax(0,1fr); gap: 30px; max-width: 820px; padding-top: 32px; }
+    .doc-toc { position: static; max-height: none; }
+    .doc-body { max-width: none; }
+    .commitment-inner { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero-symbol { width: 156px; height: 156px; }
+    .hero-symbol::before { width: 150px; height: 150px; }
+    .hero-symbol::after { width: 116px; height: 116px; }
+    .hero-symbol svg { width: 54px; height: 54px; }
+  }
+  @media (max-width: 600px) {
+    .page-hero { min-height: 280px; padding: 112px 0 48px; }
+    .hero-inner { padding-inline: 20px; gap: 0; }
+    .hero-symbol { display: none; }
+    .legal-eyebrow { font-size: 10px; }
+    .page-hero h1 { font-size: clamp(2rem,8vw,2.6rem); margin: 18px 0 12px; }
+    .hero-brand { font-size: 13px; }
+    .commitment-inner { padding: 16px 18px; gap: 14px 12px; }
+    .commit-item { font-size: 12px; gap: 8px; }
+    .commit-icon { width: 36px; height: 36px; }
+    .commit-icon svg { width: 18px; height: 18px; }
+    .doc-layout { padding: 26px 18px 48px; gap: 28px; }
+    .doc-toc { padding: 12px; border-radius: 12px; }
+    .doc-section { margin-bottom: 28px; padding-bottom: 28px; scroll-margin-top: 90px; }
+    .doc-section h2 { align-items: flex-start; gap: 10px; margin-bottom: 16px; font-size: 1.15rem; }
+    .doc-section h2 .num { width: 34px; height: 34px; font-size: 12px; border-radius: 8px; }
+    .doc-section p, .doc-section ul { font-size: 14px; line-height: 1.85; }
+  }
+  @media (max-width: 360px) {
+    .commitment-inner { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .doc-toc a, .doc-toc summary > svg { transition: none; }
+  }
+</style>
+
+<script>
+  function updatePrivacyToc() {
+    document.querySelectorAll<HTMLAnchorElement>('.legal-page .doc-toc a[href^="#p"]').forEach((link) => {
+      if (link.hash === window.location.hash) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+  updatePrivacyToc();
+  window.addEventListener('hashchange', updatePrivacyToc);
+  document.addEventListener('astro:page-load', updatePrivacyToc);
+</script>

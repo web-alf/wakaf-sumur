@@ -1,120 +1,755 @@
+
 ---
 interface Props {
-  /** Halaman daftar campaign; kosong = seksi program di halaman ini. */
+  /** Halaman daftar campaign; kosong = section program. */
   campaignsUrl?: string;
 }
 
-const programsUrl = Astro.props.campaignsUrl?.trim() || '#program';
+const programsUrl =
+  Astro.props.campaignsUrl?.trim() || '#program';
+
+const slides = [
+  '/images/ref/idx-2.jpg',
+  '/images/ref/idx-3.jpg',
+  '/images/ref/idx-4.jpg',
+];
 ---
 
-<section class="hero">
-  <div class="hero-dots"></div>
-  <svg class="hero-wave" viewBox="0 0 1200 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M0 40 C200 70 400 10 600 40 C800 70 1000 10 1200 40 L1200 72 L0 72Z" fill="#FFFFFF" opacity=".92"/>
-    <path d="M0 55 C300 30 600 72 900 50 C1050 38 1150 60 1200 55 L1200 72 L0 72Z" fill="#FFFFFF"/>
-  </svg>
-  <div class="hero-content wrap">
-    <div class="hero-left">
-      <div class="hero-eyebrow">Wakaf Sumur Air Bersih Indonesia</div>
-      <h1 class="hero-h1">Satu sumur,<br /><em>ribuan</em><br />berkah mengalir.</h1>
-      <p class="hero-desc">
-        Di banyak desa terpencil, air bersih adalah kemewahan.
-        Melalui wakaf sumur, <strong>donasi Anda mengalir abadi</strong>{' '}
-        menyejukkan ribuan jiwa di pelosok negeri.
-      </p>
-      <div class="hero-btns">
-        <a class="btn-gold" href={programsUrl}>Lihat Program</a>
-      </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg width="260" height="260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="130" cy="130" r="118" fill="rgba(255,255,255,.04)"/>
-        <circle cx="130" cy="130" r="90"  fill="rgba(255,255,255,.04)"/>
-        <ellipse cx="130" cy="174" rx="62" ry="10" fill="rgba(0,0,0,.28)"/>
-        <rect x="82" y="118" width="96" height="72" rx="4" fill="#0A2E6E"/>
-        <ellipse cx="130" cy="118" rx="48" ry="9" fill="#1565C0"/>
-        <ellipse cx="130" cy="118" rx="34" ry="5.5" fill="#42A5F5" opacity=".75"/>
-        <rect x="74" y="106" width="112" height="20" rx="8" fill="#0D47A1"/>
-        <rect x="78" y="102" width="104" height="10" rx="5" fill="#1565C0"/>
-        <rect x="82" y="52" width="11" height="56" rx="4" fill="#0D47A1"/>
-        <rect x="167" y="52" width="11" height="56" rx="4" fill="#0D47A1"/>
-        <rect x="77" y="50" width="106" height="13" rx="6.5" fill="#1565C0"/>
-        <line x1="130" y1="63" x2="130" y2="104" stroke="rgba(253,216,53,.9)" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <rect x="118" y="75" width="24" height="20" rx="4" fill="#FDD835"/>
-        <path d="M120 75 Q130 67 140 75" fill="none" stroke="#FDD835" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M72 54 L130 20 L188 54Z" fill="#42A5F5"/>
-        <path d="M76 52 L130 24 L184 52Z" fill="#1565C0"/>
-        <circle cx="52"  cy="78"  r="2.5" fill="rgba(245,195,37,.75)"/>
-        <circle cx="210" cy="66"  r="2"   fill="rgba(245,195,37,.55)"/>
-        <circle cx="44"  cy="136" r="1.5" fill="rgba(255,255,255,.4)"/>
-        <circle cx="218" cy="124" r="1.5" fill="rgba(255,255,255,.4)"/>
-        <ellipse cx="98"  cy="148" rx="3.5" ry="5.5" fill="#2BAFCF" opacity=".8"/>
-        <ellipse cx="162" cy="143" rx="3"   ry="5"   fill="#2BAFCF" opacity=".6"/>
-      </svg>
-    </div>
+<section
+  class="hero"
+  id="beranda"
+  aria-labelledby="hero-title"
+>
+  <!-- Background slideshow -->
+  <div class="hero-slides-bg" aria-hidden="true">
+
+    {
+      slides.map((src, i) => (
+        <div
+          class:list={[
+            'hero-slide',
+            { active: i === 0 }
+          ]}
+          id={`slide-${i}`}
+        >
+          <img
+            src={src}
+            alt=""
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            decoding="async"
+            draggable="false"
+          />
+        </div>
+      ))
+    }
+
   </div>
+
+  <!-- Seamless image fade -->
+  <div
+    class="hero-overlay"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Main content -->
+  <div class="wrap">
+
+    <div class="hero-copy">
+
+      <!-- Legal badge -->
+      <div class="hero-badge">
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+
+        Lembaga Wakaf Resmi &amp; Berbadan Hukum
+
+      </div>
+
+      <!-- Headline -->
+      <h1 id="hero-title">
+        Wakafkan Sumur,
+        <em>Alirkan Kehidupan</em>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-description">
+        Gerakan Wakaf Sumur hadir untuk memastikan
+        setiap tetes air bersih sampai ke mereka
+        yang membutuhkan.
+
+        Bersama <strong>#SahabatSurga</strong>,
+        kita wujudkan kebaikan yang mengalir
+        tiada henti.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="hero-actions">
+
+        <a
+          class="cta-glass"
+          href="#donasi"
+        >
+          <svg
+            class="ui-icon"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3c3.5 5 7 8.8 7 12a7 7 0 0 1-14 0c0-3.2 3.5-7 7-12Z"/>
+            <path d="M8 15a4 4 0 0 0 4 4"/>
+          </svg>
+
+          Wakafkan Sumur
+
+        </a>
+
+        <a
+          class="cta-minimal"
+          href={programsUrl}
+        >
+          Lihat Program
+
+          <svg
+            class="ui-icon"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6"/>
+          </svg>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
 <style>
-/* ── HERO ── */
-.hero {
-  margin: 10px 10px 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--grad-section);
-  position: relative;
-}
-.hero-dots {
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 1px);
-  background-size: 36px 36px;
-  opacity: .5;
-}
-.hero-wave {
-  position: absolute; bottom: -1px; left: 0;
-  /* SVG tidak melebar otomatis dengan left/right; wajib width eksplisit */
-  width: 100%; height: 72px; display: block; pointer-events: none;
-}
-/* Ikuti warna latar halaman agar wave menyatu di mode terang & gelap */
-.hero-wave path { fill: var(--bg); }
-.hero-content {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: 1fr auto;
-  gap: 48px; align-items: center;
-}
-.hero-eyebrow {
-  font-size: 11px; font-weight: 600; letter-spacing: .15em;
-  text-transform: uppercase; color: rgba(255,255,255,.55);
-  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
-}
-.hero-eyebrow::before {
-  content: ''; display: block;
-  width: 32px; height: 2px; background: var(--gold);
-}
-.hero-h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2.1rem, 5vw, 3.8rem);
-  font-weight: 800; line-height: 1.08;
-  color: #fff; margin: 0 0 22px; text-wrap: balance;
-}
-.hero-h1 em { font-style: normal; color: var(--gold); }
-.hero-desc {
-  color: rgba(255,255,255,.78); font-size: 15px;
-  line-height: 1.72; margin: 0 0 36px; max-width: 400px;
-}
-.hero-desc strong { color: #fff; font-weight: 600; }
-.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  /* ========================================
+     HERO DESIGN SYSTEM
+  ======================================== */
 
-@media (max-width: 700px) {
-  .hero { margin: 8px 8px 0; border-radius: 16px; }
-  .hero-content { grid-template-columns: 1fr; }
-  .hero-visual { display: none; }
-}
-.hero-content { padding-top: 80px; padding-bottom: 88px; }
-@media (max-width: 700px) {
-  .hero-content { padding-top: 44px; padding-bottom: 88px; }
-  .hero-desc { font-size: 16px; margin-bottom: 28px; }
-  .hero-btns { flex-direction: column; }
-  .hero-btns > a { justify-content: center; min-height: 48px; }
-}
+  .hero {
+    --hero-navy: #123C55;
+    --hero-tosca: #008577;
+    --hero-tosca-hover: #006E63;
+    --hero-accent: #A7E9DD;
+    --hero-muted: #D9E7EF;
+
+    --hero-photo-start: 40%;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: clamp(680px, 100vh, 880px);
+    box-sizing: border-box;
+
+    padding: 138px 0 130px;
+    margin: 0;
+
+    background: var(--hero-navy);
+    color: #FFFFFF;
+  }
+
+  /* ========================================
+     BACKGROUND PHOTO
+  ======================================== */
+
+  .hero-slides-bg {
+    position: absolute;
+
+    inset: 0 0 0 var(--hero-photo-start);
+    z-index: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+
+    /* Ganti foto tiap 2 detik → crossfade dibuat lebih singkat dari interval. */
+    transition:
+      opacity .8s ease-in-out;
+  }
+
+  .hero-slide.active {
+    opacity: 1;
+  }
+
+  .hero-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ========================================
+     HORIZONTAL PHOTO FADE
+
+     Gradient hanya berada pada area foto.
+     Bagian kiri tetap navy solid.
+  ======================================== */
+
+  .hero-overlay {
+    position: absolute;
+
+    inset: 0 0 0 var(--hero-photo-start);
+    z-index: 1;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      90deg,
+      #123C55 0%,
+      rgba(18, 60, 85, .96) 8%,
+      rgba(18, 60, 85, .72) 22%,
+      rgba(18, 60, 85, .35) 38%,
+      rgba(18, 60, 85, .08) 55%,
+      transparent 70%
+    );
+  }
+
+  /* ========================================
+     NAVBAR TOP FADE
+
+     Hanya menggelapkan bagian atas foto,
+     bukan area navy di sekitar logo.
+  ======================================== */
+
+  .hero::before {
+    content: "";
+
+    position: absolute;
+
+    inset:
+      0
+      0
+      auto
+      var(--hero-photo-start);
+
+    height: 135px;
+    z-index: 2;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      180deg,
+      rgba(18, 60, 85, .68) 0%,
+      rgba(18, 60, 85, .30) 45%,
+      transparent 100%
+    );
+  }
+
+  /* ========================================
+     CONTENT CONTAINER
+  ======================================== */
+
+  .hero > .wrap {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    max-width: 1200px;
+
+    box-sizing: border-box;
+
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .hero-copy {
+    width: 52%;
+    max-width: 580px;
+    min-width: 0;
+
+    text-align: left;
+  }
+
+  /* ========================================
+     LEGAL BADGE
+  ======================================== */
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    max-width: 100%;
+    box-sizing: border-box;
+
+    margin-bottom: 24px;
+    padding: 8px 13px;
+
+    background: rgba(255, 255, 255, .08);
+
+    border: 1px solid
+      rgba(255, 255, 255, .18);
+
+    border-radius: 999px;
+
+    color: var(--hero-muted);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .hero-badge svg {
+    display: block;
+    flex-shrink: 0;
+
+    color: var(--hero-accent);
+    background: transparent;
+  }
+
+  /* ========================================
+     HERO TYPOGRAPHY
+  ======================================== */
+
+  .hero h1 {
+    margin: 0 0 24px;
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: clamp(
+      2.3rem,
+      3.9vw,
+      3.7rem
+    );
+
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -.045em;
+
+    color: #FFFFFF;
+    text-wrap: balance;
+  }
+
+  .hero h1 em {
+    display: block;
+
+    font-style: normal;
+    color: var(--hero-accent);
+  }
+
+  .hero-description {
+    max-width: 540px;
+
+    margin: 0 0 34px;
+
+    color: var(--hero-muted);
+
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(15px, 1.3vw, 17px);
+    font-weight: 400;
+    line-height: 1.85;
+
+    text-wrap: pretty;
+  }
+
+  .hero-description strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  /* ========================================
+     BUTTON LAYOUT
+  ======================================== */
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+  }
+
+  .cta-glass,
+  .cta-minimal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    gap: 10px;
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: #FFFFFF;
+    text-decoration: none;
+
+    transition:
+      background-color .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease,
+      transform .25s ease;
+  }
+
+  .cta-glass svg,
+  .cta-minimal svg {
+    display: block;
+    flex-shrink: 0;
+
+    background: transparent;
+    transition: transform .25s ease;
+  }
+
+  /* ========================================
+     PRIMARY BUTTON — SOLID TOSCA
+
+     Nama class lama dipertahankan untuk
+     kompatibilitas dengan script sebelumnya.
+  ======================================== */
+
+  .cta-glass {
+    background: var(--hero-tosca);
+
+    border: 1px solid var(--hero-tosca);
+
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, .12);
+  }
+
+  /* ========================================
+     SECONDARY BUTTON — LIGHT GLASS
+  ======================================== */
+
+  .cta-minimal {
+    background: rgba(255, 255, 255, .08);
+
+    border: 1px solid
+      rgba(255, 255, 255, .45);
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  /* ========================================
+     HOVER INTERACTION
+  ======================================== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .cta-glass:hover {
+      background: var(--hero-tosca-hover);
+      border-color: var(--hero-tosca-hover);
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, .18);
+    }
+
+    .cta-minimal:hover {
+      background: rgba(255, 255, 255, .16);
+      border-color: rgba(255, 255, 255, .65);
+
+      transform: translateY(-2px);
+    }
+
+    .cta-minimal:hover svg {
+      transform: translateX(4px);
+    }
+
+  }
+
+  .cta-glass:active,
+  .cta-minimal:active {
+    transform: translateY(0);
+  }
+
+  .hero a:focus-visible,
+  .hero button:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+
+  /* ========================================
+     LAPTOP
+  ======================================== */
+
+  @media (min-width: 901px) and (max-width: 1200px) {
+
+    .hero {
+      --hero-photo-start: 41%;
+    }
+
+    .hero > .wrap {
+      padding-inline: 40px;
+    }
+
+    .hero-copy {
+      width: 54%;
+    }
+
+    .hero h1 {
+      font-size: clamp(
+        2.3rem,
+        4.2vw,
+        3.15rem
+      );
+    }
+
+  }
+
+  /* ========================================
+     TABLET & MOBILE
+
+     Foto berada di atas.
+     Konten memiliki background navy solid.
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .hero {
+      --hero-photo-height:
+        clamp(310px, 62vw, 460px);
+
+      min-height: auto;
+
+      display: block;
+
+      padding:
+        calc(var(--hero-photo-height) - 20px)
+        0
+        58px;
+    }
+
+    .hero-slides-bg {
+      inset: 0 0 auto;
+
+      width: 100%;
+      height: var(--hero-photo-height);
+    }
+
+    .hero-slide img {
+      object-position: center 40%;
+    }
+
+    .hero-overlay {
+      inset: 0 0 auto;
+
+      width: 100%;
+      height: var(--hero-photo-height);
+
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 35%,
+        rgba(18, 60, 85, .12) 55%,
+        rgba(18, 60, 85, .58) 78%,
+        #123C55 100%
+      );
+    }
+
+    .hero::before {
+      inset: 0 0 auto;
+
+      height: 125px;
+
+      background: linear-gradient(
+        180deg,
+        rgba(18, 60, 85, .78) 0%,
+        rgba(18, 60, 85, .30) 55%,
+        transparent 100%
+      );
+    }
+
+    .hero > .wrap {
+      max-width: 700px;
+      padding-inline: 28px;
+    }
+
+    .hero-copy {
+      width: 100%;
+      max-width: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(
+        2.1rem,
+        5.5vw,
+        3rem
+      );
+
+      line-height: 1.2;
+    }
+
+    .hero-description {
+      max-width: 580px;
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 480px) {
+
+    .hero {
+      --hero-photo-height:
+        clamp(260px, 80vw, 340px);
+
+      padding-bottom: 40px;
+    }
+
+    .hero > .wrap {
+      padding-inline: 20px;
+    }
+
+    .hero-badge {
+      margin-bottom: 18px;
+      padding: 7px 11px;
+
+      font-size: 10px;
+      border-radius: 10px;
+    }
+
+    .hero-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hero h1 {
+      margin-bottom: 18px;
+
+      font-size: clamp(
+        1.95rem,
+        7.5vw,
+        2.5rem
+      );
+
+      line-height: 1.22;
+      letter-spacing: -.035em;
+    }
+
+    .hero-description {
+      margin-bottom: 26px;
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: grid;
+
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 12px;
+    }
+
+    .cta-glass,
+    .cta-minimal {
+      width: 100%;
+      min-height: 50px;
+
+      padding: 13px 18px;
+
+      font-size: 14px;
+    }
+
+  }
+
+  /* ========================================
+     SMALL MOBILE
+  ======================================== */
+
+  @media (max-width: 360px) {
+
+    .hero > .wrap {
+      padding-inline: 16px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+    }
+
+    .hero-badge {
+      font-size: 9px;
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .hero-slide,
+    .cta-glass,
+    .cta-minimal,
+    .hero-actions svg {
+      transition: none;
+    }
+
+    .hero-actions a:hover,
+    .hero-actions a:hover svg {
+      transform: none;
+    }
+
+  }
 </style>

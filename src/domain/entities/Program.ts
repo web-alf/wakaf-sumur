@@ -1,4 +1,4 @@
-export type ProgramCategory = 'sumur-bor' | 'pipa-air' | 'sanitasi';
+export type ProgramCategory = 'sumur-bor' | 'air-bersih' | 'sanitasi';
 export type ProgramStatus = 'priority' | 'ongoing' | 'new';
 
 export interface Program {

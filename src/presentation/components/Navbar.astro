@@ -1,114 +1,1084 @@
+
 ---
 import type { SiteProfile } from '../../domain/entities/SiteProfile';
-import { buildWhatsAppUrl } from '../../domain/services/whatsapp';
-import SiteLinkAnchor from './SiteLinkAnchor.astro';
 
 interface Props {
   site: SiteProfile;
 }
 
 const { site } = Astro.props;
-const contactUrl = buildWhatsAppUrl(site.whatsappNumber, site.whatsappGreetings.contact);
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const isHome = pathname === '/';
+const isAbout = pathname === '/tentang-kami';
+const isPrivacy = pathname === '/kebijakan-privasi';
+const isTerms = pathname === '/syarat-ketentuan';
 ---
 
-<nav id="nav" data-nav>
-  <div class="wrap">
-    <div class="nav-inner">
-      <a class="nav-logo" href="/" aria-label={site.name}>
-        <img class="logo-img" src={site.logoUrl} alt={site.name} width="568" height="225" />
-      </a>
-      <ul class="nav-links" id="nav-menu">
-        {site.navLinks.map((link) => <li><SiteLinkAnchor link={link} /></li>)}
-      </ul>
-      <a class="btn-nav" href={contactUrl} target="_blank" rel="noopener">Hubungi Kami</a>
-      <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
-        <svg class="ico-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        <svg class="ico-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
-    </div>
+<nav
+  aria-label="Navigasi utama"
+  class="gws-nav"
+  id="nav"
+  data-nav
+>
+  <div class="gws-nav-inner">
+
+    <!-- BRAND -->
+    <a
+      aria-label={`${site.name} — Beranda`}
+      class="gws-brand"
+      href="/#beranda"
+    >
+      <img
+        alt=""
+        height="44"
+        src="/images/ref/idx-1.jpg"
+        width="44"
+      />
+
+      <span>
+        {site.name}
+        <small>Air Bersih Indonesia</small>
+      </span>
+    </a>
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      aria-controls="gws-menu"
+      aria-expanded="false"
+      aria-label="Buka menu navigasi"
+      class="gws-menu-toggle"
+      type="button"
+    >
+
+      <span class="gws-bars">
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="23"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.7"
+          viewBox="0 0 24 24"
+          width="23"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </span>
+
+      <span class="gws-close">
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="23"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.7"
+          viewBox="0 0 24 24"
+          width="23"
+        >
+          <path d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </span>
+
+    </button>
+
+    <!-- NAVIGATION MENU -->
+    <ul class="gws-menu" id="gws-menu">
+
+      <li>
+        <a
+          aria-current={isHome ? 'page' : undefined}
+          href="/#beranda"
+        >
+          Beranda
+        </a>
+      </li>
+
+      <li>
+        <a
+          aria-current={isAbout ? 'page' : undefined}
+          href="/tentang-kami"
+        >
+          Tentang Kami
+        </a>
+      </li>
+
+      <!-- PROGRAM DROPDOWN -->
+      <li>
+        <button
+          aria-controls="gws-program"
+          aria-expanded="false"
+          data-gws-submenu=""
+          type="button"
+        >
+          Program
+
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="14"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="14"
+          >
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <ul
+          class="gws-submenu"
+          hidden
+          id="gws-program"
+        >
+
+          <li>
+            <a href="/#program">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+
+              Semua Program
+            </a>
+          </li>
+
+          <li>
+            <a href="/#wakaf-sumur">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M12 3c3.5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 3.5-7 7-12Z"/>
+              </svg>
+
+              Wakaf Sumur
+            </a>
+          </li>
+
+          <li>
+            <a href="/#distribusi-bersih">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M12 3c3.5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 3.5-7 7-12Z"/>
+              </svg>
+
+              Distribusi Air Bersih
+            </a>
+          </li>
+
+          <li>
+            <a href="/#distribusi-minum">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M12 3c3.5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 3.5-7 7-12Z"/>
+              </svg>
+
+              Distribusi Air Minum
+            </a>
+          </li>
+
+        </ul>
+      </li>
+
+      <!-- DOKUMENTASI BERANDA -->
+      <li>
+        <a href="/#dokumentasi">
+          Dokumentasi
+        </a>
+      </li>
+
+      <li>
+        <a href="/#rekening">
+          Rekening
+        </a>
+      </li>
+
+      <!-- INFORMATION DROPDOWN -->
+      <li>
+
+        <button
+          aria-controls="gws-info"
+          aria-expanded="false"
+          data-gws-submenu=""
+          type="button"
+        >
+          Informasi
+
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="14"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="14"
+          >
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <ul
+          class="gws-submenu"
+          hidden
+          id="gws-info"
+        >
+
+          <li>
+            <a href="/tentang-kami#legalitas">
+
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h8"/>
+              </svg>
+
+              Legalitas
+
+            </a>
+          </li>
+
+          <li>
+            <a href="/tentang-kami#kontak">
+
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.3 8.3 0 0 1-3.8-.9L3 21l1.9-5.7a8.3 8.3 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+              </svg>
+
+              Kontak
+
+            </a>
+          </li>
+
+          <li>
+            <a
+              aria-current={isPrivacy ? 'page' : undefined}
+              href="/kebijakan-privasi"
+            >
+
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+
+              Kebijakan Privasi
+
+            </a>
+          </li>
+
+          <li>
+            <a
+              aria-current={isTerms ? 'page' : undefined}
+              href="/syarat-ketentuan"
+            >
+
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h8"/>
+              </svg>
+
+              Syarat &amp; Ketentuan
+
+            </a>
+          </li>
+
+        </ul>
+
+      </li>
+
+      <!-- DONATION BUTTON -->
+      <li>
+        <a
+          class="gws-donate"
+          href="/#donasi"
+        >
+          Donasi Sekarang
+
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="16"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6"/>
+          </svg>
+
+        </a>
+      </li>
+
+    </ul>
+
   </div>
 </nav>
 
 <style>
-/* ── NAVBAR ── */
-nav {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 200;
-  padding-block: 10px;
-  background: var(--bg);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s, box-shadow .3s;
-}
-nav.scrolled {
-  border-color: var(--border);
-  box-shadow: 0 2px 24px rgba(0,0,0,.07);
-}
-.nav-inner {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-.nav-logo {
-  display: flex; align-items: center; gap: 10px;
-  text-decoration: none; color: var(--fg); flex-shrink: 0;
-}
-.logo-img { display: block; height: 46px; width: auto; }
-/* Logo biru → putih agar terbaca di mode gelap */
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .logo-img { filter: brightness(0) invert(1); }
-}
-:global(:root[data-theme="dark"]) .logo-img { filter: brightness(0) invert(1); }
+  /* ========================================
+     LOCAL DESIGN TOKENS
+  ======================================== */
 
-.nav-links {
-  display: flex; align-items: center; gap: 24px;
-  list-style: none; margin: 0; padding: 0; flex: 1;
-  justify-content: flex-end; /* menu merapat ke kanan, di samping tombol */
-}
-.nav-links :global(a) {
-  text-decoration: none; color: var(--fg); font-size: 14px; font-weight: 500;
-  opacity: .7; transition: opacity .2s;
-}
-.nav-links :global(a):hover { opacity: 1; }
+  .gws-nav {
+    --nav-navy: #123C55;
+    --nav-navy-dark: #0D3045;
+    --nav-tosca: #008577;
+    --nav-tosca-hover: #006E63;
+    --nav-tosca-soft: #E2F3EF;
+    --nav-border: #D4E1E8;
+    --nav-surface: #F5F8FA;
+    --nav-soft: #EAF1F5;
+    --nav-muted: #405963;
+    --nav-white: #FFFFFF;
 
-.btn-nav {
-  margin-left: auto;
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--gold); color: #0A2340;
-  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px;
-  padding: 10px 22px; border-radius: var(--radius-btn); text-decoration: none;
-  white-space: nowrap; transition: background .2s, transform .15s;
-}
-.btn-nav:hover { background: #F9C810; transform: translateY(-1px); }
+    position: fixed;
+    z-index: 1200;
 
-@media (max-width: 680px) {
-  .nav-links { display: none; }
-  .btn-nav   { padding: 9px 16px; font-size: 13px; }
-}
-.nav-toggle { display: none; }
-@media (max-width: 680px) {
-  .nav-inner { gap: 8px; }
-  .logo-img { height: 40px; }
-  .btn-nav { min-height: 44px; padding: 0 16px; font-size: 13px; }
-  .nav-toggle {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; flex-shrink: 0; margin-right: -8px;
-    color: var(--fg); background: transparent; border: 0; border-radius: var(--radius-btn); cursor: pointer;
+    top: 12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: calc(100% - 32px);
+    max-width: 1200px;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    color: var(--nav-white);
+
+    border: 1px solid transparent;
+    border-radius: 16px;
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    line-height: 1.35;
+
+    transition:
+      background-color .3s ease,
+      color .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease;
   }
-  .nav-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 0; }
-  .nav-toggle .ico-close { display: none; }
-  nav.menu-open .nav-toggle .ico-open { display: none; }
-  nav.menu-open .nav-toggle .ico-close { display: block; }
-  nav.menu-open { border-color: var(--border); }
-  .nav-links {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; align-items: stretch; gap: 0;
-    padding: 4px max(20px, env(safe-area-inset-left, 0px)) 14px;
-    background: var(--bg); border-bottom: 1px solid var(--border);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, .12);
+
+  /* ========================================
+     NAVBAR AFTER SCROLL
+  ======================================== */
+
+  .gws-nav.is-scrolled,
+  .gws-nav.menu-open {
+    background: #FFFFFF;
+    color: var(--nav-navy);
+
+    border-color: var(--nav-border);
+
+    box-shadow:
+      0 8px 28px rgba(18, 60, 85, .10);
   }
-  nav.menu-open .nav-links { display: flex; }
-  .nav-links :global(a) { display: flex; align-items: center; min-height: 52px; font-size: 17px; opacity: 1; border-bottom: 1px solid var(--border); }
-  .nav-links li:last-child :global(a) { border-bottom: 0; }
-}
+
+  @supports (
+    (backdrop-filter: blur(16px)) or
+    (-webkit-backdrop-filter: blur(16px))
+  ) {
+
+    .gws-nav.is-scrolled,
+    .gws-nav.menu-open {
+      background: rgba(255, 255, 255, .94);
+
+      backdrop-filter:
+        blur(16px) saturate(140%);
+
+      -webkit-backdrop-filter:
+        blur(16px) saturate(140%);
+    }
+
+  }
+
+  /* ========================================
+     NAVBAR CONTAINER
+  ======================================== */
+
+  .gws-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 76px;
+
+    box-sizing: border-box;
+
+    gap: 16px;
+    padding: 10px 18px;
+  }
+
+  /* ========================================
+     BRAND & LOGO
+  ======================================== */
+
+  .gws-nav .gws-brand {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+
+    color: inherit;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+
+    text-decoration: none;
+  }
+
+  .gws-brand img {
+    display: block;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border: 0;
+    border-radius: 50%;
+
+    clip-path: circle(49% at 50% 50%);
+
+    background: transparent;
+  }
+
+  .gws-brand small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: inherit;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+
+    opacity: .85;
+  }
+
+  /* ========================================
+     DESKTOP NAVIGATION
+  ======================================== */
+
+  .gws-menu {
+    display: flex;
+    align-items: center;
+
+    gap: 3px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .gws-menu > li {
+    position: relative;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .gws-nav a,
+  .gws-nav button {
+    font-family: inherit;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gws-nav button {
+    cursor: pointer;
+
+    background: transparent;
+    border: 0;
+  }
+
+  .gws-menu > li > a,
+  .gws-menu > li > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    box-sizing: border-box;
+
+    gap: 6px;
+    padding: 10px 11px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    transition:
+      background-color .2s ease,
+      color .2s ease;
+  }
+
+  /* Menu sebelum scroll */
+
+  .gws-menu > li > a:not(.gws-donate):hover,
+  .gws-menu > li > button:hover,
+  .gws-menu > li > a:not(.gws-donate)[aria-current="page"],
+  .gws-menu > li > button[aria-expanded="true"] {
+    background: rgba(255, 255, 255, .14);
+    color: var(--nav-white);
+  }
+
+  /* Menu setelah scroll */
+
+  .gws-nav.is-scrolled
+  .gws-menu > li > a:not(.gws-donate):hover,
+
+  .gws-nav.is-scrolled
+  .gws-menu > li > button:hover,
+
+  .gws-nav.is-scrolled
+  .gws-menu > li > a:not(.gws-donate)[aria-current="page"],
+
+  .gws-nav.is-scrolled
+  .gws-menu > li > button[aria-expanded="true"],
+
+  .gws-nav.menu-open
+  .gws-menu > li > a:not(.gws-donate):hover,
+
+  .gws-nav.menu-open
+  .gws-menu > li > button:hover,
+
+  .gws-nav.menu-open
+  .gws-menu > li > a:not(.gws-donate)[aria-current="page"],
+
+  .gws-nav.menu-open
+  .gws-menu > li > button[aria-expanded="true"] {
+    background: var(--nav-soft);
+    color: var(--nav-tosca-hover);
+  }
+
+  /* ========================================
+     SVG ICONS
+  ======================================== */
+
+  .gws-nav svg {
+    display: block;
+
+    flex-shrink: 0;
+
+    background: transparent;
+  }
+
+  .gws-menu > li > button svg {
+    transition: transform .25s ease;
+  }
+
+  .gws-menu > li > button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  /* ========================================
+     DONATION BUTTON
+     SOLID TOSCA — NO GRADIENT
+  ======================================== */
+
+  .gws-nav .gws-menu > li > a.gws-donate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    gap: 9px;
+    padding: 12px 17px;
+
+    margin-left: 6px;
+
+    background: var(--nav-tosca);
+    background-image: none;
+
+    color: #FFFFFF;
+
+    border: 1px solid var(--nav-tosca);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, .08);
+
+    transition:
+      background-color .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease,
+      transform .25s ease;
+  }
+
+  .gws-nav .gws-menu > li > a.gws-donate:hover,
+
+  .gws-nav.is-scrolled
+  .gws-menu > li > a.gws-donate:hover,
+
+  .gws-nav.menu-open
+  .gws-menu > li > a.gws-donate:hover {
+    background: var(--nav-tosca-hover);
+    background-image: none;
+
+    border-color: var(--nav-tosca-hover);
+
+    color: #FFFFFF;
+
+    box-shadow:
+      0 6px 16px rgba(0, 110, 99, .18);
+  }
+
+  .gws-donate svg {
+    color: #FFFFFF;
+    transition: transform .25s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .gws-donate:hover svg {
+      transform: translateX(3px);
+    }
+
+  }
+
+  /* ========================================
+     DROPDOWN MENU
+  ======================================== */
+
+  .gws-submenu {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 0;
+
+    min-width: 245px;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 7px;
+
+    background: #FFFFFF;
+    color: var(--nav-navy);
+
+    border: 1px solid var(--nav-border);
+    border-radius: 12px;
+
+    box-shadow:
+      0 12px 30px rgba(18, 60, 85, .12);
+
+    list-style: none;
+  }
+
+  .gws-menu > li:nth-last-child(2) .gws-submenu {
+    left: auto;
+    right: 0;
+  }
+
+  .gws-submenu li {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .gws-submenu a {
+    display: flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    box-sizing: border-box;
+
+    gap: 11px;
+    padding: 11px 12px;
+
+    color: var(--nav-navy);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    white-space: normal;
+
+    transition:
+      background-color .2s ease,
+      color .2s ease;
+  }
+
+  .gws-submenu a svg {
+    color: var(--nav-tosca);
+
+    background: transparent;
+  }
+
+  .gws-submenu a:hover,
+  .gws-submenu a[aria-current="page"] {
+    background: var(--nav-tosca-soft);
+    color: var(--nav-tosca-hover);
+  }
+
+  /* ========================================
+     MOBILE MENU TOGGLE
+  ======================================== */
+
+  .gws-nav .gws-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: transparent;
+    color: inherit;
+
+    border: 1px solid
+      rgba(255, 255, 255, .35);
+
+    border-radius: 10px;
+
+    transition:
+      background-color .2s ease,
+      border-color .2s ease,
+      color .2s ease;
+  }
+
+  .gws-nav.is-scrolled .gws-menu-toggle,
+  .gws-nav.menu-open .gws-menu-toggle {
+    background: var(--nav-soft);
+    color: var(--nav-navy);
+
+    border-color: var(--nav-border);
+  }
+
+  .gws-nav.menu-open .gws-menu-toggle {
+    background: var(--nav-tosca-soft);
+    color: var(--nav-tosca-hover);
+
+    border-color: #CCE8E1;
+  }
+
+  .gws-menu-toggle .gws-close,
+  .gws-menu-toggle[aria-expanded="true"] .gws-bars {
+    display: none;
+  }
+
+  .gws-menu-toggle[aria-expanded="true"] .gws-close {
+    display: block;
+  }
+
+  /* ========================================
+     ACCESSIBILITY
+  ======================================== */
+
+  .gws-nav [hidden] {
+    display: none !important;
+  }
+
+  .gws-nav a:focus-visible,
+  .gws-nav button:focus-visible {
+    outline: 2px solid var(--nav-tosca);
+    outline-offset: 3px;
+  }
+
+  .gws-nav:not(.is-scrolled):not(.menu-open)
+  .gws-brand:focus-visible,
+
+  .gws-nav:not(.is-scrolled):not(.menu-open)
+  .gws-menu > li > a:focus-visible,
+
+  .gws-nav:not(.is-scrolled):not(.menu-open)
+  .gws-menu > li > button:focus-visible,
+
+  .gws-nav:not(.is-scrolled):not(.menu-open)
+  .gws-menu-toggle:focus-visible {
+    outline-color: #FFFFFF;
+  }
+
+  /* ========================================
+     TABLET & MOBILE
+  ======================================== */
+
+  @media (max-width: 1080px) {
+
+    .gws-nav {
+      top: 8px;
+
+      width: calc(100% - 20px);
+
+      border-radius: 14px;
+    }
+
+    .gws-nav-inner {
+      min-height: 64px;
+
+      gap: 8px;
+      padding: 8px 12px;
+    }
+
+    .gws-brand img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .gws-nav .gws-menu-toggle {
+      display: flex;
+    }
+
+    .gws-menu {
+      display: none;
+
+      position: absolute;
+
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+
+      max-height: calc(100vh - 90px);
+      max-height: calc(100dvh - 90px);
+
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      box-sizing: border-box;
+
+      padding: 10px;
+
+      background: #FFFFFF;
+      color: var(--nav-navy);
+
+      border: 1px solid var(--nav-border);
+      border-radius: 14px;
+
+      box-shadow:
+        0 12px 30px rgba(18, 60, 85, .12);
+    }
+
+    .gws-nav.menu-open .gws-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+
+      gap: 4px;
+    }
+
+    .gws-menu > li > a,
+    .gws-menu > li > button {
+      justify-content: space-between;
+
+      width: 100%;
+      min-height: 46px;
+
+      padding: 12px;
+
+      font-size: 14px;
+
+      color: var(--nav-navy);
+    }
+
+    .gws-menu > li > a:not(.gws-donate):hover,
+    .gws-menu > li > button:hover,
+    .gws-menu > li > a:not(.gws-donate)[aria-current="page"],
+    .gws-menu > li > button[aria-expanded="true"] {
+      background: var(--nav-tosca-soft);
+      color: var(--nav-tosca-hover);
+    }
+
+    .gws-submenu {
+      position: static;
+
+      min-width: 0;
+
+      margin: 4px 0 8px 14px;
+      padding: 2px 0 2px 8px;
+
+      background: #FFFFFF;
+
+      border: 0;
+      border-left: 2px solid #CCE8E1;
+      border-radius: 0;
+
+      box-shadow: none;
+    }
+
+    .gws-submenu a {
+      font-size: 13px;
+      padding: 11px 10px;
+    }
+
+    .gws-nav .gws-menu > li > a.gws-donate {
+      display: flex;
+      justify-content: center;
+
+      width: 100%;
+      min-height: 48px;
+
+      margin: 6px 0 0;
+
+      background: var(--nav-tosca);
+      color: #FFFFFF;
+
+      border-color: var(--nav-tosca);
+    }
+
+  }
+
+  /* ========================================
+     SMALL MOBILE
+  ======================================== */
+
+  @media (max-width: 360px) {
+
+    .gws-nav {
+      width: calc(100% - 16px);
+    }
+
+    .gws-nav-inner {
+      padding-inline: 10px;
+    }
+
+    .gws-nav .gws-brand {
+      gap: 7px;
+
+      font-size: 11px;
+    }
+
+    .gws-brand small {
+      font-size: 9px;
+    }
+
+    .gws-brand img {
+      width: 34px;
+      height: 34px;
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .gws-nav,
+    .gws-nav a,
+    .gws-nav button,
+    .gws-nav svg {
+      transition: none;
+    }
+
+    .gws-donate:hover svg {
+      transform: none;
+    }
+
+  }
 </style>

@@ -13,7 +13,7 @@ import type { Program } from '../../domain/entities/Program';
  * imageAlt    : deskripsi singkat isi gambar (untuk pembaca layar).
  * campaignUrl : link HALAMAN campaign (bukan link gambar). Link gambar masuk ke imageUrl. Dikosongkan ('') =
  *               tombol mengarah ke halaman daftar campaign (campaignsUrl di site.ts).
- * category    : 'sumur-bor' | 'pipa-air' | 'sanitasi'
+ * category    : 'sumur-bor' | 'air-bersih' | 'sanitasi'
  * status      : 'priority' (Prioritas) | 'ongoing' (Berjalan) | 'new' (Baru)
  * collectedAmount : dana terkumpul dalam Rupiah.
  * targetAmount    : target dalam Rupiah; persentase dihitung otomatis.
@@ -22,42 +22,42 @@ import type { Program } from '../../domain/entities/Program';
  */
 export const programs: readonly Program[] = [
   {
-    id: 'WAKAF SUMUR JADI SOLUSI BAGI SANTRI DI TENGAH KEKERINGAN',
-    title: 'WAKAF SUMUR JADI SOLUSI BAGI SANTRI DI TENGAH KEKERINGAN',
+    id: 'Satu Sumur, Hadirkan Sejuta Manfaat: Ubah Lelah Mereka Jadi Senyuman Bahagia',
+    title: 'Satu Sumur, Hadirkan Sejuta Manfaat: Ubah Lelah Mereka Jadi Senyuman Bahagia',
     description:
-      'Musim kemarau membuat sumber air pesantren mulai terbatas. Wakaf sumur hadirkan air bersih bagi kebutuhan santri setiap hari.',
+      'Di sudut pelosok Negeri para santri masih berjuang kesulitan dengan berjalan jauh ratusan meter di setiap harinya hanya untuk mendapatkan air.',
     category: 'sumur-bor',
     status: 'priority',
-    collectedAmount: 578_656,
+    collectedAmount: 3_356_933,
     targetAmount: null,
-    imageUrl: 'https://donasi.wakafsumur.com/wp-content/uploads/2026/11/12.webp',
-    imageAlt: '',
-    campaignUrl: 'https://donasi.wakafsumur.com/campaign/wakaf-sumur-santri-di-tengah-kekeringan',
+    imageUrl: 'https://donasi.wakafsumur.com/wp-content/uploads/2026/09/HERO-GWS.png',
+    imageAlt: 'sumur-bor',
+    campaignUrl: 'https://donasi.wakafsumur.com/campaign/hadiahkan-santri-pelosok-air-bersih?ref=jlda2&utm_source=homepage&utm_medium=referal&utm_term=organik&utm_campaign=wakaf_sumur',
   },
   {
-    id: 'HADIRKAN SUMBER AIR ABADI DENGAN WAKAF SUMUR BOR',
-    title: 'HADIRKAN SUMBER AIR ABADI DENGAN WAKAF SUMUR BOR',
+    id: 'ALIRKAN AIR BERSIH: SUMBER KEHIDUPAN BAGI SANTRI',
+    title: 'ALIRKAN AIR BERSIH: SUMBER KEHIDUPAN BAGI SANTRI',
     description:
       'Mari hentikan krisis air bersih yang melanda pesantren dan desa-desa pelosok dengan solusi yang lebih dalam dan tahan lama.',
-    category: 'pipa-air',
-    status: 'ongoing',
-    collectedAmount: 480_000,
+    category: 'air-bersih',
+    status: 'priority',
+    collectedAmount: 1_208_030,
     targetAmount: null,
-    imageUrl: 'https://donasi.wakafsumur.com/wp-content/uploads/2026/04/4.webp',
-    imageAlt: '',
-    campaignUrl: 'https://donasi.wakafsumur.com/campaign/hadirkan-sumber-air-abadi-dengan-wakaf-sumur-bor',
+    imageUrl: 'https://donasi.wakafsumur.com/wp-content/uploads/2026/04/5.webp',
+    imageAlt: 'air-bersih',
+    campaignUrl: 'https://donasi.wakafsumur.com/campaign/alirkan-air-bersih-sumber-kehidupan-bagi-santri?ref=aaz3b',
   },
   {
-    id: 'Hadiahkan Wakaf Sumur Untuk Santri di Pondok Pesantren',
-    title: 'Hadiahkan Wakaf Sumur Untuk Santri di Pondok Pesantren',
+    id: 'Sedekah Air Minum Hari Ini, Hadirkan Kehidupan Santri Esok Hari',
+    title: 'Sedekah Air Minum Hari Ini, Hadirkan Kehidupan Santri Esok Hari',
     description:
       'Bayangkan ribuan santri di pelosok negeri kesulitan untuk mengakses air bersih, bahkan mereka terpaksa berjalan ratusan meter dengan medan yang cukup berbahaya hanya untuk mendapatkan air bersih meskipun sedang berpuasa.',
     category: 'sanitasi',
     status: 'new',
-    collectedAmount: 345_551_301,
+    collectedAmount: 27_135_078,
     targetAmount: null,
-    imageUrl: 'https://donasi.wakafsumur.com/wp-content/uploads/2026/11/3.webp',
-    imageAlt: '',
-    campaignUrl: 'https://donasi.wakafsumur.com/campaign/hadiahkan-wakaf-sumur-untuk-santri',
+    imageUrl: 'https://donasi.wakafsumur.com/wp-content/uploads/2026/11/org-2-scaled.webp',
+    imageAlt: 'sanitasi ',
+    campaignUrl: 'https://donasi.wakafsumur.com/campaign/sedekah-air-minum?ref=o9tvw',
   },
 ];

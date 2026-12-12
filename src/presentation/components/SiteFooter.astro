@@ -1,126 +1,764 @@
+
 ---
 import type { SiteProfile } from '../../domain/entities/SiteProfile';
 import SiteLinkAnchor from './SiteLinkAnchor.astro';
+import { buildWhatsAppUrl } from '../../domain/services/whatsapp';
 
 interface Props {
   site: SiteProfile;
 }
 
 const { site } = Astro.props;
+
+// Ikon sosial media (stroke, 24×24) dipetakan dari label di data/site.ts.
+const socialIcons: Record<string, string> = {
+  instagram:
+    '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+  facebook:
+    '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  youtube:
+    '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+};
+const iconFor = (label: string) => socialIcons[label.trim().toLowerCase()];
 ---
 
-<footer>
-  <div class="wrap">
+<footer class="gws-footer" id="kontak">
+
+  <div class="footer-container">
+
     <div class="footer-grid">
-      <div>
+
+      <!-- Brand -->
+      <div class="footer-about" data-reveal>
+
         <div class="footer-brand">
-          <img class="footer-logo" src={site.logoUrl} alt={site.name} width="568" height="225" />
+          <img
+            class="footer-logo"
+            src={site.logoUrl}
+            alt={site.name}
+            width="568"
+            height="225"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <p class="footer-desc">Program wakaf air bersih yang amanah, transparan, dan tersalurkan langsung ke desa yang membutuhkan di seluruh Indonesia.</p>
+
+        <p class="footer-desc">
+          Program wakaf air bersih yang amanah,
+          transparan, dan tersalurkan langsung ke
+          desa yang membutuhkan di seluruh Indonesia.
+        </p>
+
         <div class="footer-socials">
-          {site.socials.map((link) => <SiteLinkAnchor link={link} />)}
+          {
+            site.socials.map((link) => {
+              const icon = iconFor(link.label);
+              return icon && link.target.kind === 'external' ? (
+                <a
+                  class="social-icon"
+                  href={link.target.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${link.label} (buka di tab baru)`}
+                  title={link.label}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={icon}
+                  />
+                </a>
+              ) : (
+                <SiteLinkAnchor link={link} />
+              );
+            })
+          }
         </div>
+
       </div>
+
+      <!-- Legalitas -->
       {
         site.legalities.length > 0 && (
-          <div class="footer-legal">
-            <div class="footer-col-ttl">Legalitas</div>
+          <div class="footer-legal" data-reveal>
+
+            <h2 class="footer-col-ttl">
+              Legalitas
+            </h2>
+
             <dl class="footer-legal-list">
+
               {
                 site.legalities.map((item) => (
-                  <div>
+                  <div class="footer-legal-item">
                     <dt>{item.label}</dt>
                     <dd>{item.value}</dd>
                   </div>
                 ))
               }
+
             </dl>
+
           </div>
         )
       }
-      {
-        site.footerColumns.map((column) => (
-          <div>
-            <div class="footer-col-ttl">{column.title}</div>
-            <ul class="footer-links">
-              {column.links.map((link) => <li><SiteLinkAnchor link={link} /></li>)}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© {site.copyrightYear} {site.legalName}. Seluruh hak dilindungi.</div>
-      <div class="footer-leg">
-        {site.legalLinks.map((link) => <SiteLinkAnchor link={link} />)}
+
+      <!-- Kontak -->
+      <div
+        class="footer-column footer-contact"
+        data-reveal
+        style="--reveal-delay: 65ms"
+      >
+
+        <h2 class="footer-col-ttl">
+          Kontak
+        </h2>
+
+        <address>
+          <ul class="footer-links">
+
+            <li>
+              <span class="contact-row">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>{site.contact.address}</span>
+              </span>
+            </li>
+
+            <li>
+              <a
+                href={buildWhatsAppUrl(site.whatsappNumber, site.whatsappGreetings.contact)}
+                target="_blank"
+                rel="noopener"
+                aria-label={`WhatsApp ${site.whatsappDisplay}, ${site.contact.contactPerson} (buka di tab baru)`}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                <span>
+                  {site.whatsappDisplay}
+                  <small class="contact-note">({site.contact.contactPerson})</small>
+                </span>
+              </a>
+            </li>
+
+            <li>
+              <a href={`mailto:${site.contact.email}`}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>{site.contact.email}</span>
+              </a>
+            </li>
+
+          </ul>
+        </address>
+
       </div>
+
     </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom" data-reveal>
+
+      <div class="footer-copy">
+        © {site.copyrightYear} {site.legalName}.
+        Seluruh hak dilindungi.
+      </div>
+
+      <div class="footer-leg">
+        {
+          site.legalLinks.map((link) => (
+            <SiteLinkAnchor link={link} />
+          ))
+        }
+      </div>
+
+    </div>
+
   </div>
+
 </footer>
 
 <style>
-/* ── FOOTER ── */
-footer {
-  background: var(--blue);
-  padding: 56px 0 28px;
-}
-.footer-grid {
-  display: grid; grid-template-columns: 1.4fr 1.5fr .8fr 1fr;
-  gap: 36px; margin-bottom: 48px;
-}
-.footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.footer-mark {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: rgba(255,255,255,.18);
-  border: 1.5px solid rgba(255,255,255,.25);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-/* Footer berlatar biru → logo dijadikan putih */
-.footer-logo { display: block; height: 60px; width: auto; filter: brightness(0) invert(1); }
-.footer-desc { font-size: 13.5px; color: rgba(255,255,255,.75); line-height: 1.65; margin-bottom: 18px; }
-.footer-socials { display: flex; gap: 14px; }
-.footer-socials :global(a) { font-size: 13px; color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
-.footer-socials :global(a):hover { color: #fff; }
-.footer-col-ttl {
-  font-family:'Space Grotesk',sans-serif; font-size: 12px; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
-}
-.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.footer-links :global(a) { font-size: 14px; color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
-.footer-links :global(a):hover { color: #fff; }
-.footer-legal-list { margin: 0; display: grid; gap: 12px; }
-.footer-legal-list dt { font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.75); }
-.footer-legal-list dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,.18);
-  padding-top: 22px;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 14px; flex-wrap: wrap;
-}
-.footer-copy { font-size: 12.5px; color: rgba(255,255,255,.5); }
-.footer-leg { display: flex; gap: 18px; }
-.footer-leg :global(a) { font-size: 12.5px; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
-.footer-leg :global(a):hover { color: #fff; }
-@media (max-width: 860px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-  .footer-grid > :first-child, .footer-legal { grid-column: 1 / -1; }
-}
-@media (max-width: 500px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 700px) {
-  footer { padding: 44px 0 calc(28px + 72px + env(safe-area-inset-bottom, 0px)); }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-bottom: 32px; }
-  .footer-grid > :first-child, .footer-legal { grid-column: 1 / -1; }
-  .footer-legal-list dt { font-size: 13px; }
-  .footer-legal-list dd { font-size: 15px; }
-  .footer-socials { gap: 2px; margin-inline: -10px; }
-  .footer-socials :global(a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; color: rgba(255,255,255,.8); }
-  .footer-links { gap: 0; }
-  .footer-links :global(a) { display: flex; align-items: center; min-height: 44px; font-size: 15px; color: rgba(255,255,255,.85); }
-  .footer-leg { flex-wrap: wrap; gap: 0 8px; margin-inline: -6px; }
-  .footer-leg :global(a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: 13px; color: rgba(255,255,255,.8); }
-  .footer-copy { font-size: 13px; color: rgba(255,255,255,.75); }
-}
+  /* ========================================
+     FOOTER DESIGN TOKENS
+  ======================================== */
+
+  .gws-footer {
+    --footer-navy: #123C55;
+    --footer-navy-dark: #0D3045;
+    --footer-tosca: #008577;
+    --footer-accent: #A7E9DD;
+    --footer-white: #FFFFFF;
+    --footer-text: #D9E7EF;
+    --footer-muted: #B9CEDB;
+    --footer-border: rgba(255, 255, 255, .16);
+    --footer-surface: rgba(255, 255, 255, .08);
+
+    position: relative;
+    isolation: isolate;
+
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 64px 0 26px;
+
+    background: var(--footer-navy);
+    background-image: none;
+
+    color: var(--footer-text);
+
+    border: 0;
+    border-radius: 0;
+
+    scroll-margin-top: 100px;
+  }
+
+  .footer-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    box-sizing: border-box;
+
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  /* ========================================
+     FOOTER GRID
+  ======================================== */
+
+  .footer-grid {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.3fr)
+      minmax(0, 1.4fr)
+      minmax(0, 1.3fr);
+
+    align-items: start;
+
+    gap: 36px;
+    margin-bottom: 48px;
+  }
+
+  .footer-grid > div {
+    min-width: 0;
+  }
+
+  /* ========================================
+     BRAND
+  ======================================== */
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .footer-logo {
+    display: block;
+
+    width: auto;
+    height: 60px;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: left center;
+
+    background: transparent;
+
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-desc {
+    max-width: 340px;
+
+    margin: 0 0 24px;
+
+    color: var(--footer-text);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.85;
+
+    text-wrap: pretty;
+  }
+
+  /* ========================================
+     SOCIAL MEDIA
+  ======================================== */
+
+  .footer-socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+  .footer-socials :global(a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    box-sizing: border-box;
+
+    gap: 7px;
+    padding: 8px 12px;
+
+    background: var(--footer-surface);
+    color: var(--footer-white);
+
+    border: 1px solid var(--footer-border);
+    border-radius: 9px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+
+    transition:
+      color .2s ease,
+      background-color .2s ease,
+      border-color .2s ease,
+      transform .2s ease;
+  }
+
+  /* Tombol ikon persegi, target sentuh 44×44 */
+  .footer-socials .social-icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .footer-socials :global(svg) {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: inherit;
+    background: transparent;
+  }
+
+  /* ========================================
+     COLUMN HEADINGS
+  ======================================== */
+
+  .footer-col-ttl {
+    position: relative;
+
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+
+    color: var(--footer-accent);
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .footer-col-ttl::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 26px;
+    height: 2px;
+
+    border-radius: 2px;
+
+    background: var(--footer-accent);
+    opacity: .7;
+  }
+
+  /* ========================================
+     NAVIGATION LINKS
+  ======================================== */
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .footer-links li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-links :global(a) {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--footer-text);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition:
+      color .2s ease,
+      transform .2s ease;
+  }
+
+  .footer-links :global(svg) {
+    flex-shrink: 0;
+    color: var(--footer-accent);
+    background: transparent;
+  }
+
+  /* ── Kontak ── */
+  .footer-contact address {
+    font-style: normal;
+  }
+
+  .footer-contact .contact-row,
+  .footer-contact .footer-links :global(a) {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--footer-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .footer-contact .footer-links :global(svg) {
+    margin-top: 3px;
+  }
+
+  .contact-note {
+    display: block;
+    font-size: 12px;
+    opacity: .75;
+  }
+
+  /* ========================================
+     LEGALITY INFORMATION
+  ======================================== */
+
+  .footer-legal-list {
+    display: grid;
+
+    gap: 16px;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-legal-item {
+    min-width: 0;
+  }
+
+  .footer-legal-list dt {
+    color: var(--footer-muted);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+  }
+
+  .footer-legal-list dd {
+    margin: 4px 0 0;
+
+    color: var(--footer-white);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.65;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================
+     COPYRIGHT & BOTTOM LINKS
+  ======================================== */
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--footer-border);
+  }
+
+  .footer-copy {
+    color: var(--footer-muted);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .footer-leg {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 18px;
+  }
+
+  .footer-leg :global(a) {
+    color: var(--footer-muted);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color .2s ease;
+  }
+
+  /* ========================================
+     HOVER INTERACTIONS
+  ======================================== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .footer-socials :global(a:hover) {
+      color: var(--footer-white);
+
+      background: var(--footer-tosca);
+      border-color: var(--footer-tosca);
+
+      transform: translateY(-2px);
+    }
+
+    .footer-links :global(a:hover) {
+      color: var(--footer-accent);
+
+      transform: translateX(3px);
+    }
+
+    .footer-leg :global(a:hover) {
+      color: var(--footer-white);
+
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+  }
+
+  /* ========================================
+     ACCESSIBILITY
+  ======================================== */
+
+  .gws-footer :global(a:focus-visible),
+  .gws-footer :global(button:focus-visible) {
+    outline: 2px solid var(--footer-accent);
+    outline-offset: 4px;
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 1000px) {
+
+    .footer-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 36px 28px;
+    }
+
+    .footer-container {
+      padding-inline: 28px;
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 700px) {
+
+    .gws-footer {
+      padding-top: 48px;
+
+      padding-bottom: calc(
+        28px + 72px + env(safe-area-inset-bottom, 0px)
+      );
+    }
+
+    .footer-container {
+      padding-inline: 20px;
+    }
+
+    .footer-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 30px 20px;
+      margin-bottom: 32px;
+    }
+
+    .footer-about,
+    .footer-legal,
+    .footer-contact {
+      grid-column: 1 / -1;
+    }
+
+    .footer-logo {
+      height: 54px;
+    }
+
+    .footer-desc {
+      max-width: 100%;
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer-col-ttl {
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .footer-socials {
+      gap: 8px;
+    }
+
+    .footer-links {
+      gap: 0;
+    }
+
+    .footer-links :global(a) {
+      display: flex;
+      align-items: center;
+
+      min-height: 44px;
+
+      font-size: 14px;
+    }
+
+    .footer-legal-list {
+      gap: 14px;
+    }
+
+    .footer-legal-list dt {
+      font-size: 12px;
+    }
+
+    .footer-legal-list dd {
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+
+      gap: 12px;
+      padding-top: 22px;
+    }
+
+    .footer-leg {
+      gap: 0 16px;
+    }
+
+    .footer-leg :global(a) {
+      display: inline-flex;
+      align-items: center;
+
+      min-height: 44px;
+
+      font-size: 12px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+    }
+
+  }
+
+  /* ========================================
+     SMALL MOBILE
+  ======================================== */
+
+  @media (max-width: 360px) {
+
+    .footer-container {
+      padding-inline: 16px;
+    }
+
+    .footer-grid {
+      gap: 26px 14px;
+    }
+
+    .footer-links :global(a) {
+      font-size: 13px;
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .gws-footer :global(a) {
+      transition: none;
+    }
+
+    .gws-footer :global(a:hover) {
+      transform: none;
+    }
+
+  }
 </style>

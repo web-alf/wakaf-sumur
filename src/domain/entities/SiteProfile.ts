@@ -13,9 +13,12 @@ export interface SiteLink {
   readonly target: LinkTarget;
 }
 
-export interface FooterColumn {
-  readonly title: string;
-  readonly links: readonly SiteLink[];
+/** Kontak lembaga yang tampil di footer. */
+export interface ContactInfo {
+  readonly address: string;
+  /** Nama CS yang melayani nomor WhatsApp, tampil di samping nomor. */
+  readonly contactPerson: string;
+  readonly email: string;
 }
 
 /** Satu butir legalitas yayasan, mis. izin atau nomor registrasi. */
@@ -46,6 +49,7 @@ export interface SiteProfile {
   readonly highlights: readonly string[];
   readonly socials: readonly SiteLink[];
   readonly legalities: readonly LegalityItem[];
-  readonly footerColumns: readonly FooterColumn[];
+  /** Kontak di footer. Nomor telepon memakai whatsappNumber / whatsappDisplay. */
+  readonly contact: ContactInfo;
   readonly legalLinks: readonly SiteLink[];
 }

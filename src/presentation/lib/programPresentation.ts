@@ -3,7 +3,7 @@ import type { ReasonIcon } from '../../domain/entities/Reason';
 
 export const categoryVisual: Record<ProgramCategory, { emoji: string; label: string; tone: string }> = {
   'sumur-bor': { emoji: '💧', label: 'air', tone: 'pv1' },
-  'pipa-air': { emoji: '🌊', label: 'gelombang', tone: 'pv2' },
+  'air-bersih': { emoji: '🌊', label: 'gelombang', tone: 'pv2' },
   sanitasi: { emoji: '🕌', label: 'masjid', tone: 'pv3' },
 };
 

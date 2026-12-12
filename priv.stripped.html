@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Kebijakan Privasi Gerakan Wakaf Sumur</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>:root {
+  --navy:#123C55; --deep:#0D3045; --tosca:#008577; --accent:#006E63;
+  --paper:#FFFFFF; --surface:#F5F8FA; --light:#EAF1F5; --border:#D4E1E8;
+  --ink:#123C55; --muted:#405963; --radius:16px;
+  --ff-head:'Plus Jakarta Sans',system-ui,sans-serif; --ff-body:'Inter',system-ui,sans-serif;
+  --nav-height:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.8 var(--ff-body)}
+a{color:var(--navy);text-underline-offset:3px}
+img{display:block;max-width:100%}
+button,summary{font:inherit}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #008577;outline-offset:4px}
+.skip-link{position:fixed;top:8px;left:12px;z-index:500;padding:10px 16px;background:white;color:var(--navy);transform:translateY(-160%);border-radius:8px}
+.skip-link:focus{transform:none}
+.navbar{position:fixed;z-index:200;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:1200px;border:1px solid transparent;border-radius:18px;color:white;transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--nav-height);padding:10px 22px}
+.logo,.nav-back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.logo img,.footer-brand img{width:44px!important;height:44px!important;object-fit:contain;border-radius:50%;background:white;flex-shrink:0}
+.logo-name{font:700 15px/1.35 var(--ff-head);color:inherit}
+.nav-back{border:1px solid #ffffff65;padding:10px 15px;border-radius:10px;min-height:44px;font-size:13px;font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s}
+.nav-back svg{flex-shrink:0}.nav-back:hover{background:#ffffff1c}
+.navbar.is-scrolled{background:rgba(255,255,255,.94);color:var(--navy);border-color:var(--border);box-shadow:0 8px 28px #123c5515;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
+.navbar.is-scrolled .nav-back{background:var(--navy);color:white;border-color:var(--navy)}
+.navbar.is-scrolled .nav-back:hover{background:#1D5274}
+.page-hero{background:var(--navy);color:white;padding:138px 24px 62px;overflow:hidden;position:relative}
+.hero-inner{max-width:1152px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff35;border-radius:999px;padding:5px 12px;color:#D9E7EF;font:600 11px/1.6 var(--ff-head);text-transform:uppercase;letter-spacing:.09em}
+.eyebrow::before{content:'';width:7px;height:7px;background:#80D9CA;border-radius:50%}
+.page-hero h1{font:800 clamp(2.1rem,4.7vw,3.7rem)/1.15 var(--ff-head);letter-spacing:-.045em;margin:16px 0 12px;text-wrap:balance}
+.hero-brand{margin:0;color:#D9E7EF;font-size:15px}
+.hero-symbol{width:200px;height:160px;display:grid;place-items:center;color:#A7E9DD;position:relative}
+.hero-symbol::before,.hero-symbol::after{content:'';position:absolute;border:1px solid #ffffff24;border-radius:50%;width:156px;height:156px;pointer-events:none}
+.hero-symbol::after{width:120px;height:120px;background:#ffffff08}
+.hero-symbol svg{position:relative;z-index:1;width:66px;height:66px;stroke-width:1.4}
+.commitment-strip{background:var(--surface);border-bottom:1px solid var(--border)}
+.commitment-inner{max-width:1200px;margin:auto;padding:18px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.commit-item{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.5;min-width:0}
+.commit-icon{width:40px;height:40px;border-radius:10px;background:#E8F5F2;color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.commit-icon svg{width:20px;height:20px}
+.doc-layout{max-width:1200px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;align-items:start;position:relative;isolation:isolate}
+.doc-toc{position:sticky;top:108px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);min-width:0;padding:18px 14px;max-height:calc(100vh - 128px);overflow:auto;scrollbar-width:thin}
+.doc-toc summary{font:700 14px/1.5 var(--ff-head);color:var(--navy);padding:8px 10px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.doc-toc summary::-webkit-details-marker{display:none}.doc-toc summary svg{width:18px;height:18px;transition:transform .2s}.doc-toc details[open] summary svg{transform:rotate(180deg)}
+.doc-toc ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:toc}.doc-toc li{counter-increment:toc;margin:2px 0}
+.doc-toc a{display:flex;gap:9px;align-items:baseline;padding:9px 10px;border-radius:8px;text-decoration:none;font-size:13px;line-height:1.5;color:var(--muted);border-left:3px solid transparent;transition:background-color .2s,color .2s}
+.doc-toc a::before{content:counter(toc,decimal-leading-zero);color:var(--accent);font-size:11px;font-weight:700;flex-shrink:0;min-width:19px}
+.doc-toc a:hover{background:var(--light);color:var(--navy)}
+.doc-toc a[aria-current]{background:var(--navy);color:white;border-left-color:#80D9CA}.doc-toc a[aria-current]::before{color:#BCE8E0}
+.toc-note{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding:14px 10px 0;margin-top:14px}
+.doc-body{min-width:0;max-width:820px;position:relative;overflow-wrap:anywhere}
+.doc-section{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--border);scroll-margin-top:6px}
+.doc-section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.doc-section h2{font:750 clamp(1.15rem,2vw,1.42rem)/1.4 var(--ff-head);color:var(--navy);letter-spacing:-.025em;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.doc-section h2 .num{font:700 12px/1 var(--ff-head);display:grid;place-items:center;width:34px;height:34px;border-radius:9px;flex-shrink:0;background:var(--navy);color:white;letter-spacing:0}
+.doc-section p,.doc-section ul,.doc-section ol{font-size:15px;line-height:1.85;color:var(--muted);margin:0 0 16px}
+.doc-section ul,.doc-section ol{padding-left:23px}.doc-section li{margin:0 0 8px;padding-left:3px}.doc-section li::marker{color:var(--accent)}
+.doc-section strong{color:var(--navy);font-weight:600}.doc-section p:last-child{margin-bottom:0}
+.highlight-box{background:#EDF5F4;border-left:3px solid var(--tosca);border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0;color:var(--muted);font-size:14px}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:20px 0;background:white}
+.data-table{width:100%;min-width:470px;border-collapse:collapse;font-size:13px;line-height:1.6;text-align:left}
+.data-table th{background:var(--navy);color:white;font-family:var(--ff-head);font-weight:700;padding:12px 14px}
+.data-table td{padding:12px 14px;color:var(--muted);vertical-align:top;border-bottom:1px solid var(--border)}
+.data-table tr:last-child td{border:0}.data-table tr:nth-child(even){background:var(--surface)}
+.contact-card{background:radial-gradient(ellipse 75% 115% at 50% 50%,#00796E 0%,#00796E 15%,#126A70 45%,#16536A 75%,#123C55 100%);border-radius:var(--radius);padding:28px 30px;color:white;margin-top:24px}
+.contact-card h3{font:700 18px/1.4 var(--ff-head);margin:0 0 12px}.contact-card p{color:#fff!important;margin:0;line-height:2.1;overflow-wrap:anywhere}.contact-card a{color:white;text-decoration:underline}.contact-card svg{width:17px;height:17px;vertical-align:-3px;margin-right:5px}.contact-card strong{color:white}
+footer{background:var(--navy);color:#D9E7EF}.footer-inner{max-width:1200px;margin:auto;padding:42px 24px 24px}.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:white;font:700 15px/1.4 var(--ff-head)}
+.footer-desc{max-width:420px;margin:0;font-size:14px;color:#D9E7EF}.footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid #ffffff26;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#D9E7EF}.footer-bottom p{margin:0}.foot-links{display:flex;flex-wrap:wrap;gap:10px 22px}.foot-links a{color:inherit;text-decoration:none}.foot-links a:hover,.foot-links a[aria-current]{color:white;text-decoration:underline}
+@media(hover:hover) and (pointer:fine){.doc-layout::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 320px at var(--shade-x,50%) var(--shade-y,50%),#0085770c,transparent 100%);opacity:0;transition:opacity .25s}.doc-layout:hover::before{opacity:1}}
+@media(max-width:960px){.doc-layout{grid-template-columns:minmax(0,1fr);gap:26px;max-width:820px;padding-top:30px}.doc-toc{position:static;max-height:none}.doc-body{max-width:none}.commitment-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-symbol{width:156px}}
+@media(max-width:600px){:root{--nav-height:62px}html{scroll-padding-top:92px}.navbar{top:8px;width:calc(100% - 20px);border-radius:14px}.nav-inner{padding:8px 12px;gap:8px}.logo{gap:7px}.logo img{width:36px!important;height:36px!important}.logo-name{font-size:12px;max-width:138px}.nav-back{font-size:12px;padding:8px 10px;gap:5px}.nav-back .back-label{display:none}.nav-back .back-short{display:inline}.page-hero{padding:110px 20px 40px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:0}.hero-symbol{display:none}.page-hero h1{font-size:clamp(2rem,8vw,2.7rem)}.hero-brand{font-size:13px}.commitment-inner{padding:14px 16px;gap:12px}.commit-item{font-size:11px;gap:7px}.commit-icon{width:32px;height:32px}.commit-icon svg{width:17px;height:17px}.doc-layout{padding:24px 18px 48px;gap:24px}.doc-toc{padding:10px}.doc-section{margin-bottom:26px;padding-bottom:26px}.doc-section h2{gap:10px}.doc-section p,.doc-section ul,.doc-section ol{font-size:14px}.contact-card{padding:22px 18px}.footer-inner{padding:32px 18px 24px}.footer-bottom{align-items:flex-start;flex-direction:column}}
+@media(min-width:601px){.back-short{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.doc-layout::before{display:none}}
+@media print{.navbar,.skip-link,.doc-toc,.hero-symbol,.commitment-strip,footer{display:none}.page-hero{background:white;color:var(--navy);padding:15px 0}.hero-brand,.eyebrow{color:var(--navy)}.doc-layout{display:block;padding:0}.doc-body{max-width:none}.contact-card{background:white;color:var(--navy);border:1px solid var(--border)}.contact-card p,.contact-card a{color:var(--navy)!important}}
+</style>
+<meta content="#123C55" name="theme-color"/><style id="gws-shared-navigation-reveal">/* Shared navigation and scroll reveal - Gerakan Wakaf Sumur */
+:root{--gws-navy:#123C55;--gws-tosca:#008577;--gws-nav-h:76px}
+html{scroll-padding-top:108px}
+.gws-nav{position:fixed;z-index:1200;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:1200px;border:1px solid transparent;border-radius:18px;color:#fff;background:rgba(18,60,85,.20);font-family:'Plus Jakarta Sans',system-ui,sans-serif;transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s;line-height:1.35}
+.gws-nav.is-scrolled,.gws-nav.menu-open{background:rgba(255,255,255,.95);color:var(--gws-navy);border-color:#d4e1e8;box-shadow:0 8px 28px #123c551c}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){.gws-nav.is-scrolled,.gws-nav.menu-open{background:rgba(255,255,255,.90);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}}
+.gws-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--gws-nav-h);padding:10px 18px}
+.gws-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:inherit;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:-.025em}
+.gws-brand img{display:block;width:44px;height:44px;object-fit:cover;border-radius:50%;background:#fff}
+.gws-brand small{display:block;font-size:10px;font-weight:500;opacity:.8;letter-spacing:0}
+.gws-menu{display:flex;align-items:center;gap:3px;margin:0;padding:0;list-style:none}
+.gws-menu>li{position:relative;margin:0;list-style:none}
+.gws-nav a,.gws-nav button{font-family:inherit;color:inherit;text-decoration:none}
+.gws-nav button{cursor:pointer;background:none;border:0}
+.gws-menu>li>a,.gws-menu>li>button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 11px;font-size:13px;font-weight:650;border-radius:9px;white-space:nowrap;transition:background-color .2s,color .2s}
+.gws-menu>li>a:hover,.gws-menu>li>button:hover,.gws-menu>li>a[aria-current=page],.gws-menu>li>button[aria-expanded=true]{background:rgba(255,255,255,.14)}
+.gws-nav.is-scrolled .gws-menu>li>a:hover,.gws-nav.is-scrolled .gws-menu>li>button:hover,.gws-nav.is-scrolled .gws-menu>li>a[aria-current=page],.gws-nav.is-scrolled .gws-menu>li>button[aria-expanded=true]{background:#eaf1f5}
+.gws-nav svg{flex-shrink:0;display:block}
+.gws-menu>li>a.gws-donate{background:#1D5274;color:white;border:1px solid #ffffff40;padding-inline:16px;margin-left:6px;box-shadow:0 4px 14px #123c551f}
+.gws-menu>li>a.gws-donate:hover{background:#286486;color:white}
+.gws-submenu{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;padding:7px;margin:0;background:#fff;color:var(--gws-navy);border:1px solid #d4e1e8;border-radius:14px;box-shadow:0 12px 28px #123c5524;list-style:none}
+.gws-menu>li:nth-last-child(2) .gws-submenu{left:auto;right:0}
+.gws-submenu li{list-style:none;margin:0;padding:0}
+.gws-submenu a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:8px;font-size:13px;font-weight:600;white-space:normal}
+.gws-submenu a svg{color:var(--gws-tosca)}
+.gws-submenu a:hover,.gws-submenu a[aria-current=page]{background:#eaf1f5}
+.gws-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px!important;border:1px solid currentColor!important;flex-shrink:0}
+.gws-menu-toggle .gws-close,.gws-menu-toggle[aria-expanded=true] .gws-bars{display:none}
+.gws-menu-toggle[aria-expanded=true] .gws-close{display:block}
+.gws-nav [hidden]{display:none!important}
+.gws-nav a:focus-visible,.gws-nav button:focus-visible{outline:2px solid #008577;outline-offset:3px}
+.gws-nav:not(.is-scrolled):not(.menu-open) a:focus-visible,.gws-nav:not(.is-scrolled):not(.menu-open) button:focus-visible{outline-color:#fff}
+@media(max-width:1080px){
+ :root{--gws-nav-h:62px}html{scroll-padding-top:94px}
+ .gws-nav{top:8px;width:calc(100% - 20px);border-radius:16px}
+ .gws-nav-inner{padding:8px 12px;gap:8px}.gws-brand img{width:38px;height:38px}.gws-menu-toggle{display:flex}
+ .gws-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:10px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;background:#fff;color:var(--gws-navy);border:1px solid #d4e1e8;border-radius:16px;box-shadow:0 12px 30px #123c5524}
+ .gws-nav.menu-open .gws-menu{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+ .gws-menu>li>a,.gws-menu>li>button{justify-content:space-between;width:100%;font-size:14px;padding:12px}
+ .gws-menu>li>a:hover,.gws-menu>li>button:hover,.gws-menu>li>a[aria-current=page],.gws-menu>li>button[aria-expanded=true]{background:#eaf1f5}
+ .gws-submenu{position:static;min-width:0;box-shadow:none;border:0;border-left:2px solid #00857738;border-radius:0;margin:0 0 6px 14px;padding:2px 0 2px 8px}
+ .gws-menu>li>a.gws-donate{margin:5px 0 0;justify-content:center}
+}
+@media(max-width:360px){.gws-brand{font-size:11px;gap:7px}.gws-brand small{font-size:9px}.gws-brand img{width:34px;height:34px}}
+/* Content is always visible by default, including when JS is blocked. */
+.gws-reveal{--reveal-delay:0ms}
+.gws-reveal.gws-pending{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .75s cubic-bezier(.2,.65,.3,1);transition-delay:var(--reveal-delay)}
+.gws-reveal.gws-pending.gws-visible,.gws-reveal.gws-pending:focus-within{opacity:1;translate:0 0}
+.gws-enter{animation:gws-enter .65s cubic-bezier(.2,.65,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes gws-enter{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.gws-nav,.gws-nav *,.gws-reveal{transition:none!important}.gws-reveal.gws-pending,.gws-enter{animation:none!important;opacity:1!important;translate:none!important}}
+@media print{.gws-nav{display:none!important}.gws-reveal.gws-pending,.gws-enter{opacity:1!important;translate:none!important;animation:none!important;transition:none!important}}
+</style><noscript><style>.gws-nav{position:relative;top:auto;left:auto;transform:none;width:100%;max-width:none;background:#123C55;border-radius:0}.gws-nav-inner{flex-wrap:wrap}.gws-nav .gws-menu{display:flex!important;position:static;flex-wrap:wrap;flex:1 1 100%;color:inherit;background:transparent;border:0;box-shadow:none;max-height:none}.gws-menu-toggle{display:none!important}.gws-menu>li>button{display:none}.gws-nav .gws-submenu[hidden]{display:block!important;position:static;min-width:0;color:#123C55;margin:0}.gws-menu>li>a{white-space:normal}</style></noscript></head>
+<body><a class="skip-link" href="#main-content">Lewati ke isi dokumen</a>
+<!-- â”€â”€ Navbar â”€â”€ -->
+<nav aria-label="Navigasi utama" class="gws-nav"><div class="gws-nav-inner"><a aria-label="Gerakan Wakaf Sumur â€” Beranda" class="gws-brand" href="index.html#beranda"><img alt="" height="44" src="B64" width="44"/><span>Gerakan Wakaf Sumur<small>Air Bersih Indonesia</small></span></a><button aria-controls="gws-menu" aria-expanded="false" aria-label="Buka menu navigasi" class="gws-menu-toggle" type="button"><span class="gws-bars"><svg aria-hidden="true" fill="none" height="23" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="23"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><span class="gws-close"><svg aria-hidden="true" fill="none" height="23" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="23"><path d="m6 6 12 12M18 6 6 18"></path></svg></span></button><ul class="gws-menu" id="gws-menu"><li><a href="index.html#beranda">Beranda</a></li><li><a href="tentang-kami.html">Tentang Kami</a></li><li><button aria-controls="gws-program" aria-expanded="false" data-gws-submenu="" type="button">Program<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="gws-submenu" hidden="" id="gws-program"><li><a href="index.html#program"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="16"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>Semua Program</a></li><li><a href="index.html#wakaf-sumur"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M12 3c3.5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 3.5-7 7-12Z"></path></svg>Wakaf Sumur</a></li><li><a href="index.html#distribusi-bersih"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M12 3c3.5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 3.5-7 7-12Z"></path></svg>Distribusi Air Bersih</a></li><li><a href="index.html#distribusi-minum"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M12 3c3.5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 3.5-7 7-12Z"></path></svg>Distribusi Air Minum</a></li></ul></li><li><a href="tentang-kami.html#dokumentasi">Dokumentasi</a></li><li><a href="index.html#rekening">Rekening</a></li><li><button aria-controls="gws-info" aria-expanded="false" data-gws-submenu="" type="button">Informasi<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="gws-submenu" hidden="" id="gws-info"><li><a href="tentang-kami.html#legalitas"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8M8 17h8"></path></svg>Legalitas</a></li><li><a href="tentang-kami.html#kontak"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8M8 17h8"></path></svg>Kontak</a></li><li><a aria-current="page" href="kebijakan-privasi.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8M8 17h8"></path></svg>Kebijakan Privasi</a></li><li><a href="syarat-ketentuan.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8M8 17h8"></path></svg>Syarat &amp; Ketentuan</a></li></ul></li><li><a class="gws-donate" href="index.html#donasi">Donasi Sekarang<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="16"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></li></ul></div></nav>
+<!-- â”€â”€ Hero â”€â”€ -->
+<div class="page-hero"><div class="hero-inner"><div class="hero-copy">
+<div class="eyebrow">Dokumen Legal</div>
+<h1>Kebijakan Privasi</h1>
+<p class="hero-brand">Gerakan Wakaf Sumur</p></div><div aria-hidden="true" class="hero-symbol"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></div></div></div>
+<!-- â”€â”€ Commitment strip â”€â”€ -->
+<div class="commitment-strip">
+<div class="commitment-inner">
+<div class="commit-item"><div class="commit-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="10" rx="2" width="16" x="4" y="11"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"></path></svg></div>Data Anda aman &amp; terenkripsi</div>
+<div class="commit-item"><div class="commit-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m6 6 12 12"></path></svg></div>Tidak dijual ke pihak ketiga</div>
+<div class="commit-item"><div class="commit-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></div>Hanya untuk keperluan program</div>
+<div class="commit-item"><div class="commit-icon"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="14" x="5" y="5"></rect><rect height="4" rx="1" width="6" x="9" y="3"></rect><path d="M9 11h6m-6 4h6"></path></svg></div>Sesuai regulasi Indonesia</div>
+</div>
+</div>
+<!-- â”€â”€ Content â”€â”€ -->
+<div class="doc-layout"><aside aria-label="Daftar isi" class="doc-toc"><details open=""><summary>Daftar Isi <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><ol><li><a href="#p1">Pendahuluan</a></li><li><a href="#p2">Data yang Kami Kumpulkan</a></li><li><a href="#p3">Cara Penggunaan Data</a></li><li><a href="#p4">Dasar Hukum Pemrosesan</a></li><li><a href="#p5">Berbagi Data dengan Pihak Ketiga</a></li><li><a href="#p6">Keamanan Data</a></li><li><a href="#p7">Retensi Data</a></li><li><a href="#p8">Hak-Hak Anda</a></li><li><a href="#p9">Cookie &amp; Teknologi Pelacakan</a></li><li><a href="#p10">Perubahan Kebijakan</a></li><li><a href="#p11">Hubungi Kami</a></li></ol><div class="toc-note">Gerakan Wakaf Sumur</div></details></aside>
+<!-- Document Body -->
+<main class="doc-body" id="main-content" tabindex="-1">
+<div class="doc-section" id="p1">
+<h2><span class="num">01</span> Pendahuluan</h2>
+<p><strong>Gerakan Wakaf Sumur (GWS)</strong> berkomitmen untuk melindungi privasi seluruh donatur, wakif, dan pengguna layanan kami. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi Anda.</p>
+<p>Kebijakan ini berlaku untuk semua interaksi Anda dengan kami, termasuk melalui situs gerakan.wakafsumur.com, WhatsApp, dan kanal resmi lainnya.</p>
+</div>
+<div class="doc-section" id="p2">
+<h2><span class="num">02</span> Data yang Kami Kumpulkan</h2>
+<p>Kami hanya mengumpulkan data yang diperlukan untuk menjalankan program dan layanan kami secara efektif:</p>
+<div aria-label="Tabel data yang dikumpulkan" class="table-scroll" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th scope="col">Jenis Data</th>
+<th scope="col">Contoh</th>
+<th scope="col">Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identitas</strong></td>
+<td>Nama, nomor telepon, alamat email</td>
+<td>Formulir donasi, WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Transaksi</strong></td>
+<td>Nominal donasi, metode pembayaran, referensi transaksi</td>
+<td>Transfer, Virtual Account dan Instant</td>
+</tr>
+<tr>
+<td><strong>Komunikasi</strong></td>
+<td>Riwayat percakapan CS, pertanyaan, feedback</td>
+<td>WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Teknis</strong></td>
+<td>Alamat IP, browser, waktu kunjungan</td>
+<td>Log server, analytics</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight-box">
+<strong>Yang TIDAK kami kumpulkan:</strong> Nomor KTP/NIK, foto KTP, data rekening bank lengkap, atau informasi sensitif lainnya yang tidak diperlukan untuk proses donasi.
+      </div>
+</div>
+<div class="doc-section" id="p3">
+<h2><span class="num">03</span> Cara Penggunaan Data</h2>
+<p>Data yang Anda berikan digunakan semata-mata untuk:</p>
+<ul>
+<li><strong>Memproses transaksi donasi dan wakaf</strong> konfirmasi pembayaran, bukti transaksi, laporan penyaluran</li>
+<li><strong>Layanan pelanggan</strong> menjawab pertanyaan, menangani pengaduan, memberikan update program</li>
+<li><strong>Pelaporan dan transparansi</strong> laporan dampak program yang dikirimkan kepada donatur (dalam bentuk anonim/inisial untuk publik)</li>
+<li><strong>Pemberitahuan program</strong> informasi program baru, laporan penyaluran, update dampak (hanya jika Anda menyetujui)</li>
+<li><strong>Kepatuhan hukum</strong> memenuhi kewajiban pelaporan kepada regulator dan lembaga berwenang</li>
+</ul>
+</div>
+<div class="doc-section" id="p4">
+<h2><span class="num">04</span> Dasar Hukum Pemrosesan</h2>
+<p>Pemrosesan data pribadi Anda dilakukan berdasarkan:</p>
+<ul>
+<li><strong>Pelaksanaan perjanjian</strong> untuk memproses donasi dan mengirimkan konfirmasi transaksi</li>
+<li><strong>Kepentingan sah</strong> untuk mencegah penipuan dan meningkatkan kualitas layanan</li>
+<li><strong>Persetujuan</strong> untuk mengirimkan newsletter dan informasi program (dapat dicabut kapan saja)</li>
+<li><strong>Kewajiban hukum</strong> sesuai dengan Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27 Tahun 2022</li>
+</ul>
+</div>
+<div class="doc-section" id="p5">
+<h2><span class="num">05</span> Berbagi Data dengan Pihak Ketiga</h2>
+<p>Kami <strong>tidak menjual atau menyewakan</strong> data pribadi Anda kepada pihak manapun. Data hanya dibagikan kepada mitra teknis terpercaya dalam rangka menjalankan layanan:</p>
+<p>Semua mitra diwajibkan mematuhi standar keamanan data dan tidak diizinkan menggunakan data Anda untuk tujuan lain.</p>
+<p>Data dapat dibagikan kepada otoritas hukum jika diwajibkan oleh peraturan perundang-undangan yang berlaku.</p>
+</div>
+<div class="doc-section" id="p6">
+<h2><span class="num">06</span> Keamanan Data</h2>
+<p>Gerakan Wakaf Sumur menerapkan langkah-langkah keamanan teknis dan organisasional untuk melindungi data Anda, termasuk:</p>
+<ul>
+<li>Enkripsi data saat transmisi menggunakan protokol HTTPS/TLS</li>
+<li>Akses data dibatasi hanya kepada staf yang berwenang dan memiliki kebutuhan operasional</li>
+<li>Larangan berbagi screenshot database ke grup komunikasi terbuka</li>
+<li>Anonimisasi data donatur dalam laporan publik (menggunakan "Hamba Allah", inisial, atau "Donatur kota X")</li>
+</ul>
+<div class="highlight-box">
+        Meskipun kami berupaya maksimal, tidak ada sistem yang 100% aman. Jika Anda mencurigai adanya kebocoran data terkait akun Anda, segera hubungi kami di info@wakafsumur.com.
+      </div>
+</div>
+<div class="doc-section" id="p7">
+<h2><span class="num">07</span> Retensi Data</h2>
+<p>Kami menyimpan data Anda selama diperlukan untuk tujuan yang tercantum dalam kebijakan ini atau sesuai ketentuan hukum:</p>
+<ul>
+<li><strong>Data transaksi donasi</strong> disimpan minimal 5 tahun untuk keperluan audit dan pelaporan</li>
+<li><strong>Data komunikasi CS</strong> disimpan 1 tahun sejak interaksi terakhir</li>
+<li><strong>Data newsletter / broadcast</strong> hingga Anda mencabut persetujuan (unsubscribe)</li>
+<li><strong>Log teknis</strong> maksimal 90 hari</li>
+</ul>
+<p>Setelah masa retensi berakhir, data akan dihapus atau dianonimkan secara permanen.</p>
+</div>
+<div class="doc-section" id="p8">
+<h2><span class="num">08</span> Hak-Hak Anda</h2>
+<p>Sebagai subjek data, Anda memiliki hak-hak berikut sesuai UU PDP Indonesia:</p>
+<ul>
+<li><strong>Hak akses</strong> meminta salinan data pribadi Anda yang kami simpan</li>
+<li><strong>Hak koreksi</strong> meminta perbaikan data yang tidak akurat atau tidak lengkap</li>
+<li><strong>Hak penghapusan</strong> meminta penghapusan data Anda (kecuali ada kewajiban hukum untuk menyimpannya)</li>
+<li><strong>Hak portabilitas</strong> menerima data Anda dalam format yang dapat dibaca mesin</li>
+<li><strong>Hak mencabut persetujuan</strong> berhenti menerima komunikasi pemasaran kapan saja</li>
+<li><strong>Hak mengajukan keberatan</strong> atas pemrosesan data untuk tujuan tertentu</li>
+</ul>
+<p>Untuk menggunakan hak-hak di atas, kirimkan permintaan tertulis ke info@wakafsumur.com dengan menyertakan identitas yang dapat diverifikasi. Kami akan merespons dalam 14 hari kerja.</p>
+</div>
+<div class="doc-section" id="p9">
+<h2><span class="num">09</span> Cookie &amp; Teknologi Pelacakan</h2>
+<p>Situs gerakan.wakafsumur.com menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman pengguna:</p>
+<ul>
+<li><strong>Cookie esensial</strong> diperlukan untuk fungsi dasar situs (tidak dapat dinonaktifkan)</li>
+<li><strong>Cookie analitik</strong> mengumpulkan data kunjungan anonim untuk meningkatkan layanan</li>
+<li><strong>Cookie fungsional</strong> mengingat preferensi Anda (bahasa, filter, dll.)</li>
+</ul>
+<p>Anda dapat mengelola preferensi cookie melalui pengaturan browser. Menonaktifkan cookie tertentu dapat mempengaruhi fungsi situs.</p>
+</div>
+<div class="doc-section" id="p10">
+<h2><span class="num">10</span> Perubahan Kebijakan</h2>
+<p>Gerakan Wakaf Sumur dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan material akan diberitahukan melalui email (jika Anda berlangganan) atau notifikasi di platform kami, dengan mencantumkan tanggal berlaku efektif.</p>
+<p>Penggunaan layanan yang berkelanjutan setelah perubahan diberlakukan berarti Anda menerima kebijakan yang diperbarui.</p>
+</div>
+<div class="doc-section" id="p11">
+<h2><span class="num">11</span> Hubungi Kami</h2>
+<p>Untuk pertanyaan, permintaan hak data, atau laporan terkait privasi, silakan hubungi:</p>
+<div class="contact-card">
+<h3>Tim Perlindungan Data Gerakan Wakaf Sumur</h3>
+<p style="color:#ffffff;">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg> <a href="mailto:info@wakafsumur.com">info@wakafsumur.com</a><br/>
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.5-.7L3 21l1.7-5.5a8.5 8.5 0 1 1 16.3-4Z"></path><path d="M8 11h8m-8 3h5"></path></svg> <a href="https://wa.me/6285185999971">WhatsApp: 085185999971</a> (Aira dari Gerakan Wakaf Sumur)<br/>
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg> <a href="https://gerakan.wakafsumur.com">gerakan.wakafsumur.com</a>
+</p>
+</div>
+</div>
+</main>
+</div>
+<!-- â”€â”€ Footer â”€â”€ -->
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<img alt="GWS" src="B64" style="width:36px;height:36px;object-fit:contain;"/>
+<div>
+        Gerakan Wakaf Sumur
+      </div>
+</div>
+<p class="footer-desc">Amanah, transparan, dan profesional dalam menyalurkan setiap kebaikan Anda.</p>
+<div class="footer-bottom">
+<p>Â© 2026 Gerakan Wakaf Sumur. Semua hak dilindungi.</p>
+<div class="foot-links">
+<a aria-current="page" href="kebijakan-privasi.html">Kebijakan Privasi</a>
+<a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+</div>
+</div>
+</div>
+</footer>
+<script>(() => {
+  const layout = document.querySelector('.doc-layout');
+  const links = [...document.querySelectorAll('.doc-toc a[href^="#"]')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const details = document.querySelector('.doc-toc details');
+  const mobile = matchMedia('(max-width: 960px)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const syncDetails = () => { details.open = !mobile.matches; };
+  syncDetails(); mobile.addEventListener('change', syncDetails);
+  let scheduled = false;
+  const refresh = () => {
+    scheduled = false;
+    let current = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 145) current = i; });
+    links.forEach((a, i) => { if(i === current) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
+  };
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(refresh); } };
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  links.forEach(a => a.addEventListener('click', () => { if(mobile.matches) details.open = false; }));
+  refresh();
+  let frame = 0, x = 0, y = 0;
+  layout.addEventListener('pointermove', e => {
+    if (!fine.matches || e.pointerType !== 'mouse') return;
+    x=e.clientX; y=e.clientY;
+    if (!frame) frame=requestAnimationFrame(() => {const r=layout.getBoundingClientRect();layout.style.setProperty('--shade-x',`${x-r.left}px`);layout.style.setProperty('--shade-y',`${y-r.top}px`);frame=0;});
+  },{passive:true});
+})();
+</script><script id="gws-shared-ui">(() => {
+  const nav = document.querySelector('.gws-nav');
+  if (!nav || nav.dataset.ready) return;
+  nav.dataset.ready = 'true';
+  const toggle = nav.querySelector('.gws-menu-toggle');
+  const buttons = [...nav.querySelectorAll('[data-gws-submenu]')];
+  const mobile = matchMedia('(max-width:1080px)');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const setSub = (button, open) => {
+    button.setAttribute('aria-expanded', String(open));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  };
+  const closeSubs = () => buttons.forEach(b => setSub(b, false));
+  const setMenu = open => {
+    nav.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    if (!open) closeSubs();
+  };
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true'; closeSubs(); setSub(b, open);
+  }));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
+  nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = buttons.find(b => b.getAttribute('aria-expanded') === 'true');
+    if (open) { setSub(open, false); open.focus(); }
+    else if (nav.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
+  });
+  mobile.addEventListener('change', () => setMenu(false));
+  let frame = 0;
+  const sync = () => { frame = 0; nav.classList.toggle('is-scrolled', scrollY > 48); };
+  sync(); addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(sync); }, { passive:true });
+  if (!('IntersectionObserver' in window) || motion.matches) return;
+  // Reveal content units, not slider tracks, sticky navigation, or decorative overlays.
+  const candidates = [...document.querySelectorAll([
+    'section:not(.hero):not(.hero-tentang) > .wrap > .sec-head',
+    '.masalah-wrap > *', '.programs-grid > *', '.dampak-card > *', '.about-grid > *',
+    '.mengapa-grid > *', '.gallery-slider', '.testi-grid > *', '#rekening > .wrap > :not(.sec-head)',
+    '.hero-stats > *', '.vimisi-grid > *', '.documentation-grid > *', '.alasan-grid > *',
+    '.legal-full-grid > *', '.lokasi-grid > *', '.cta-sec > .wrap > *',
+    '.commitment-inner > *', '.doc-section > *', 'footer .footer-grid > *',
+    'footer .footer-inner > *', 'footer .footer-bottom'
+  ].join(','))];
+  const unique = [...new Set(candidates)].filter(el => !candidates.some(parent => parent !== el && parent.contains(el)));
+  const pending = new Set();
+  const reveal = el => { el.classList.add('gws-visible'); observer.unobserve(el); pending.delete(el); };
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) reveal(entry.target);
+  }), {threshold:0.01, rootMargin:'0px 0px -16px 0px'});
+  unique.forEach(el => {
+    // Above-the-fold content stays visible to protect LCP and initial accessibility.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < innerHeight - 16 || rect.height === 0) return;
+    el.classList.add('gws-reveal','gws-pending');
+    const siblings = [...el.parentElement.children];
+    el.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(el) * 65, 195)}ms`);
+    pending.add(el); observer.observe(el);
+  });
+  document.querySelectorAll('.hero-copy > :not(h1), .hero-symbol').forEach((el,i) => {
+    el.style.setProperty('--reveal-delay', `${Math.min(i * 65, 195)}ms`); el.classList.add('gws-enter');
+  });
+  const expose = target => { if (!target) return; [...pending].forEach(el => { if (el.contains(target) || target.contains(el)) reveal(el); }); };
+  const exposeHash = () => { try { expose(document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch (_) {} };
+  exposeHash(); addEventListener('hashchange', exposeHash);
+  document.addEventListener('focusin', e => expose(e.target));
+  motion.addEventListener('change', e => { if(e.matches) [...pending].forEach(reveal); });
+})();
+</script><style id="gws-button-icon-system">
+/* GWS: shared button hierarchy, icon surfaces and seamless navigation. */
+:root {
+  --gws-navy: #123C55;
+  --gws-navy-hover: #1D5274;
+  --gws-tosca: #008577;
+  --gws-tosca-hover: #006E63;
+  --gws-soft: #EAF1F5;
+  --gws-border: #D4E1E8;
+  --gws-icon-dark: rgba(255,255,255,.10);
+}
+/* Keep the navigation glass only after scrolling / while menu is open. */
+.gws-nav:not(.is-scrolled):not(.menu-open) {
+  background: transparent; border-color: transparent; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.gws-brand img, footer .f-logo-img {
+  background: transparent; border: 0; box-shadow: none;
+  border-radius: 50%; clip-path: circle(49% at 50% 50%);
+}
+/* Single full-width top shade above the photo fade; text stays above both. */
+.hero::before, .hero-tentang::before {
+  content: ''; display: block; position: absolute; inset: 0 0 auto;
+  height: 134px; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg,rgba(18,60,85,.78),rgba(18,60,85,.45) 48%,transparent 100%);
+}
+.hero-slides-bg { z-index: 0; }
+.hero-overlay { z-index: 1; }
+.hero .wrap, .hero-tentang .wrap { position: relative; z-index: 3; }
+.hero-dots { z-index: 4; }
+.hero-tentang .about-hero-photo { z-index: 0; }
+.about-hero-photo::after {
+  background: linear-gradient(90deg,#123C55 0%,rgba(18,60,85,.95) 15%,rgba(18,60,85,.65) 32%,transparent 64%);
+}
+@media(max-width:700px) {
+  .hero::before,.hero-tentang::before { height: 108px; }
+  .about-hero-photo::after { background: linear-gradient(180deg,transparent 45%,#123C55 100%); }
+}
+/* Primary action: tosca, solid and high contrast. */
+.gws-menu>li>a.gws-donate,
+.hero .cta-glass, .hero-tentang .hero-cta {
+  color: #fff; background: var(--gws-tosca); border: 1px solid var(--gws-tosca);
+  box-shadow: 0 4px 12px rgba(0,0,0,.10);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+/* Supporting actions: solid navy. */
+#program .cta-glass, #donasi .btn-white, .cta-btns .btn-white {
+  color: #fff; background: var(--gws-navy); border: 1px solid var(--gws-navy);
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+#donasi .btn-white,.cta-btns .btn-white { border-color: rgba(255,255,255,.48); }
+/* Secondary actions: outline on white, restrained glass on dark. */
+.cta-minimal, .wa-btn {
+  color: var(--gws-navy); background: #fff; border: 1px solid var(--gws-navy);
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.hero .cta-minimal, .cta-btns .btn-outline {
+  color: #fff; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.60);
+  box-shadow: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+/* Same sizing and stroke treatment for utility icon buttons. */
+.gallery-prev,.gallery-next,.sl-btn,.rek-copy {
+  color: var(--gws-navy); background: var(--gws-soft); border: 1px solid var(--gws-border);
+  box-shadow: none;
+}
+.gallery-prev,.gallery-next,.sl-btn { border-radius: 10px; min-width: 44px; min-height: 44px; }
+.rek-copy { min-height: 44px; border-radius: 8px; }
+.rek-copy svg { stroke: currentColor; }
+.gws-nav .gws-menu-toggle { color: inherit; background: transparent; border-color: currentColor; }
+/* No isolated colors around decorative icons. Light and dark surfaces are deliberate. */
+.masalah-list .m-icon,.vimisi-box h3 .vi-icon,.k-icon,.commit-icon {
+  background: var(--gws-soft); color: var(--gws-navy);
+  border: 1px solid var(--gws-border); border-radius: 10px;
+}
+#program .prog-icon,.masalah-icon,.vimisi-box:first-child h3 .vi-icon,
+footer .c-icon,footer .soc-btn {
+  color: #fff; background: var(--gws-icon-dark); border: 1px solid rgba(255,255,255,.20);
+  border-radius: 10px; box-shadow: none;
+}
+#program .prog-icon svg [stroke] { stroke: currentColor; }
+.gws-submenu a svg,.dok-cat-badge svg { color: var(--gws-tosca); }
+.hero-symbol { color: #D9E7EF; }
+.hero-symbol::before,.hero-symbol::after { border-color: rgba(255,255,255,.18); }
+.hero-symbol::after { background: var(--gws-icon-dark); }
+/* WhatsApp stays recognisable through its icon, not a competing bright green. */
+.wa-float { background: var(--gws-tosca); color: #fff; }
+/* Prevent cursor shade from painting over utility glyphs or altering CTA color contrast. */
+.cta-glass.pointer-shade,.cta-minimal.pointer-shade,.btn-white.pointer-shade { --shade-color: rgba(255,255,255,.08); }
+.hero .cta-minimal.pointer-shade { --shade-color: rgba(255,255,255,.10); }
+@media(hover:hover) and (pointer:fine) {
+  .gws-menu>li>a.gws-donate:hover,.hero .cta-glass:hover,.hero-tentang .hero-cta:hover {
+    background: var(--gws-tosca-hover); color: #fff; border-color: var(--gws-tosca-hover);
+  }
+  #program .cta-glass:hover,#donasi .btn-white:hover,.cta-btns .btn-white:hover {
+    background: var(--gws-navy-hover); color: #fff; border-color: var(--gws-navy-hover);
+  }
+  .cta-minimal:hover,.wa-btn:hover,.gallery-prev:hover,.gallery-next:hover,.sl-btn:hover,.rek-copy:hover {
+    background: #DCE9F0; color: var(--gws-navy); border-color: var(--gws-navy);
+  }
+  .hero .cta-minimal:hover,.cta-btns .btn-outline:hover,footer .soc-btn:hover {
+    background: rgba(255,255,255,.19); color:#fff; border-color:rgba(255,255,255,.72);
+  }
+  .wa-float:hover { background: var(--gws-tosca-hover); }
+}
+.gws-donate:focus-visible,.cta-glass:focus-visible,.cta-minimal:focus-visible,
+.hero-cta:focus-visible,.btn-white:focus-visible,.btn-outline:focus-visible,
+.wa-btn:focus-visible,.wa-float:focus-visible,.sl-btn:focus-visible,.rek-copy:focus-visible {
+  outline: 2px solid var(--gws-tosca); outline-offset: 3px;
+}
+.hero a:focus-visible,.hero-tentang a:focus-visible,.cta-sec a:focus-visible,
+.gws-nav:not(.is-scrolled):not(.menu-open) a:focus-visible { outline-color:#fff; }
+@media(prefers-reduced-motion:reduce) {
+  .cta-glass,.cta-minimal,.hero-cta,.btn-white,.btn-outline,.gws-donate,.wa-btn,.wa-float,.rek-copy,.sl-btn { transition:none!important; }
+}
+
+</style>
+</body>
+</html>

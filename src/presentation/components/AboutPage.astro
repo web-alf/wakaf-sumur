@@ -1,5 +1,9 @@
 ---
 import type { AboutContent } from '../../domain/entities/About';
+import { aboutGalleries } from './aboutPhotos';
+import LocationSection from './LocationSection.astro';
+import LegalitySection from './LegalitySection.astro';
+import AboutReasonsSection from './AboutReasonsSection.astro';
 
 interface Props {
   about: AboutContent;
@@ -7,237 +11,297 @@ interface Props {
 
 const { about } = Astro.props;
 const formatNumber = (n: number) => new Intl.NumberFormat('id-ID').format(n);
+const heroPhoto = {
+  src: '/images/ref/about-27.jpg',
+  alt: 'Dokumentasi Gerakan Wakaf Sumur',
+  width: 900,
+  height: 508,
+};
+const storyPhoto = aboutGalleries[0].photos[1];
 ---
 
-<!-- HERO -->
-<section class="ab-hero">
-  <div class="ab-dots" aria-hidden="true"></div>
-  <div class="wrap ab-hero-in">
-    <h1 class="ab-h1">{about.heroTitle}<br /><em>{about.heroTitleAccent}</em></h1>
-    <p class="ab-lead">{about.heroLead}</p>
-    <div class="ab-btns">
-      <a class="btn-gold" href="/#donasi">Wakaf Sumur Sekarang</a>
-      <a class="btn-glass" href="#dampak">Lihat Dampak</a>
+<div class="ab-page" data-about-page>
+  <section class="ab-hero" id="tentang" aria-labelledby="ab-title">
+    <div class="ab-hero-photo">
+      <img src={heroPhoto.src} alt={heroPhoto.alt} width={heroPhoto.width} height={heroPhoto.height} loading="eager" fetchpriority="high" decoding="async" />
     </div>
-  </div>
-</section>
+    <div class="ab-hero-fade" aria-hidden="true"></div>
+    <div class="ab-wrap ab-hero-in">
+      <div class="ab-hero-copy">
+        <span class="ab-kicker">Tentang Kami</span>
+        <h1 id="ab-title">{about.heroTitle}<em>{about.heroTitleAccent}</em></h1>
+        <p class="ab-lead">{about.heroLead}</p>
+        <div class="ab-btns">
+          <a class="ab-btn ab-btn-primary" href="/#donasi">Wakaf Sumur Sekarang <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="ab-btn ab-btn-glass" href="#dampak">Lihat Dampak</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- SIAPA KAMI -->
-<section class="ab-sec">
-  <div class="wrap ab-story">
-    <div class="ab-visual" aria-hidden="true">
-      <div class="ab-rings"><span></span><span></span><span></span>
-        <svg class="ab-drop" width="44" height="44" viewBox="0 0 24 24"><path d="M12 2C8 7 4 10 4 14a8 8 0 0016 0c0-4-4-7-8-12z" fill="#fff"/></svg>
+  <section class="ab-sec" id="siapa-kami" aria-labelledby="ab-story-title">
+    <div class="ab-wrap ab-story">
+      <figure class="ab-story-photo" data-ab-reveal>
+        <img src={storyPhoto.src} alt={storyPhoto.alt} width={storyPhoto.width} height={storyPhoto.height} loading="lazy" decoding="async" />
+        <figcaption>{storyPhoto.caption}</figcaption>
+      </figure>
+      <div class="ab-story-txt" data-ab-reveal>
+        <span class="ab-kicker">Siapa Kami</span>
+        <h2 id="ab-story-title">{about.storyTitle}</h2>
+        {about.storyParagraphs.map((text) => <p set:html={text} />)}
       </div>
     </div>
-    <div class="ab-story-txt">
-      <h2 class="sec-h2">{about.storyTitle}</h2>
-      {about.storyParagraphs.map((text) => <p set:html={text} />)}
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- VISI & MISI -->
-<section class="ab-vm">
-  <div class="wrap">
-    <h2 class="ab-h2-light">Visi &amp; Misi Kami</h2>
-    <div class="ab-vm-grid">
-      <div class="ab-vm-card">
-        <h3>Visi</h3>
-        <p>{about.vision}</p>
+  <section class="ab-sec ab-soft" id="visi-misi" aria-labelledby="ab-vm-title">
+    <div class="ab-wrap">
+      <header class="ab-head" data-ab-reveal>
+        <span class="ab-kicker">Visi &amp; Misi</span>
+        <h2 id="ab-vm-title">Komitmen kami dalam mengelola amanah</h2>
+      </header>
+      <div class="ab-vm-grid">
+        <article class="ab-card ab-vision" data-ab-reveal>
+          <div class="ab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <h3>Visi</h3>
+          <p>{about.vision}</p>
+        </article>
+        <article class="ab-card ab-mission" data-ab-reveal>
+          <div class="ab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg></div>
+          <h3>Misi</h3>
+          <ul class="ab-list">{about.missions.map((mission) => <li>{mission}</li>)}</ul>
+        </article>
       </div>
-      <div class="ab-vm-card">
-        <h3>Misi</h3>
-        <ul class="ab-list">
-          {about.missions.map((mission) => <li>{mission}</li>)}
-        </ul>
-      </div>
-      <div class="ab-vm-card ab-vm-wide">
+      <div class="ab-values-wrap" data-ab-reveal>
         <h3>Nilai Inti</h3>
         <dl class="ab-values">
-          {
-            about.values.map((value) => (
-              <div>
-                <dt>{value.name}</dt>
-                <dd>{value.description}</dd>
-              </div>
-            ))
-          }
+          {about.values.map((value) => (
+            <div class="ab-value"><dt>{value.name}</dt><dd>{value.description}</dd></div>
+          ))}
         </dl>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- DAMPAK -->
-<section class="ab-sec ab-impact" id="dampak">
-  <div class="wrap ab-head">
-    <h2 class="sec-h2">{about.impactTitle}</h2>
-    <p>{about.impactLead}</p>
-  </div>
-  <div class="wrap">
-    <div class="ab-impact-grid">
-      {
-        about.impactPrograms.map((program) => (
-          <div class="ab-impact-card">
+  <section class="ab-sec" id="dampak" aria-labelledby="ab-impact-title">
+    <div class="ab-wrap">
+      <header class="ab-head" data-ab-reveal>
+        <span class="ab-kicker">Dampak Program</span>
+        <h2 id="ab-impact-title">{about.impactTitle}</h2>
+        <p>{about.impactLead}</p>
+      </header>
+      <div class="ab-impact-grid">
+        {about.impactPrograms.map((program, i) => (
+          <article class="ab-card ab-impact-card" data-ab-reveal style={`--ab-delay:${Math.min(i, 3) * 65}ms`}>
+            <div class="ab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 5 7 8.8 7 12a7 7 0 0 1-14 0c0-3.2 3.5-7 7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg></div>
             <h3>{program.name}</h3>
-            <div class="ab-impact-num">{formatNumber(program.beneficiaries)}</div>
-            <div class="ab-impact-lbl">penerima manfaat</div>
-            <ul>
-              {program.details.map((detail) => <li>{detail}</li>)}
-            </ul>
-          </div>
-        ))
-      }
+            <strong class="ab-impact-num">{formatNumber(program.beneficiaries)}</strong>
+            <span class="ab-impact-lbl">penerima manfaat</span>
+            <ul class="ab-list ab-impact-details">{program.details.map((detail) => <li>{detail}</li>)}</ul>
+          </article>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CARA KERJA -->
-<section class="ab-sec ab-soft">
-  <div class="wrap">
-    <div class="ab-head">
-      <h2 class="sec-h2">{about.processTitle}</h2>
-      <p>{about.processLead}</p>
+  <section class="ab-sec ab-soft" id="dokumentasi" aria-labelledby="ab-gallery-title">
+    <div class="ab-wrap">
+      <header class="ab-head" data-ab-reveal>
+        <span class="ab-kicker">Dokumentasi</span>
+        <h2 id="ab-gallery-title">Dokumentasi implementasi program</h2>
+        <p>Setiap program kami didokumentasikan untuk memastikan amanah dan transparansi kepada seluruh wakif.</p>
+      </header>
+      <div class="ab-gallery-grid">
+        {aboutGalleries.map((gallery, i) => (
+          <article class="ab-card ab-gallery" data-ab-reveal>
+            <div class="ab-gallery-header">
+              <h3 id={`ab-gallery-${i}`}>{gallery.title}</h3>
+              <span>{gallery.photos.length} foto</span>
+            </div>
+            <div class="ab-gallery-track" tabindex="0" role="region" aria-labelledby={`ab-gallery-${i}`}>
+              {gallery.photos.map((photo) => (
+                <figure class="ab-gallery-slide">
+                  <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p class="ab-gallery-hint">Geser foto untuk melihat dokumentasi lainnya.</p>
+          </article>
+        ))}
+      </div>
     </div>
-    <ol class="ab-steps">
-      {
-        about.steps.map((step, i) => (
-          <li class="ab-step">
+  </section>
+  <AboutReasonsSection />  
+  <LegalitySection />
+
+
+  <section class="ab-sec" id="cara-kerja" aria-labelledby="ab-process-title">
+    <div class="ab-wrap">
+      <header class="ab-head" data-ab-reveal>
+        <span class="ab-kicker">Cara Kerja</span>
+        <h2 id="ab-process-title">{about.processTitle}</h2>
+        <p>{about.processLead}</p>
+      </header>
+      <ol class="ab-steps">
+        {about.steps.map((step, i) => (
+          <li class="ab-card ab-step" data-ab-reveal style={`--ab-delay:${Math.min(i, 3) * 65}ms`}>
             <span class="ab-step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
           </li>
-        ))
-      }
-    </ol>
-  </div>
-</section>
-
-<!-- PENUTUP -->
-<section class="ab-close">
-  <div class="ab-dots" aria-hidden="true"></div>
-  <div class="wrap ab-close-in">
-    <h2 class="ab-h2-light">{about.closingTitle}</h2>
-    <p>{about.closingLead}</p>
-    <div class="ab-btns ab-btns-center">
-      <a class="btn-gold" href="/#donasi">Wakaf Sumur Sekarang</a>
-      <a class="btn-glass" href="/#program">Lihat Program</a>
+        ))}
+      </ol>
     </div>
-  </div>
-</section>
+  </section>
+
+  <LocationSection />
+
+  <section class="ab-close" aria-labelledby="ab-close-title">
+    <div class="ab-wrap ab-close-in" data-ab-reveal>
+      <span class="ab-kicker">Mari Berbagi Kebaikan</span>
+      <h2 id="ab-close-title">{about.closingTitle}</h2>
+      <p>{about.closingLead}</p>
+      <div class="ab-btns">
+        <a class="ab-btn ab-btn-navy" href="/#donasi">Wakaf Sumur Sekarang <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="ab-btn ab-btn-glass" href="/#program">Lihat Program</a>
+      </div>
+    </div>
+  </section>
+</div>
 
 <style>
-/* ── Blok biru (hero, visi-misi, penutup) memakai gradien section yang sama dengan beranda ── */
-.ab-hero, .ab-vm, .ab-close {
-  background: var(--grad-section); color: #fff;
-  margin: 0 10px; border-radius: 20px; position: relative; overflow: hidden;
-}
-.ab-hero { margin-top: 10px; }
-.ab-close { margin-bottom: 52px; text-align: center; }
-.ab-dots {
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(circle, rgba(255,255,255,.1) 1.5px, transparent 1.5px);
-  background-size: 32px 32px;
-}
-.ab-hero-in, .ab-close-in { position: relative; z-index: 1; }
-.ab-hero-in { padding-top: 84px; padding-bottom: 84px; }
-.ab-vm { padding: 80px 0; }
-.ab-close-in { padding-top: 80px; padding-bottom: 80px; }
-
-.ab-h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.1;
-  margin: 0 0 20px; max-width: 760px; text-wrap: balance;
-}
-.ab-h1 em { font-style: normal; color: var(--gold); }
-.ab-lead { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.88); max-width: 600px; margin: 0 0 34px; }
-.ab-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-.ab-btns-center { justify-content: center; }
-
-.ab-h2-light {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; line-height: 1.18;
-  color: #fff; margin: 0; text-wrap: balance;
-}
-.ab-close-in p { font-size: 16px; color: rgba(255,255,255,.88); max-width: 520px; margin: 14px auto 32px; line-height: 1.7; }
-
-/* ── Seksi terang ── */
-.ab-sec { padding: 84px 0; }
-.ab-soft { background: var(--bg-soft); }
-.ab-head { text-align: center; max-width: 640px; margin: 0 auto; }
-.ab-head p { color: var(--fg-muted); font-size: 16px; margin: 12px 0 0; }
-
-.ab-story { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.ab-story-txt p { color: var(--fg-muted); font-size: 16px; line-height: 1.75; margin: 16px 0 0; max-width: 62ch; }
-.ab-story-txt :global(strong) { color: var(--fg); font-weight: 600; }
-.ab-visual {
-  background: var(--tag-bg); border: 1px solid var(--border); border-radius: 20px;
-  aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden;
-}
-.ab-rings { position: relative; width: 96px; height: 96px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; }
-.ab-rings span {
-  position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--blue);
-  animation: abRipple 3.2s cubic-bezier(.16, 1, .3, 1) infinite; opacity: 0;
-}
-.ab-rings span:nth-child(2) { animation-delay: 1.05s; }
-.ab-rings span:nth-child(3) { animation-delay: 2.1s; }
-.ab-drop { position: relative; }
-@keyframes abRipple { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(2.6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .ab-rings span { animation: none; opacity: .18; }
-  .ab-rings span:nth-child(1) { transform: scale(1.5); }
-  .ab-rings span:nth-child(2) { transform: scale(2); }
-  .ab-rings span:nth-child(3) { transform: scale(2.5); }
-}
-
-/* ── Visi misi ── */
-.ab-vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
-.ab-vm-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 28px; }
-.ab-vm-wide { grid-column: 1 / -1; }
-.ab-vm-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin: 0 0 12px; }
-.ab-vm-card p { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.9); margin: 0; }
-.ab-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.9); }
-.ab-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 24px; margin: 0; }
-.ab-values dt { font-weight: 700; font-size: 16px; color: #fff; margin-bottom: 4px; }
-.ab-values dd { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.86); }
-
-/* ── Cara kerja ── */
-.ab-steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.ab-step { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px; }
-.ab-step-num { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; color: var(--blue); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
-.ab-step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--fg); margin: 0 0 8px; }
-.ab-step p { font-size: 15px; line-height: 1.6; color: var(--fg-muted); margin: 0; }
-
-/* ── Dampak per program ── */
-.ab-impact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
-.ab-impact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px; }
-.ab-impact-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--fg); margin: 0 0 16px; }
-.ab-impact-num { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 800; line-height: 1; color: var(--blue); font-variant-numeric: tabular-nums; }
-.ab-impact-lbl { font-size: 14px; font-weight: 600; color: var(--fg-mid); margin-top: 6px; }
-.ab-impact-card ul { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--border); display: grid; gap: 6px; font-size: 15px; color: var(--fg-muted); }
-
-@media (max-width: 900px) {
-  .ab-steps, .ab-impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 700px) {
-  .ab-hero, .ab-vm, .ab-close { margin-inline: 8px; border-radius: 16px; }
-  .ab-hero { margin-top: 8px; }
-  .ab-close { margin-bottom: 36px; }
-  .ab-hero-in { padding-top: 48px; padding-bottom: 52px; }
-  .ab-vm { padding: 52px 0; }
-  .ab-close-in { padding-top: 52px; padding-bottom: 52px; }
-  .ab-sec { padding: 52px 0; }
-  .ab-lead { font-size: 16px; margin-bottom: 28px; }
-  .ab-btns { flex-direction: column; }
-  .ab-btns > a { justify-content: center; min-height: 48px; }
-  .ab-story { grid-template-columns: 1fr; gap: 28px; }
-  .ab-visual { aspect-ratio: 16 / 9; }
-  .ab-vm-grid { grid-template-columns: 1fr; margin-top: 28px; }
-  .ab-vm-card { padding: 22px 20px; }
-  .ab-steps, .ab-impact-grid { margin-top: 28px; }
-}
-@media (max-width: 480px) {
-  .ab-steps, .ab-impact-grid { grid-template-columns: 1fr; }
-}
+  .ab-page {
+    --ab-navy: #123C55;
+    --ab-tosca: #008577;
+    --ab-tosca-hover: #006E63;
+    --ab-muted: #405963;
+    --ab-border: #D4E1E8;
+    --ab-soft: #F5F8FA;
+    --ab-icon-bg: #EAF1F5;
+    --ab-accent: #A7E9DD;
+    color: var(--ab-navy);
+    font-family: var(--ff-body, Inter, sans-serif);
+    background: #fff;
+  }
+  .ab-page *, .ab-page *::before, .ab-page *::after { box-sizing: border-box; }
+  .ab-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
+  .ab-page section[id] { scroll-margin-top: 100px; }
+  .ab-page h1, .ab-page h2, .ab-page h3, .ab-impact-num, .ab-step-num { font-family: var(--ff-head, 'Plus Jakarta Sans', sans-serif); }
+  .ab-page h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.25; letter-spacing: -.035em; margin: 0; font-weight: 800; text-wrap: balance; }
+  .ab-page h3 { font-size: 1.1rem; line-height: 1.45; margin: 0 0 12px; font-weight: 700; overflow-wrap: anywhere; }
+  .ab-page p { font-size: 15px; line-height: 1.8; margin: 0; overflow-wrap: anywhere; }
+  .ab-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: var(--ab-tosca); }
+  .ab-kicker::before { content: ''; width: 22px; height: 1px; background: currentColor; opacity: .65; flex-shrink: 0; }
+  .ab-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+  .ab-head p { margin-top: 14px; color: var(--ab-muted); }
+  .ab-sec { padding-block: clamp(56px, 7vw, 96px); }
+  .ab-soft { background: var(--ab-soft); }
+  /* Hero: photo on the right, no legacy gradient over the logo. */
+  .ab-hero { --ab-photo-start: 42%; position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(560px, 76vh, 700px); padding: 140px 0 90px; color: #fff; background: var(--ab-navy); }
+  .ab-hero-photo, .ab-hero-fade { position: absolute; inset: 0 0 0 var(--ab-photo-start); pointer-events: none; }
+  .ab-hero-photo { z-index: 0; }
+  .ab-hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .ab-hero-fade { z-index: 1; background: linear-gradient(90deg, #123C55 0%, rgba(18,60,85,.93) 10%, rgba(18,60,85,.58) 30%, rgba(18,60,85,.12) 55%, transparent 72%); }
+  .ab-hero::before { content: ''; position: absolute; z-index: 2; inset: 0 0 auto var(--ab-photo-start); height: 130px; pointer-events: none; background: linear-gradient(180deg, rgba(18,60,85,.70), transparent); }
+  .ab-hero-in { position: relative; z-index: 3; }
+  .ab-hero-copy { width: 54%; max-width: 600px; min-width: 0; }
+  .ab-hero .ab-kicker, .ab-close .ab-kicker { color: var(--ab-accent); }
+  .ab-hero h1 { margin: 0 0 20px; font-size: clamp(2.2rem, 4.2vw, 3.7rem); font-weight: 800; line-height: 1.15; letter-spacing: -.045em; color: #fff; text-wrap: balance; overflow-wrap: anywhere; }
+  .ab-hero h1 em { display: block; font-style: normal; color: var(--ab-accent); }
+  .ab-hero .ab-lead { color: #E1EDF3; margin: 0 0 28px; max-width: 550px; font-size: clamp(15px, 1.5vw, 17px); }
+  .ab-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; max-width: 100%; padding: 12px 20px; border: 1px solid transparent; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.5; text-decoration: none; transition: background-color .25s, border-color .25s, transform .25s; }
+  .ab-btn-primary { background: var(--ab-tosca); border-color: var(--ab-tosca); }
+  .ab-btn-navy { background: var(--ab-navy); border-color: rgba(255,255,255,.25); }
+  .ab-btn-glass { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.5); }
+  .ab-btn svg, .ab-icon svg { display: block; flex-shrink: 0; background: transparent; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ab-btn svg { width: 18px; height: 18px; }
+  .ab-btn:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  /* Story */
+  .ab-story { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(28px, 5vw, 64px); }
+  .ab-story-photo { margin: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--ab-border); background: var(--ab-soft); }
+  .ab-story-photo img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .ab-story-photo figcaption { padding: 12px 16px; color: var(--ab-muted); font-size: 12px; line-height: 1.5; }
+  .ab-story-txt p { margin-top: 16px; color: var(--ab-muted); }
+  .ab-story-txt :global(strong) { color: var(--ab-navy); font-weight: 700; }
+  /* Cards */
+  .ab-card { min-width: 0; padding: clamp(20px, 2.6vw, 30px); background: white; border: 1px solid var(--ab-border); border-radius: 14px; color: var(--ab-navy); box-shadow: 0 4px 18px rgba(18,60,85,.035); }
+  .ab-card p, .ab-card li, .ab-value dd { color: var(--ab-muted); }
+  .ab-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: var(--ab-icon-bg); color: var(--ab-navy); border: 1px solid var(--ab-border); margin-bottom: 20px; }
+  .ab-icon svg { width: 24px; height: 24px; }
+  .ab-vm-grid { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 20px; }
+  .ab-vision { background: var(--ab-navy); border-color: var(--ab-navy); color: #fff; }
+  .ab-vision p { color: #E1EDF3; }
+  .ab-vision .ab-icon { color: #fff; background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); }
+  .ab-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 14px; line-height: 1.65; }
+  .ab-list li { position: relative; padding-left: 20px; overflow-wrap: anywhere; }
+  .ab-list li::before { content: ''; position: absolute; width: 8px; height: 5px; border-left: 2px solid var(--ab-tosca); border-bottom: 2px solid var(--ab-tosca); transform: rotate(-45deg); left: 1px; top: .55em; }
+  .ab-values-wrap { margin-top: 28px; }
+  .ab-values-wrap > h3 { margin-bottom: 16px; }
+  .ab-values { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 14px; margin: 0; }
+  .ab-value { min-width: 0; background: #fff; border: 1px solid var(--ab-border); border-radius: 12px; padding: 20px; }
+  .ab-value dt { font-weight: 700; color: var(--ab-navy); margin-bottom: 8px; overflow-wrap: anywhere; }
+  .ab-value dd { margin: 0; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+  .ab-impact-grid, .ab-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+  .ab-impact-card { display: flex; flex-direction: column; }
+  .ab-impact-num { font-size: clamp(1.9rem,3.2vw,2.6rem); line-height: 1.1; letter-spacing: -.04em; color: var(--ab-tosca-hover); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ab-impact-lbl { display: block; margin-top: 6px; font-size: 13px; color: var(--ab-muted); }
+  .ab-impact-details { border-top: 1px solid var(--ab-border); padding-top: 16px; margin-top: 18px; }
+  .ab-steps { list-style: none; margin: 0; padding: 0; }
+  .ab-step-num { display: block; font-size: 2.1rem; color: var(--ab-tosca-hover); font-weight: 800; line-height: 1; margin-bottom: 18px; }
+  .ab-step p { font-size: 14px; }
+  /* Native swipe galleries: no carousel library. */
+  .ab-gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+  .ab-gallery { padding: 16px; }
+  .ab-gallery-header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .ab-gallery-header h3 { margin: 0; }
+  .ab-gallery-header span { font-size: 12px; color: var(--ab-muted); flex-shrink: 0; }
+  .ab-gallery-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; gap: 12px; scrollbar-color: #9CB8C8 #EAF1F5; scrollbar-width: thin; padding-bottom: 8px; }
+  .ab-gallery-track:focus-visible { outline: 2px solid var(--ab-tosca); outline-offset: 3px; }
+  .ab-gallery-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; overflow: hidden; border-radius: 10px; background: var(--ab-soft); }
+  .ab-gallery-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+  .ab-gallery-slide figcaption { padding: 12px; color: var(--ab-navy); font-weight: 600; font-size: 13px; line-height: 1.5; }
+  .ab-gallery .ab-gallery-hint { margin-top: 8px; color: var(--ab-muted); font-size: 12px; }
+  /* Closing CTA, the only decorative radial gradient. */
+  .ab-close { color: white; text-align: center; padding-block: clamp(56px,7vw,90px); background: #123C55 radial-gradient(ellipse 75% 115% at 50% 50%,#00796E 0%,#00796E 30%,#126A70 52%,#16536A 76%,#123C55 100%); }
+  .ab-close-in { max-width: 760px; }
+  .ab-close h2 { color: #fff; }
+  .ab-close p { color: #E1F0F1; max-width: 600px; margin: 16px auto 28px; }
+  .ab-close .ab-btns { justify-content: center; }
+  @media (hover:hover) and (pointer:fine) {
+    .ab-btn:hover { transform: translateY(-2px); color: #fff; }
+    .ab-btn-primary:hover { background: var(--ab-tosca-hover); border-color: var(--ab-tosca-hover); }
+    .ab-btn-navy:hover { background: #0D3045; }
+    .ab-btn-glass:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.7); }
+  }
+  @media (max-width: 1024px) {
+    .ab-impact-grid, .ab-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 900px) {
+    .ab-hero { --ab-photo-height: clamp(310px,62vw,450px); display: block; min-height: auto; padding: calc(var(--ab-photo-height) - 16px) 0 52px; }
+    .ab-hero-photo, .ab-hero-fade { inset: 0 0 auto; height: var(--ab-photo-height); }
+    .ab-hero-fade { background: linear-gradient(180deg,transparent 32%,rgba(18,60,85,.12) 55%,rgba(18,60,85,.58) 78%,#123C55 100%); }
+    .ab-hero::before { inset: 0 0 auto; height: 120px; }
+    .ab-hero-copy { width: 100%; max-width: 690px; }
+    .ab-story { grid-template-columns: minmax(0,1fr); max-width: 760px; }
+    .ab-vm-grid { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width: 700px) {
+    .ab-gallery-grid { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width: 480px) {
+    .ab-hero { --ab-photo-height: clamp(260px,80vw,340px); padding-bottom: 40px; }
+    .ab-hero h1 { font-size: clamp(1.9rem,7.5vw,2.5rem); }
+    .ab-wrap { padding-inline: 18px; }
+    .ab-head { margin-bottom: 28px; }
+    .ab-impact-grid, .ab-steps { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    .ab-btns { flex-direction: column; }
+    .ab-btn { width: 100%; }
+    .ab-sec { padding-block: 48px; }
+  }
+  /* Scroll reveal [data-ab-reveal] ditangani global di scripts/ui.ts + global.css. */
+  @media (prefers-reduced-motion: reduce) {
+    .ab-btn { transition: none; }
+    .ab-btn:hover { transform: none; }
+  }
 </style>

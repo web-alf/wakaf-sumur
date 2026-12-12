@@ -1,39 +1,479 @@
+
 ---
 import type { ProgramView } from '../../application/usecases/GetLandingPage';
 import ProgramCard from './ProgramCard.astro';
 
 interface Props {
   programs: readonly ProgramView[];
-  /** Halaman daftar campaign; kosong = blok donasi di halaman ini. */
+  /** Halaman daftar campaign; kosong = blok donasi. */
   campaignsUrl?: string;
 }
 
 const { programs, campaignsUrl } = Astro.props;
-const allProgramsUrl = campaignsUrl?.trim() || '#donasi';
+
+const allProgramsUrl =
+  campaignsUrl?.trim() || '#donasi';
 ---
 
-<section class="prog-sec" id="program">
-  <div class="wrap">
-    <div class="sec-hdr r">
-      <div>
-        <div class="eyebrow"><b>03</b> / Program Wakaf</div>
-        <h2 class="sec-h2">Pilih program <em>wakaf</em> Anda.</h2>
+<section
+  class="programs-section"
+  id="program"
+  aria-labelledby="programs-title"
+>
+  <div class="programs-container">
+
+    <!-- Section header -->
+    <header class="programs-header" data-reveal>
+
+      <div class="programs-heading">
+
+        <span class="programs-eyebrow">
+          Program Wakaf
+        </span>
+
+        <h2 id="programs-title">
+          Pilih Program
+          <span>Wakaf</span> Anda.
+        </h2>
+
+        <p class="programs-description">
+          Salurkan kebaikan melalui program wakaf
+          yang amanah, tepat sasaran, dan berkelanjutan.
+        </p>
+
       </div>
-      <a class="btn-line" href={allProgramsUrl}>Semua Program →</a>
+
+      <a
+        class="programs-view-all"
+        href={allProgramsUrl}
+      >
+        Semua Program
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+
+      </a>
+
+    </header>
+
+    <!-- Dynamic program cards -->
+    <div class="programs-grid">
+
+      {
+        programs.map((program, i) => (
+          <div
+            class="programs-item"
+            data-reveal
+            style={`--reveal-delay: ${Math.min(i % 3, 2) * 65}ms`}
+          >
+            <ProgramCard program={program} />
+          </div>
+        ))
+      }
+
     </div>
-    <div class="prog-grid">
-      {programs.map((program) => <ProgramCard program={program} />)}
-    </div>
+
+    <!-- Empty state -->
+    {
+      programs.length === 0 && (
+        <div class="programs-empty">
+
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4h16v16H4z"/>
+            <path d="M8 9h8M8 13h5"/>
+          </svg>
+
+          <h3>Program Belum Tersedia</h3>
+
+          <p>
+            Silakan kunjungi kembali halaman ini
+            untuk melihat program wakaf yang tersedia.
+          </p>
+
+        </div>
+      )
+    }
+
   </div>
 </section>
 
 <style>
-.prog-sec { padding: 84px 0; }
-.prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-@media (max-width: 700px) { .prog-grid { grid-template-columns: 1fr; } }
-@media (max-width: 700px) {
-  .prog-sec { padding: 52px 0; }
-  .sec-hdr { margin-bottom: 28px; }
-  .btn-line { min-height: 44px; justify-content: center; }
-}
+  /* ========================================
+     DESIGN TOKENS
+  ======================================== */
+
+  .programs-section {
+    --program-navy: #123C55;
+    --program-navy-dark: #0D3045;
+    --program-tosca: #008577;
+    --program-muted: #405963;
+    --program-border: #D4E1E8;
+    --program-surface: #F5F8FA;
+    --program-soft: #EAF1F5;
+
+    position: relative;
+    isolation: isolate;
+
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: clamp(64px, 8vw, 100px) 0;
+
+    background: #FFFFFF;
+    color: var(--program-navy);
+
+    scroll-margin-top: 100px;
+  }
+
+  .programs-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    box-sizing: border-box;
+
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 24px);
+  }
+
+  /* ========================================
+     SECTION HEADER
+  ======================================== */
+
+  .programs-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .programs-heading {
+    flex: 1;
+    min-width: 0;
+    max-width: 720px;
+  }
+
+  .programs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 14px;
+
+    color: var(--program-tosca);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .programs-eyebrow::before {
+    content: "";
+
+    width: 24px;
+    height: 1px;
+
+    background: currentColor;
+    opacity: .65;
+  }
+
+  .programs-heading h2 {
+    margin: 0 0 14px;
+
+    color: var(--program-navy);
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+
+    text-wrap: balance;
+  }
+
+  .programs-heading h2 span {
+    color: var(--program-tosca);
+  }
+
+  .programs-description {
+    max-width: 620px;
+
+    margin: 0;
+
+    color: var(--program-muted);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+
+    text-wrap: pretty;
+  }
+
+  /* ========================================
+     OUTLINE BUTTON
+  ======================================== */
+
+  .programs-view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    width: fit-content;
+    min-height: 48px;
+
+    gap: 14px;
+    padding: 12px 20px;
+
+    background: transparent;
+    color: var(--program-navy);
+
+    border: 1px solid var(--program-navy);
+    border-radius: 10px;
+
+    font-family:
+      'Plus Jakarta Sans',
+      sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+
+    transition:
+      background-color .25s ease,
+      color .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease;
+  }
+
+  .programs-view-all svg {
+    display: block;
+    flex-shrink: 0;
+
+    background: transparent;
+
+    transition: transform .25s ease;
+  }
+
+  .programs-view-all:focus-visible {
+    outline: 3px solid var(--program-tosca);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .programs-view-all:hover {
+      background: var(--program-navy);
+      color: #FFFFFF;
+
+      border-color: var(--program-navy);
+
+      box-shadow:
+        0 6px 18px rgba(18, 60, 85, .12);
+    }
+
+    .programs-view-all:hover svg {
+      transform: translateX(4px);
+    }
+
+  }
+
+  /* ========================================
+     PROGRAM GRID
+  ======================================== */
+
+  .programs-grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(18px, 2.5vw, 28px);
+  }
+
+  .programs-item {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    height: 100%;
+  }
+
+  /* Semua card mengisi tinggi grid yang sama. */
+
+  .programs-item > :global(*) {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ========================================
+     EMPTY STATE
+  ======================================== */
+
+  .programs-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 14px;
+    padding: 52px 24px;
+
+    border: 1px solid var(--program-border);
+    border-radius: 14px;
+
+    background: var(--program-surface);
+
+    text-align: center;
+  }
+
+  .programs-empty svg {
+    color: var(--program-tosca);
+  }
+
+  .programs-empty h3 {
+    margin: 0;
+
+    color: var(--program-navy);
+
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .programs-empty p {
+    max-width: 420px;
+    margin: 0;
+
+    color: var(--program-muted);
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .programs-header {
+      align-items: flex-start;
+      flex-direction: column;
+
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .programs-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .programs-item {
+      width: 100%;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 480px) {
+
+    .programs-section {
+      padding-block: 52px;
+    }
+
+    .programs-container {
+      padding-inline: 18px;
+    }
+
+    .programs-header {
+      margin-bottom: 28px;
+      gap: 18px;
+    }
+
+    .programs-eyebrow {
+      font-size: 10px;
+      margin-bottom: 12px;
+    }
+
+    .programs-heading h2 {
+      font-size: 1.85rem;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .programs-description {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .programs-view-all {
+      width: fit-content;
+      min-height: 44px;
+      padding: 10px 16px;
+    }
+
+    .programs-grid {
+      gap: 16px;
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .programs-view-all,
+    .programs-view-all svg {
+      transition: none;
+    }
+
+    .programs-view-all:hover svg {
+      transform: none;
+    }
+
+  }
 </style>

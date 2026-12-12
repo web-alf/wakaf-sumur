@@ -15,6 +15,8 @@ import SiteFooter from '../presentation/components/SiteFooter.astro';
 import FaqModal from '../presentation/components/FaqModal.astro';
 import LegalModal from '../presentation/components/LegalModal.astro';
 import WhatsAppFloat from '../presentation/components/WhatsAppFloat.astro';
+import BankAccountsSection from '../presentation/components/BankAccountsSection.astro';
+import FieldDocumentationSection  from '../presentation/components/FieldDocumentationSection.astro';
 
 const page = await getLandingPage.execute();
 const policies = await getPolicies.execute();
@@ -26,14 +28,15 @@ const policies = await getPolicies.execute();
 >
   <Navbar site={page.site} />
   <Hero campaignsUrl={page.site.campaignsUrl} />
-  <StatsGrid stats={page.stats} />
-  <MarqueeBand items={page.site.highlights} />
   <AboutSection />
   <WhySection reasons={page.reasons} />
   <ProgramsSection programs={page.programs} campaignsUrl={page.site.campaignsUrl} />
   <TestimonialsSection testimonials={page.testimonials} />
-  <DonationCta site={page.site} bankAccounts={page.bankAccounts} />
+  <FieldDocumentationSection />
+  <BankAccountsSection bankAccounts={page.bankAccounts} />
+  <DonationCta site={page.site} />
   <SiteFooter site={page.site} />
+
 
   <FaqModal items={policies.faq} />
   {policies.documents.map((document) => <LegalModal document={document} />)}

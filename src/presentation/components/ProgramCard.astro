@@ -8,87 +8,572 @@ interface Props {
 }
 
 const { program } = Astro.props;
+
 const visual = categoryVisual[program.category];
 const imageUrl = program.imageUrl?.trim();
 const imageAlt = program.imageAlt?.trim() || program.title;
+
+const progress = program.progressPercent;
+
+const progressWidth =
+  progress !== null
+    ? Math.min(100, Math.max(0, progress))
+    : 0;
 ---
 
-<div class="prog-card r">
-  <div class:list={['prog-vis', visual.tone, { 'has-img': imageUrl }]}>
+<article class="prog-card r">
+
+  <!-- Program Image -->
+  <div
+    class:list={[
+      'prog-vis',
+      visual.tone,
+      { 'has-img': imageUrl }
+    ]}
+  >
     {
       imageUrl ? (
-        <img class="prog-img" src={imageUrl} alt={imageAlt} loading="lazy" decoding="async" />
+        <img
+          class="prog-img"
+          src={imageUrl}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
       ) : (
-        <span role="img" aria-label={visual.label}>{visual.emoji}</span>
+        <span
+          class="prog-placeholder"
+          role="img"
+          aria-label={visual.label}
+        >
+          {visual.emoji}
+        </span>
       )
     }
-    <span class="prog-badge">{statusLabel[program.status]}</span>
+
+    <span class="prog-badge">
+      {statusLabel[program.status]}
+    </span>
   </div>
+
+  <!-- Program Content -->
   <div class="prog-body">
-    <div class="prog-title">{program.title}</div>
-    <div class="prog-desc">{program.description}</div>
-    {
-      program.progressPercent !== null && (
-        <div class="prog-bar-wrap"><div class="prog-fill" style={`width:${program.progressPercent}%`} /></div>
-      )
-    }
-    <div class="prog-meta">
-      <span>{formatRupiahShort(program.collectedAmount)} terkumpul</span>
+
+    <h3 class="prog-title">
+      {program.title}
+    </h3>
+
+    <p class="prog-desc">
+      {program.description}
+    </p>
+
+    <!-- Funding Information -->
+    <div class="prog-funding">
+
       {
-        program.progressPercent !== null ? (
-          <span class="prog-pct">{program.progressPercent}%</span>
-        ) : (
-          <span class="prog-pct">Target <span aria-hidden="true">∞</span><span class="sr-only">tanpa batas</span></span>
+        progress !== null && (
+          <div
+            class="prog-bar-wrap"
+            role="progressbar"
+            aria-label="Progres dana terkumpul"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progressWidth}
+            aria-valuetext={`${progress}%`}
+          >
+            <div
+              class="prog-fill"
+              style={`width:${progressWidth}%`}
+            />
+          </div>
         )
       }
+
+      <div class="prog-meta">
+        <span class="prog-collected">
+          <strong>
+            {formatRupiahShort(program.collectedAmount)}
+          </strong>
+          <span>terkumpul</span>
+        </span>
+
+        {
+          progress !== null ? (
+            <span class="prog-pct">
+              {progress}%
+            </span>
+          ) : (
+            <span class="prog-pct">
+              Target
+              <span aria-hidden="true">∞</span>
+              <span class="sr-only">tanpa batas</span>
+            </span>
+          )
+        }
+      </div>
+
     </div>
-    <a class="prog-cta" href={program.ctaUrl}>Ikut Berwakaf</a>
+
+    <!-- Donation Button -->
+    <a class="prog-cta" href={program.ctaUrl}>
+      <span>Ikut Berwakaf</span>
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14"/>
+        <path d="m13 6 6 6-6 6"/>
+      </svg>
+    </a>
+
   </div>
-</div>
+</article>
 
 <style>
-.prog-card {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
-  transition: transform .2s, box-shadow .2s;
-}
-.prog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.1); }
-.prog-vis {
-  height: 162px; min-width: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 54px; position: relative;
-}
-.pv1 { background: linear-gradient(135deg,#0D47A1,#42A5F5); }
-.pv2 { background: linear-gradient(135deg,#1565C0,#1E88E5); }
-.pv3 { background: linear-gradient(135deg,#0A2E6E,#1565C0); }
-.prog-badge {
-  position: absolute; top: 12px; left: 12px;
-  font-size: 11px; font-weight: 700; letter-spacing: .07em;
-  text-transform: uppercase; background: rgba(255,255,255,.18);
-  color: #fff; padding: 4px 10px; border-radius: 100px;
-}
-.prog-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Di atas foto, badge butuh latar pekat agar tetap terbaca */
-.has-img .prog-badge { background: rgba(10,35,64,.78); z-index: 1; }
-.prog-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
-.prog-title {
-  font-family: 'Space Grotesk', sans-serif; font-size: .97rem;
-  font-weight: 700; color: var(--fg); margin: 0 0 8px; line-height: 1.3;
-}
-.prog-desc { font-size: 13.5px; color: var(--fg-muted); margin: 0 0 18px; line-height: 1.6; flex: 1; }
-.prog-bar-wrap { height: 6px; background: var(--tag-bg); border-radius: 100px; overflow: hidden; margin-bottom: 7px; }
-.prog-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--blue), var(--teal)); }
-.prog-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg-muted); font-weight: 500; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
-.prog-pct { font-weight: 700; color: var(--blue); }
-.prog-cta {
-  display: block; text-align: center; background: var(--blue); color: #fff;
-  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px;
-  padding: 12px; border-radius: var(--radius-btn); text-decoration: none; transition: background .2s;
-}
-.prog-cta:hover { background: var(--blue-dk); }
-@media (max-width: 700px) {
-  .prog-vis { height: 132px; font-size: 46px; }
-  .prog-desc { font-size: 15px; }
-  .prog-cta { min-height: 48px; display: flex; align-items: center; justify-content: center; padding-block: 0; }
-}
+  /* ========================================
+     DESIGN SYSTEM
+  ======================================== */
+
+  .prog-card {
+    --pc-navy: #123C55;
+    --pc-navy-dark: #0D3045;
+    --pc-tosca: #008577;
+    --pc-tosca-hover: #006E63;
+    --pc-muted: #405963;
+    --pc-border: #D4E1E8;
+    --pc-soft: #EAF1F5;
+    --pc-soft-tosca: #E2F3EF;
+    --pc-surface: #F5F8FA;
+    --pc-white: #FFFFFF;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    background: var(--pc-white);
+    color: var(--pc-navy);
+
+    border: 1px solid var(--pc-border);
+    border-radius: 16px;
+
+    font-family: Inter, sans-serif;
+
+    box-shadow: 0 4px 18px rgba(18, 60, 85, .035);
+
+    transition:
+      border-color .25s ease,
+      box-shadow .25s ease;
+  }
+
+  /* ========================================
+     PROGRAM IMAGE
+  ======================================== */
+
+  .prog-vis {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background: var(--pc-soft);
+
+    font-size: 54px;
+  }
+
+  .pv1 {
+    background: var(--pc-navy);
+  }
+
+  .pv2 {
+    background: var(--pc-tosca-hover);
+  }
+
+  .pv3 {
+    background: var(--pc-navy-dark);
+  }
+
+  .prog-img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform .6s cubic-bezier(.2,.65,.3,1);
+  }
+
+  .prog-placeholder {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ========================================
+     STATUS BADGE
+  ======================================== */
+
+  .prog-badge {
+    position: absolute;
+    z-index: 2;
+
+    top: 14px;
+    left: 14px;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+
+    background: var(--pc-soft-tosca);
+    color: var(--pc-tosca-hover);
+
+    border: 1px solid #CCE8E1;
+    border-radius: 999px;
+
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .has-img .prog-badge {
+    background: #FFFFFF;
+    color: var(--pc-tosca-hover);
+
+    border-color: rgba(255, 255, 255, .8);
+  }
+
+  /* ========================================
+     PROGRAM BODY
+  ======================================== */
+
+  .prog-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    padding: clamp(20px, 2.4vw, 26px);
+  }
+
+  .prog-title {
+    margin: 0 0 12px;
+
+    color: var(--pc-navy);
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -.025em;
+
+    overflow-wrap: anywhere;
+  }
+
+  .prog-desc {
+    flex: 1;
+
+    margin: 0 0 24px;
+
+    color: var(--pc-muted);
+
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================
+     FUNDING INFORMATION
+  ======================================== */
+
+  .prog-funding {
+    margin-top: auto;
+  }
+
+  .prog-bar-wrap {
+    width: 100%;
+    height: 7px;
+
+    margin-bottom: 12px;
+
+    overflow: hidden;
+
+    background: var(--pc-soft);
+    border-radius: 100px;
+  }
+
+  .prog-fill {
+    height: 100%;
+    max-width: 100%;
+
+    background: var(--pc-tosca);
+
+    border-radius: 100px;
+
+    transition: width .7s ease;
+  }
+
+  .prog-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px 12px;
+    margin-bottom: 20px;
+
+    color: var(--pc-muted);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prog-collected {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+
+    gap: 4px;
+  }
+
+  .prog-collected strong {
+    color: var(--pc-navy);
+
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .prog-pct {
+    color: var(--pc-tosca-hover);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
+  }
+
+  /* ========================================
+     DONATION BUTTON
+  ======================================== */
+
+  .prog-card .prog-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    box-sizing: border-box;
+
+    gap: 10px;
+    padding: 12px 16px;
+
+    background: var(--pc-tosca);
+    background-image: none;
+
+    color: var(--pc-white);
+
+    border: 1px solid var(--pc-tosca);
+    border-radius: 10px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+      background-color .25s ease,
+      border-color .25s ease,
+      color .25s ease;
+  }
+
+  .prog-cta svg {
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    transition: transform .25s ease;
+  }
+
+  /* ========================================
+     HOVER INTERACTION
+  ======================================== */
+
+  @media (hover: hover) and (pointer: fine) {
+    .prog-card:hover {
+      border-color: rgba(0, 133, 119, .4);
+
+      box-shadow: 0 12px 32px rgba(18, 60, 85, .09);
+    }
+
+    .prog-card:hover .prog-img {
+      transform: scale(1.045);
+    }
+
+    .prog-card .prog-cta:hover {
+      background: var(--pc-tosca-hover);
+      border-color: var(--pc-tosca-hover);
+
+      color: var(--pc-white);
+    }
+
+    .prog-cta:hover svg {
+      transform: translateX(4px);
+    }
+  }
+
+  .prog-cta:focus-visible {
+    outline: 3px solid var(--pc-tosca);
+    outline-offset: 3px;
+  }
+
+  /* ========================================
+     SCREEN READER
+  ======================================== */
+
+  .sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+    .prog-body {
+      padding: 22px;
+    }
+
+    .prog-title {
+      font-size: 1.1rem;
+    }
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 600px) {
+    .prog-card {
+      border-radius: 12px;
+    }
+
+    .prog-vis {
+      aspect-ratio: 16 / 10;
+
+      font-size: 46px;
+    }
+
+    .prog-badge {
+      top: 12px;
+      left: 12px;
+
+      font-size: 10px;
+    }
+
+    .prog-body {
+      padding: 20px;
+    }
+
+    .prog-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .prog-desc {
+      font-size: 14px;
+      line-height: 1.8;
+
+      margin-bottom: 20px;
+    }
+
+    .prog-meta {
+      margin-bottom: 18px;
+    }
+
+    .prog-card .prog-cta {
+      min-height: 50px;
+    }
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .prog-card,
+    .prog-img,
+    .prog-fill,
+    .prog-cta,
+    .prog-cta svg {
+      transition: none;
+    }
+
+    .prog-card:hover .prog-img,
+    .prog-cta:hover svg {
+      transform: none;
+    }
+  }
 </style>
