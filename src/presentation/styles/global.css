@@ -209,22 +209,53 @@ a, button { -webkit-tap-highlight-color: rgba(0, 133, 119, .18); }
   }
 }
 
-/* ── POINTER SPOTLIGHT ── */
+/* ── POINTER SPOTLIGHT ──
+   Cahaya lembut mengikuti kursor di section & kartu (class dipasang otomatis oleh ui.ts).
+   Lapisan cahaya berada DI DEPAN isi (agar tidak tertutup kotak putih di dalam section),
+   memakai blend mode supaya teks tetap tajam:
+   - latar terang → multiply (tinta tosca transparan)
+   - latar gelap  → screen   (cahaya putih) */
 @media (hover: hover) and (pointer: fine) {
-  .pointer-shade { position: relative; }
-  .pointer-shade::before {
+  .pointer-shade,
+  .shade-sec { position: relative; isolation: isolate; }
+
+  .pointer-shade::before,
+  .shade-sec::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
     border-radius: inherit;
-    background: radial-gradient(circle 340px at var(--shade-x, 50%) var(--shade-y, 50%), var(--shade-color, rgba(0, 133, 119, .09)), transparent 100%);
+    background: radial-gradient(
+      circle var(--shade-size) at var(--shade-x, 50%) var(--shade-y, 50%),
+      var(--shade-color) 0%,
+      transparent 70%
+    );
+    mix-blend-mode: multiply;
     opacity: 0;
-    transition: opacity .25s ease;
-    z-index: 0;
+    z-index: 4;
   }
+
+  /* Kartu */
+  .pointer-shade { --shade-size: 300px; --shade-color: rgba(0, 133, 119, .14); }
+  .pointer-shade.shade-sm { --shade-size: 200px; }
+  .pointer-shade::before { transition: opacity .35s ease; }
   .pointer-shade:hover::before { opacity: 1; }
+
+  /* Section (lingkaran besar) */
+  .shade-sec { --shade-size: 620px; --shade-color: rgba(0, 133, 119, .12); }
+  .shade-sec::after { transition: opacity .45s ease; }
+  .shade-sec:hover::after { opacity: 1; }
+
+  /* Latar gelap (dideteksi ui.ts) → cahaya putih */
+  .shade-on-dark::before,
+  .shade-sec.shade-on-dark::after { mix-blend-mode: screen; }
+  .pointer-shade.shade-on-dark { --shade-color: rgba(255, 255, 255, .16); }
+  .shade-sec.shade-on-dark { --shade-color: rgba(255, 255, 255, .12); }
+
+  /* Hero berfoto: cahaya di atas foto & overlay, tetap di bawah teks. */
+  .shade-sec:is(.hero, .ab-hero)::after { z-index: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pointer-shade::before { display: none !important; }
+  .pointer-shade::before, .shade-sec::after { display: none !important; }
 }

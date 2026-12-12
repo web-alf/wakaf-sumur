@@ -345,28 +345,91 @@ if ('IntersectionObserver' in window && !motionReduced.matches) {
 }
 
 // ── Mouse Follow Spotlight ──
+// Cahaya lembut mengikuti kursor di setiap section (semua halaman) dan di kartu di dalamnya.
+// Hanya untuk mouse; nonaktif di layar sentuh & saat pengguna memilih reduced motion.
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+/** Level section: latar tiap section/blok besar halaman. */
+const SECTION_SHADE_TARGETS = [
+  'section:not(section section):not(.doc-section):not(.modal-section)',
+  'footer',
+  '.page-hero',
+  '.commitment-strip',
+].join(',');
+
+/** Level kartu: cahaya lebih kecil di atas kartu/panel. */
+const CARD_SHADE_TARGETS = [
+  '.pointer-shade',
+  '.doc-layout',
+  '.prog-card',
+  '.mengapa-card',
+  '.testi-card',
+  '.crisis-stat',
+  '.cta-account',
+  '.ab-card',
+  '.reasons-card',
+  '.legality-card',
+  '.location-card',
+  '.stat-cell',
+].join(',');
+
+const SHADE_ANY = '.pointer-shade, .shade-sec';
+
+// Latar gelap → cahaya putih; latar terang → cahaya tosca.
+const parseRgb = (value: string): [number, number, number, number] | null => {
+  const m = value.match(/rgba?\(([^)]+)\)/);
+  if (!m) return null;
+  const [r, g, b, a = '1'] = m[1].split(/[\s,/]+/).filter(Boolean);
+  return [Number(r), Number(g), Number(b), Number(a)];
+};
+const isDarkBackground = (start: HTMLElement): boolean => {
+  for (let el: HTMLElement | null = start; el; el = el.parentElement) {
+    const cs = getComputedStyle(el);
+    const color = parseRgb(cs.backgroundColor);
+    const rgb = color && color[3] > 0.05 ? color : parseRgb(cs.backgroundImage);
+    if (rgb) {
+      const [r, g, b] = rgb;
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
+    }
+  }
+  return false;
+};
+
 if (finePointer.matches) {
-  document.querySelectorAll<HTMLElement>('.pointer-shade').forEach((el) => {
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    el.addEventListener(
-      'pointermove',
-      (e) => {
-        if (e.pointerType !== 'mouse') return;
-        x = e.clientX;
-        y = e.clientY;
-        if (!frame) {
-          frame = requestAnimationFrame(() => {
-            const r = el.getBoundingClientRect();
-            el.style.setProperty('--shade-x', `${x - r.left}px`);
-            el.style.setProperty('--shade-y', `${y - r.top}px`);
-            frame = 0;
-          });
-        }
-      },
-      { passive: true },
-    );
+  document.querySelectorAll<HTMLElement>(SECTION_SHADE_TARGETS).forEach((el) => {
+    el.classList.add('shade-sec');
+    if (isDarkBackground(el) || el.matches('.hero, .ab-hero')) el.classList.add('shade-on-dark');
   });
+  document.querySelectorAll<HTMLElement>(CARD_SHADE_TARGETS).forEach((el) => {
+    el.classList.add('pointer-shade');
+    if (el.offsetWidth < 320) el.classList.add('shade-sm');
+    if (isDarkBackground(el)) el.classList.add('shade-on-dark');
+  });
+
+  // Satu listener untuk seluruh halaman: perbarui posisi cahaya di section & kartu di bawah kursor.
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  let target: Element | null = null;
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX;
+      y = e.clientY;
+      target = e.target as Element | null;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        let el = target instanceof Element ? target.closest<HTMLElement>(SHADE_ANY) : null;
+        while (el) {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--shade-x', `${x - r.left}px`);
+          el.style.setProperty('--shade-y', `${y - r.top}px`);
+          el = el.parentElement?.closest<HTMLElement>(SHADE_ANY) ?? null;
+        }
+      });
+    },
+    { passive: true },
+  );
 }
