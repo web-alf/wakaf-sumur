@@ -20,12 +20,22 @@ import FieldDocumentationSection  from '../presentation/components/FieldDocument
 
 const page = await getLandingPage.execute();
 const policies = await getPolicies.execute();
+
+// Nama situs di hasil Google Search (WebSite structured data, cukup di beranda).
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'GWS',
+  alternateName: ['Gerakan Wakaf Sumur', page.site.name],
+  url: `https://${page.site.domain}/`,
+};
 ---
 
 <BaseLayout
   title="Gerakan Wakaf Sumur — Satu sumur, ribuan berkah mengalir"
   description="Program wakaf air bersih yang amanah, transparan, dan tersalurkan langsung ke desa yang membutuhkan di seluruh Indonesia."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   <Navbar site={page.site} />
   <Hero campaignsUrl={page.site.campaignsUrl} />
   <AboutSection />
